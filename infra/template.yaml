@@ -1,0 +1,124 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  PDFGenService Phase 1 - A PDF Generation Service (invoices, certificates)
+  with AWS Lambda Container Images, Amazon ECR, Amazon S3 & HTTP API Gateway.
+  Tuan thu rang buoc AWS Learner Lab (Region us-east-1/us-west-2, dung LabRole).
+
+Parameters:
+  ProjectName:
+    Type: String
+    Default: PDFGenService
+  OwnerTag:
+    Type: String
+    Default: 24110213_24110300
+  EnvironmentName:
+    Type: String
+    Default: Development
+  OutputBucketName:
+    Type: String
+    Default: pdf-gen-output-24110213
+  ImageUri:
+    Type: String
+    Description: ECR Image URI (vi du <AccountID>.dkr.ecr.us-east-1.amazonaws.com/pdf-gen-lambda:v1.0)
+  LambdaMemoryMB:
+    Type: Number
+    Default: 1024
+    AllowedValues: [512, 1024, 1536, 2048]
+  ReservedConcurrencyLimit:
+    Type: Number
+    Default: 5
+    MinValue: 1
+    MaxValue: 10
+
+Resources:
+  # 1. Amazon S3 Private Bucket luu PDF dau ra
+  PdfOutputBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Ref OutputBucketName
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      LifecycleConfiguration:
+        Rules:
+          - Id: ExpireGeneratedPDFsAfter3Days
+            Prefix: pdfs/
+            Status: Enabled
+            ExpirationInDays: 3
+      Tags:
+        - Key: Project
+          Value: !Ref ProjectName
+        - Key: Owner
+          Value: !Ref OwnerTag
+        - Key: Environment
+          Value: !Ref EnvironmentName
+
+  # 2. CloudWatch Log Group voi Retention 7 ngay tiet kiem chi phi
+  PdfGeneratorLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: /aws/lambda/PDFGenService-Generator
+      RetentionInDays: 7
+      Tags:
+        - Key: Project
+          Value: !Ref ProjectName
+        - Key: Owner
+          Value: !Ref OwnerTag
+        - Key: Environment
+          Value: !Ref EnvironmentName
+
+  # 3. HTTP API Gateway voi Throttling dong bo Concurrency <= 10
+  PdfHttpApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      StageName: prod
+      DefaultRouteSettings:
+        ThrottlingRateLimit: 5
+        ThrottlingBurstLimit: 10
+      Tags:
+        Project: !Ref ProjectName
+        Owner: !Ref OwnerTag
+        Environment: !Ref EnvironmentName
+
+  # 4. AWS Lambda Container Image su dung LabRole co san
+  PdfGeneratorFunction:
+    Type: AWS::Serverless::Function
+    DependsOn: PdfGeneratorLogGroup
+    Properties:
+      FunctionName: PDFGenService-Generator
+      PackageType: Image
+      ImageUri: !Ref ImageUri
+      Role: !Sub arn:aws:iam::${AWS::AccountId}:role/LabRole
+      MemorySize: !Ref LambdaMemoryMB
+      Timeout: 30
+      ReservedConcurrentExecutions: !Ref ReservedConcurrencyLimit
+      Environment:
+        Variables:
+          BUCKET_NAME: !Ref PdfOutputBucket
+          PRESIGNED_TTL: '600'
+          ENVIRONMENT: !Ref EnvironmentName
+      Events:
+        GeneratePdfApi:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref PdfHttpApi
+            Path: /generate-pdf
+            Method: POST
+      Tags:
+        Project: !Ref ProjectName
+        Owner: !Ref OwnerTag
+        Environment: !Ref EnvironmentName
+
+Outputs:
+  ApiEndpoint:
+    Description: URL endpoint POST /generate-pdf
+    Value: !Sub https://${PdfHttpApi}.execute-api.${AWS::Region}.amazonaws.com/prod/generate-pdf
+  S3BucketName:
+    Description: Ten S3 Bucket private luu tru PDF
+    Value: !Ref PdfOutputBucket
+  LambdaFunctionArn:
+    Description: ARN ham Lambda Container Image
+    Value: !GetAtt PdfGeneratorFunction.Arn
