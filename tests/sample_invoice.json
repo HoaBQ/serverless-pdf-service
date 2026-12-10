@@ -1,0 +1,46 @@
+{
+  "template": "invoice",
+  "data": {
+    "invoice_number": "HD-2026-0001",
+    "issue_date": "10/12/2026",
+    "due_date": "17/12/2026",
+    "seller_name": "CÔNG TY TNHH GIẢI PHÁP ĐÁM MÂY VIỆT NAM",
+    "seller_tax_id": "0312345678",
+    "seller_address": "Số 01 Võ Văn Ngân, Phường Linh Chiểu, TP. Thủ Đức, TP. Hồ Chí Minh",
+    "seller_phone": "(028) 3896 8641",
+    "customer_name": "Nguyễn Thị Ánh Tuyết",
+    "customer_company": "Công ty Cổ phần Công nghệ Cao Nguyên",
+    "customer_tax_id": "6001234567",
+    "customer_address": "123 Lê Lợi, Phường Tân Lợi, TP. Buôn Ma Thuột, Tỉnh Đắk Lắk",
+    "payment_method": "Chuyển khoản ngân hàng (VietQR / NAPAS)",
+    "currency": "VNĐ",
+    "tax_rate": 0.1,
+    "items": [
+      {
+        "name": "Dịch vụ lưu trữ đám mây Amazon S3 & sao lưu định kỳ",
+        "unit": "Gói/Tháng",
+        "qty": 2,
+        "unit_price": 1500000
+      },
+      {
+        "name": "Xử lý Serverless PDF với AWS Lambda Container Image",
+        "unit": "10.000 lượt",
+        "qty": 3,
+        "unit_price": 850000
+      },
+      {
+        "name": "Cấu hình API Gateway, CloudWatch & tối ưu hiệu năng",
+        "unit": "Lần",
+        "qty": 1,
+        "unit_price": 2200000
+      },
+      {
+        "name": "Hỗ trợ kỹ thuật tiếng Việt 24/7 và đào tạo vận hành",
+        "unit": "Tháng",
+        "qty": 1,
+        "unit_price": 1200000
+      }
+    ],
+    "notes": "Hóa đơn GTGT điện tử được khởi tạo tự động qua AWS Lambda & WeasyPrint. Vui lòng thanh toán trước ngày đến hạn."
+  }
+}
