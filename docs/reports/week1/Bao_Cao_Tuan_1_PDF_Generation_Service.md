@@ -267,7 +267,7 @@ Ba tệp `sample_invoice.json`, `sample_certificate.json`, `sample_report.json` 
 | Template | Các trường dữ liệu chính trong `data` |
 | :--- | :--- |
 | `invoice` | `invoice_number`, `issue_date`, `due_date`, thông tin `seller_*` / `customer_*`, `payment_method`, `currency`, `tax_rate`, `items[]` (`name`, `unit`, `qty`, `unit_price`), `notes` |
-| `certificate` | `certificate_id`, `logo_uri` (tùy chọn), `organization_name`, `title`, `recipient_name`, `recipient_id`, `course_name`, `project_name`, `duration_hours`, `completion_date`, `grade`, `instructor_*`, `coordinator_*`, `verification_note` |
+| `certificate` | `certificate_id`, `logo_uri` (tùy chọn), `organization_name`, `title`, `recipient_name`, `recipient_id`, `class_name`, `course_name`, `project_name`, `completion_date`, `grade`, `instructor_*`, `coordinator_*`, `verification_note` |
 | `report` | `report_id`, `institution_name`, `faculty`, `report_title`, `academic_term`, `issue_date`, `student_name`, `student_id`, `class_name`, `subjects[]`, `remarks`, `advisor_name` |
 
 ### 6.4. Module render và cách kiểm thử cục bộ
@@ -279,7 +279,7 @@ Hàm `render_pdf(template_name, data)` trong `src/renderer/pdf_renderer.py` th�
 3. Chuyển HTML sang PDF bằng WeasyPrint với `url_fetcher` giới hạn: chỉ cho phép URI `data:` và tệp nằm trong `fonts/` hoặc `assets/`; mọi URL ngoài hoặc tệp ngoài hai thư mục này bị chặn (phòng SSRF / Local File Inclusion).
 4. Trả về `pdf_bytes`, `render_time_ms` (đo bằng `time.perf_counter()` cho cả hai bước render HTML và ghi PDF), `file_size_bytes` và `sha256`.
 
-Script `tests/test_local_render.py` đọc lần lượt 3 tệp JSON mẫu, gọi `render_pdf`, kiểm tra kết quả bắt đầu bằng `%PDF-`, ghi tệp vào `tests/output/` và in một dòng kết quả cho mỗi template. Lệnh chạy: `py tests/test_local_render.py`.
+Script `tests/test_local_render.py` đọc lần lượt 3 tệp JSON mẫu, gọi `render_pdf`, kiểm tra kết quả bắt đầu bằng `%PDF-`, ghi tệp vào `tests/output/` và in một dòng kết quả cho mỗi template. Lệnh chạy: `py tests/test_local_render.py`. Trên Windows, script tự phát hiện thư viện MSYS2 UCRT64 cung cấp DLL Pango/Cairo cho WeasyPrint (dò ổ `C:` hoặc `D:`) và ép đầu ra console sang UTF-8 để in tiếng Việt không lỗi ký tự.
 
 ### 6.5. Kết quả kiểm thử cục bộ (ngày 10/12/2026)
 
@@ -287,13 +287,13 @@ Môi trường: máy Windows cá nhân của sinh viên, WeasyPrint chạy trự
 
 | Template | Khổ giấy | Số trang | Thời gian render (ms) | Dung lượng | SHA-256 (16 ký tự đầu) |
 | :--- | :--- | :---: | :---: | :---: | :--- |
-| `invoice` | A4 Portrait | 1 | 248.14 | 22.157 byte (21,6 KB) | `46b70a67b5a661a7` |
-| `certificate` | A4 Landscape | 1 | 293.59 | 78.902 byte (77,1 KB) | `3c394da63291fbaf` |
-| `report` | A4 Portrait | 1 | 210.94 | 23.798 byte (23,2 KB) | `91d45e590f846bcd` |
-| **Trung bình** | — | — | **250.89** | **≈ 41.619 byte (40,6 KB)** | — |
+| `invoice` | A4 Portrait | 1 | 504.03 | 22.094 byte (21,6 KB) | `9fdc193394399c0e` |
+| `certificate` | A4 Landscape | 1 | 561.97 | 78.504 byte (76,7 KB) | `73731585077ce283` |
+| `report` | A4 Portrait | 1 | 489.30 | 23.459 byte (23,2 KB) | `3021472df6555d76` |
+| **Trung bình** | — | — | **518.43** | **≈ 41.352 byte (40,4 KB)** | — |
 
 **Nhận xét:**
-- Cả 3 template đều render dưới 300 ms và dưới 80 KB. Chứng chỉ có dung lượng lớn hơn hai mẫu còn lại vì có thêm logo và huy hiệu đồ họa.
+- Cả 3 template đều render dưới 600 ms và dưới 80 KB (lần chạy đầu trong tiến trình Python, bao gồm khởi tạo WeasyPrint và nạp font lần đầu). Chứng chỉ có dung lượng lớn hơn hai mẫu còn lại vì có thêm logo và huy hiệu đồ họa.
 - Cả 3 tệp đều ra đúng 1 trang A4 (invoice và report dọc, certificate ngang), không tràn trang.
 - Dấu tiếng Việt hiển thị đầy đủ và không lỗi ký tự trên cả 3 tệp; mỗi tệp chỉ nhúng các kiểu font Be Vietnam Pro (hóa đơn và báo cáo nhúng 3 kiểu, chứng chỉ nhúng 4 kiểu).
 - Tính toàn vẹn: mỗi tệp có giá trị `sha256` riêng, làm cơ sở cho hướng ký số / xác thực ở Phase 2 (mục 1.3).

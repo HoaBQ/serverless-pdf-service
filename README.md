@@ -40,7 +40,7 @@ serverless-pdf-service/
 │   └── storage/              # Logic upload S3 & tạo Presigned URL
 ├── fonts/                    # Bộ font tiếng Việt (.ttf/.otf) nhúng vào container
 ├── infra/                    # Dockerfile, week1_setup.sh, template.yaml (SAM dùng LabRole)
-├── tests/                    # Payload JSON mẫu & script benchmark time/size
+├── tests/                    # Payload JSON mẫu & script kiểm thử render cục bộ (Windows: cần MSYS2 UCRT64 + package pango)
 ├── docs/
 │   ├── architecture/         # THIET_KE_KIEN_TRUC_HE_THONG.md & architecture_diagram_week1.png
 │   ├── standards/            # QUY_CHUAN_TAGGING.md (đặt tên, Tagging, giới hạn Learner Lab)
