@@ -1,3 +1,7 @@
 # Vietnamese Fonts (`fonts/`)
 
-Lưu trữ bộ font tiếng Việt mã nguồn mở (`.ttf`/`.otf`, ví dụ `Noto Sans` hoặc `Be Vietnam Pro` — đủ Regular và Bold) để nhúng trực tiếp vào Lambda Container Image (`/usr/share/fonts`), đảm bảo hiển thị chuẩn toàn bộ dấu tiếng Việt khi render PDF.
+Bộ font tiếng Việt mã nguồn mở **Be Vietnam Pro** (giấy phép **SIL Open Font License 1.1**, xem `LICENSE-BeVietnamPro-OFL.txt`), gồm 4 kiểu: Regular, Bold, Italic, BoldItalic (`.ttf`).
+
+- Được nhúng trực tiếp vào Lambda Container Image tại `/usr/share/fonts/custom/` (xem `infra/Dockerfile`) và khai báo bằng `@font-face` trong `src/templates/*.html`.
+- Đã kiểm tra phủ đủ toàn bộ nguyên âm có dấu tiếng Việt (Ă Â Đ Ê Ô Ơ Ư và các tổ hợp dấu), dấu gạch ngang `—`, `–` và ký hiệu `₫`.
+- Nguồn: https://github.com/google/fonts/tree/main/ofl/bevietnampro

@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>Hóa đơn {{ data.invoice_number | default('HD-2026') }}</title>
+  <style>
+    @font-face {
+      font-family: 'Be Vietnam Pro';
+      src: url('{{ font_base_uri }}/BeVietnamPro-Regular.ttf') format('truetype');
+      font-weight: 400;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'Be Vietnam Pro';
+      src: url('{{ font_base_uri }}/BeVietnamPro-Bold.ttf') format('truetype');
+      font-weight: 700;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'Be Vietnam Pro';
+      src: url('{{ font_base_uri }}/BeVietnamPro-Italic.ttf') format('truetype');
+      font-weight: 400;
+      font-style: italic;
+    }
+    @font-face {
+      font-family: 'Be Vietnam Pro';
+      src: url('{{ font_base_uri }}/BeVietnamPro-BoldItalic.ttf') format('truetype');
+      font-weight: 700;
+      font-style: italic;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 16mm 15mm 18mm 15mm;
+      @bottom-left {
+        content: "PDFGenService · Serverless AWS Lambda + WeasyPrint";
+        font-family: 'Be Vietnam Pro', Arial, sans-serif;
+        font-size: 8.5pt;
+        color: #000000;
+      }
+      @bottom-right {
+        content: "Trang " counter(page) " / " counter(pages);
+        font-family: 'Be Vietnam Pro', Arial, sans-serif;
+        font-size: 8.5pt;
+        color: #000000;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      border-radius: 0;
+    }
+
+    body {
+      font-family: 'Be Vietnam Pro', Arial, sans-serif;
+      font-size: 10.5pt;
+      line-height: 1.45;
+      color: #000000;
+      margin: 0;
+      padding: 0;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 2px solid #000000;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+
+    .brand-title {
+      font-size: 13pt;
+      font-weight: 700;
+      color: #000000;
+      margin: 0 0 4px 0;
+    }
+
+    .muted {
+      color: #000000;
+      font-size: 9.5pt;
+      margin: 2px 0;
+    }
+
+    .invoice-badge {
+      text-align: right;
+    }
+
+    .invoice-badge h1 {
+      font-size: 19pt;
+      font-weight: 700;
+      color: #000000;
+      margin: 0 0 4px 0;
+      letter-spacing: 0.5px;
+    }
+
+    .invoice-meta {
+      font-size: 9.5pt;
+      color: #000000;
+      margin: 2px 0;
+    }
+
+    .parties {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #000000;
+    }
+
+    .party-box {
+      flex: 1;
+      padding: 2px 0;
+      background: transparent;
+      border: none;
+    }
+
+    .party-label {
+      font-size: 9.5pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #000000;
+      letter-spacing: 0.3px;
+      margin-bottom: 4px;
+    }
+
+    .party-name {
+      font-weight: 700;
+      font-size: 11pt;
+      color: #000000;
+      margin-bottom: 3px;
+    }
+
+    table.items-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 14px;
+    }
+
+    table.items-table thead {
+      display: table-header-group;
+    }
+
+    table.items-table th {
+      background-color: #ffffff;
+      color: #000000;
+      font-weight: 700;
+      font-size: 10.5pt;
+      padding: 9px 8px;
+      text-align: left;
+      border-top: none;
+      border-left: none;
+      border-right: 1px solid #000000;
+      border-bottom: 1.5px solid #000000;
+    }
+
+    table.items-table th:last-child {
+      border-right: none;
+    }
+
+    table.items-table td {
+      padding: 8px 8px;
+      border-top: none;
+      border-left: none;
+      border-right: 1px solid #000000;
+      border-bottom: 1px solid #000000;
+      font-size: 10pt;
+      color: #000000;
+      vertical-align: top;
+    }
+
+    table.items-table td:last-child {
+      border-right: none;
+    }
+
+    table.items-table tr {
+      break-inside: avoid;
+    }
+
+    table.items-table tr.summary-row td {
+      border-right: none;
+      border-bottom: 1px solid #000000;
+      padding: 7px 8px;
+      font-size: 10pt;
+      background: #ffffff;
+    }
+
+    table.items-table tr.summary-first td {
+      border-top: 1.5px solid #000000;
+    }
+
+    table.items-table tr.grand-total td {
+      border-right: none;
+      border-top: 1.5px solid #000000;
+      border-bottom: 2px solid #000000;
+      padding: 9px 8px;
+      font-size: 11.5pt;
+      font-weight: 700;
+      background: #ffffff;
+      color: #000000;
+    }
+
+    .text-center { text-align: center !important; }
+    .text-right { text-align: right !important; }
+
+    .notes-box {
+      padding: 4px 0;
+      font-size: 9.5pt;
+      color: #000000;
+      background: transparent;
+      border: none;
+      margin-bottom: 18px;
+      break-inside: avoid;
+    }
+
+    .signatures {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 26px;
+      break-inside: avoid;
+    }
+
+    .sig-col {
+      width: 45%;
+      text-align: center;
+    }
+
+    .sig-title {
+      font-weight: 700;
+      font-size: 10.5pt;
+      color: #000000;
+      margin-bottom: 2px;
+    }
+
+    .sig-subtitle {
+      font-style: italic;
+      font-size: 9pt;
+      color: #000000;
+      margin-bottom: 42px;
+    }
+
+    .sig-name {
+      font-weight: 700;
+      color: #000000;
+    }
+  </style>
+</head>
+<body>
+  {% set items = data.get('items', []) %}
+  {% set currency = data.currency | default('VNĐ') %}
+  {% set tax_rate = data.tax_rate | default(0.1) | float %}
+
+  <div class="header">
+    <div>
+      <p class="brand-title">{{ data.seller_name | default('CÔNG TY TNHH GIẢI PHÁP ĐÁM MÂY VIỆT NAM') }}</p>
+      <p class="muted">MST: {{ data.seller_tax_id | default('0312345678') }}</p>
+      <p class="muted">Địa chỉ: {{ data.seller_address | default('TP. Hồ Chí Minh, Việt Nam') }}</p>
+      {% if data.seller_phone %}
+      <p class="muted">Điện thoại: {{ data.seller_phone }}</p>
+      {% endif %}
+    </div>
+    <div class="invoice-badge">
+      <h1>HÓA ĐƠN GTGT</h1>
+      <p class="invoice-meta"><strong>Số hóa đơn:</strong> {{ data.invoice_number | default('HD-2026-0001') }}</p>
+      <p class="invoice-meta"><strong>Ngày phát hành:</strong> {{ data.issue_date | default('10/12/2026') }}</p>
+      {% if data.due_date %}
+      <p class="invoice-meta"><strong>Hạn thanh toán:</strong> {{ data.due_date }}</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="parties">
+    <div class="party-box">
+      <div class="party-label">Thông tin khách hàng</div>
+      <div class="party-name">{{ data.customer_name | default('Khách hàng') }}</div>
+      {% if data.customer_company %}
+      <div class="muted"><strong>Đơn vị:</strong> {{ data.customer_company }}</div>
+      {% endif %}
+      {% if data.customer_tax_id %}
+      <div class="muted"><strong>MST:</strong> {{ data.customer_tax_id }}</div>
+      {% endif %}
+      <div class="muted"><strong>Địa chỉ:</strong> {{ data.customer_address | default('') }}</div>
+    </div>
+    <div class="party-box">
+      <div class="party-label">Hình thức thanh toán</div>
+      <div class="party-name">{{ data.payment_method | default('Chuyển khoản ngân hàng') }}</div>
+      <div class="muted"><strong>Đơn vị tiền tệ:</strong> {{ currency }}</div>
+      <div class="muted"><strong>Thuế suất GTGT (VAT):</strong> {{ (tax_rate * 100) | round(0) | int }}%</div>
+    </div>
+  </div>
+
+  {% set ns = namespace(subtotal=0) %}
+  {% for item in items %}
+    {% set ns.subtotal = ns.subtotal + ((item.qty | float) * (item.unit_price | float)) %}
+  {% endfor %}
+  {% set vat_amount = ns.subtotal * tax_rate %}
+  {% set grand_total = ns.subtotal + vat_amount %}
+
+  <table class="items-table">
+    <thead>
+      <tr>
+        <th class="text-center" style="width: 6%;">STT</th>
+        <th style="width: 41%;">Tên hàng hóa / Dịch vụ</th>
+        <th class="text-center" style="width: 12%;">ĐVT</th>
+        <th class="text-center" style="width: 8%;">SL</th>
+        <th class="text-right" style="width: 15%;">Đơn giá</th>
+        <th class="text-right" style="width: 18%;">Thành tiền</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in items %}
+      {% set line_total = (item.qty | float) * (item.unit_price | float) %}
+      <tr>
+        <td class="text-center">{{ loop.index }}</td>
+        <td>{{ item.name }}</td>
+        <td class="text-center">{{ item.unit | default('Dịch vụ') }}</td>
+        <td class="text-center">{{ item.qty }}</td>
+        <td class="text-right">{{ item.unit_price | format_vnd }}</td>
+        <td class="text-right"><strong>{{ line_total | format_vnd }}</strong></td>
+      </tr>
+      {% endfor %}
+      <tr class="summary-row summary-first">
+        <td colspan="5">Cộng tiền hàng</td>
+        <td class="text-right"><strong>{{ ns.subtotal | format_vnd }} {{ currency }}</strong></td>
+      </tr>
+      <tr class="summary-row">
+        <td colspan="5">Thuế GTGT ({{ (tax_rate * 100) | round(0) | int }}%)</td>
+        <td class="text-right"><strong>{{ vat_amount | format_vnd }} {{ currency }}</strong></td>
+      </tr>
+      <tr class="grand-total">
+        <td colspan="5">TỔNG CỘNG THANH TOÁN</td>
+        <td class="text-right" style="white-space: nowrap;">{{ grand_total | format_vnd }} {{ currency }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="notes-box">
+    <strong>Ghi chú:</strong>
+    {{ data.notes | default('Hóa đơn điện tử được tạo tự động bởi dịch vụ PDF Serverless trên AWS.') }}
+  </div>
+
+  <div class="signatures">
+    <div class="sig-col">
+      <div class="sig-title">NGƯỜI MUA HÀNG</div>
+      <div class="sig-subtitle">(Ký, ghi rõ họ tên)</div>
+      <div class="sig-name">{{ data.customer_name | default('') }}</div>
+    </div>
+    <div class="sig-col">
+      <div class="sig-title">NGƯỜI BÁN HÀNG</div>
+      <div class="sig-subtitle">(Ký, đóng dấu, ghi rõ họ tên)</div>
+      <div class="sig-name">{{ data.seller_name | default('') }}</div>
+    </div>
+  </div>
+</body>
+</html>

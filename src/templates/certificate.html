@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>Chứng chỉ {{ data.certificate_id | default('CERT-2026') }}</title>
+  <style>
+    @font-face {
+      font-family: 'Be Vietnam Pro';
+      src: url('{{ font_base_uri }}/BeVietnamPro-Regular.ttf') format('truetype');
+      font-weight: 400;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'Be Vietnam Pro';
+      src: url('{{ font_base_uri }}/BeVietnamPro-Bold.ttf') format('truetype');
+      font-weight: 700;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'Be Vietnam Pro';
+      src: url('{{ font_base_uri }}/BeVietnamPro-Italic.ttf') format('truetype');
+      font-weight: 400;
+      font-style: italic;
+    }
+    @font-face {
+      font-family: 'Be Vietnam Pro';
+      src: url('{{ font_base_uri }}/BeVietnamPro-BoldItalic.ttf') format('truetype');
+      font-weight: 700;
+      font-style: italic;
+    }
+
+    @page {
+      size: A4 landscape;
+      margin: 8mm;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Be Vietnam Pro', Arial, sans-serif;
+      color: #1e293b;
+    }
+
+    .outer-frame {
+      position: relative;
+      width: 100%;
+      height: 193mm;
+      border: 1.5px solid #c59b27;
+      padding: 4px;
+      background: #ffffff;
+      overflow: hidden;
+    }
+
+    .corner-tl {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 96px;
+      height: 76px;
+    }
+
+    .corner-br {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 96px;
+      height: 76px;
+    }
+
+    .inner-frame {
+      width: 100%;
+      height: 100%;
+      border: 1px solid #d4af37;
+      padding: 10mm 16mm 7mm 16mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+      background: linear-gradient(180deg, #fffdf8 0%, #ffffff 35%, #ffffff 70%, #faf8f2 100%);
+    }
+
+    .org-header-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      margin: 0 auto;
+    }
+
+    .emblem-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .emblem-img {
+      height: 54px;
+      width: auto;
+      display: block;
+    }
+
+    .header-vsep {
+      width: 1px;
+      height: 44px;
+      background: #94a3b8;
+    }
+
+    .org-text-block {
+      text-align: left;
+    }
+
+    .org-name {
+      font-size: 11pt;
+      font-weight: 700;
+      color: #1b365d;
+      letter-spacing: 0.4px;
+      margin: 0 0 2px 0;
+    }
+
+    .dept-name {
+      font-size: 8.5pt;
+      font-weight: 400;
+      color: #475569;
+      letter-spacing: 0.3px;
+      margin: 0;
+    }
+
+    .header-divider-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 7px auto 4px auto;
+      width: 88%;
+    }
+
+    .header-divider-line {
+      flex: 1;
+      height: 1px;
+      background: #c59b27;
+    }
+
+    .header-diamond {
+      width: 7px;
+      height: 7px;
+      background: #c59b27;
+      transform: rotate(45deg);
+      margin: 0 8px;
+    }
+
+    .title-block {
+      margin: 2px 0 4px 0;
+    }
+
+    .cert-title {
+      font-size: 23.5pt;
+      font-weight: 700;
+      color: #1b365d;
+      margin: 0;
+      letter-spacing: 0.8px;
+    }
+
+    .subtitle-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 78%;
+      margin: 4px auto 0 auto;
+      gap: 12px;
+    }
+
+    .subtitle-line {
+      flex: 1;
+      height: 1px;
+      background: #d4af37;
+    }
+
+    .cert-subtitle {
+      font-size: 9.5pt;
+      font-weight: 400;
+      color: #b4860b;
+      letter-spacing: 3px;
+      margin: 0;
+      white-space: nowrap;
+    }
+
+    .presented-to {
+      font-size: 10.5pt;
+      color: #334155;
+      font-style: italic;
+      margin: 4px 0 2px 0;
+    }
+
+    .recipient-name {
+      font-size: 27pt;
+      font-weight: 700;
+      font-style: italic;
+      color: #1b365d;
+      margin: 2px 0 4px 0;
+      line-height: 1.15;
+    }
+
+    .recipient-underline {
+      width: 46%;
+      height: 1px;
+      background: #c59b27;
+      margin: 0 auto 6px auto;
+    }
+
+    .recipient-meta {
+      font-size: 9.5pt;
+      color: #334155;
+      margin: 0 0 8px 0;
+    }
+
+    .course-desc {
+      font-size: 10.5pt;
+      color: #334155;
+      margin: 0 0 6px 0;
+    }
+
+    .course-banner {
+      display: block;
+      margin: 0 auto 7px auto;
+      font-size: 13.5pt;
+      font-weight: 700;
+      color: #1b365d;
+    }
+
+    .project-line {
+      font-size: 9.5pt;
+      color: #1e293b;
+      margin: 0 0 5px 0;
+    }
+
+    .course-details {
+      font-size: 9.5pt;
+      color: #334155;
+      margin: 0;
+    }
+
+    .detail-sep {
+      color: #94a3b8;
+      margin: 0 8px;
+    }
+
+    .footer-grid {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-top: 6px;
+      padding: 0 8px;
+    }
+
+    .sig-block {
+      width: 31%;
+      text-align: center;
+    }
+
+    .sig-role {
+      font-size: 9pt;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 24px;
+    }
+
+    .sig-line {
+      border-top: 1px solid #c59b27;
+      width: 82%;
+      margin: 0 auto 4px auto;
+    }
+
+    .sig-person {
+      font-size: 10pt;
+      font-weight: 700;
+      color: #1b365d;
+    }
+
+    .seal-center {
+      width: 36%;
+      text-align: center;
+    }
+
+    .aws-verified-badge {
+      display: inline-block;
+      margin-bottom: 2px;
+    }
+
+    .cert-code-line {
+      font-size: 8pt;
+      color: #334155;
+      margin-top: 2px;
+    }
+
+    .cert-meta-footer {
+      font-size: 7.5pt;
+      font-style: italic;
+      color: #475569;
+      margin-top: 6px;
+      padding-top: 4px;
+      border-top: 0.5px solid #e2e8f0;
+    }
+  </style>
+</head>
+<body>
+  <div class="outer-frame">
+    <!-- Top-Left Ribbon -->
+    <svg class="corner-tl" viewBox="0 0 96 76" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="0,0 82,0 0,64" fill="#1b365d" />
+      <polygon points="88,0 94,0 0,73 0,68" fill="#c59b27" />
+    </svg>
+
+    <!-- Bottom-Right Ribbon -->
+    <svg class="corner-br" viewBox="0 0 96 76" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="96,76 14,76 96,12" fill="#1b365d" />
+      <polygon points="8,76 2,76 96,3 96,8" fill="#c59b27" />
+    </svg>
+
+    <div class="inner-frame">
+      <div>
+        <div class="org-header-row">
+          <div class="emblem-box">
+            <img class="emblem-img" src="{{ data.logo_uri | default(assets_base_uri ~ '/logo_hcmute.png') }}" alt="HCMUTE" />
+          </div>
+
+          <div class="header-vsep"></div>
+
+          <div class="org-text-block">
+            <p class="org-name">{{ data.organization_name | default('TRƯỜNG ĐẠI HỌC CÔNG NGHỆ KỸ THUẬT TP. HỒ CHÍ MINH') }}</p>
+            <p class="dept-name">{{ data.department_name | default('KHOA CÔNG NGHỆ THÔNG TIN · MÔN HỌC ĐIỆN TOÁN ĐÁM MÂY') }}</p>
+          </div>
+        </div>
+
+        <div class="header-divider-wrap">
+          <div class="header-divider-line"></div>
+          <div class="header-diamond"></div>
+          <div class="header-divider-line"></div>
+        </div>
+      </div>
+
+      <div class="title-block">
+        <h1 class="cert-title">{{ data.title | default('CHỨNG NHẬN HOÀN THÀNH KHÓA HỌC') }}</h1>
+        <div class="subtitle-row">
+          <div class="subtitle-line"></div>
+          <p class="cert-subtitle">{{ data.subtitle | default('CERTIFICATE OF COMPLETION') }}</p>
+          <div class="subtitle-line"></div>
+        </div>
+      </div>
+
+      <div>
+        <p class="presented-to">Trân trọng chứng nhận học viên</p>
+        <div class="recipient-name">{{ data.recipient_name | default('Học viên') }}</div>
+        <div class="recipient-underline"></div>
+        <p class="recipient-meta">
+          {% if data.recipient_id %}<em>MSSV:</em> <strong>{{ data.recipient_id }}</strong>{% endif %}
+          {% if data.hometown %} · <em>Quê quán:</em> <strong>{{ data.hometown }}</strong>{% endif %}
+        </p>
+
+        <p class="course-desc">Đã hoàn thành xuất sắc chương trình đào tạo và đồ án thực hành:</p>
+        <div class="course-banner">{{ data.course_name | default('Điện toán Đám mây (Cloud Computing)') }}</div>
+        {% if data.project_name %}
+        <p class="project-line"><strong>Đề tài:</strong> {{ data.project_name }}</p>
+        {% endif %}
+        <p class="course-details">
+          {% if data.course_code %}Mã học phần: <strong>{{ data.course_code }}</strong> · {% endif %}
+          {% if data.duration_hours %}Thời lượng: <strong>{{ data.duration_hours }} giờ</strong> · {% endif %}
+          Ngày cấp: <strong>{{ data.completion_date | default('10/12/2026') }}</strong>
+          {% if data.grade %}<span class="detail-sep">|</span>Xếp loại: <strong>{{ data.grade }}</strong>{% endif %}
+        </p>
+      </div>
+
+      <div>
+        <div class="footer-grid">
+          <div class="sig-block">
+            <div class="sig-role">{{ data.coordinator_title | default('Trưởng nhóm phụ trách') }}</div>
+            <div class="sig-line"></div>
+            <div class="sig-person">{{ data.coordinator_name | default('Bùi Quang Hòa') }}</div>
+          </div>
+
+          <div class="seal-center">
+            <div class="aws-verified-badge">
+              <svg xmlns="http://www.w3.org/2000/svg" width="170" height="42" viewBox="0 0 220 54">
+                <text x="12" y="29" font-family="Be Vietnam Pro, Arial, sans-serif" font-size="24" font-weight="700" fill="#232F3E" letter-spacing="-0.5">aws</text>
+                <path d="M 10 36 Q 36 47 62 35" fill="none" stroke="#FF9900" stroke-width="2.8" stroke-linecap="round" />
+                <path d="M 56 33 L 64 34 L 60 41" fill="none" stroke="#FF9900" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                <line x1="78" y1="6" x2="78" y2="48" stroke="#94a3b8" stroke-width="1.5" />
+                <text x="92" y="25" font-family="Be Vietnam Pro, Arial, sans-serif" font-size="16" font-weight="700" fill="#1b365d" letter-spacing="1.2">VERIFIED</text>
+                <text x="92" y="40" font-family="Be Vietnam Pro, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#334155" letter-spacing="1.1">AWS SERVERLESS</text>
+              </svg>
+            </div>
+            <div class="cert-code-line">Mã chứng chỉ: <strong>{{ data.certificate_id | default('CERT-2026-001') }}</strong></div>
+          </div>
+
+          <div class="sig-block">
+            <div class="sig-role">{{ data.instructor_title | default('Giảng viên hướng dẫn') }}</div>
+            <div class="sig-line"></div>
+            <div class="sig-person">{{ data.instructor_name | default('TS. Huỳnh Xuân Phụng') }}</div>
+          </div>
+        </div>
+
+        {% if data.verification_note %}
+        <div class="cert-meta-footer">{{ data.verification_note }}</div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</body>
+</html>
