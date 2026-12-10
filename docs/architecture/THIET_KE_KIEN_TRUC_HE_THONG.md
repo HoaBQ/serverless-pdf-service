@@ -23,7 +23,7 @@ flowchart LR
 
 ### Giải thích các thành phần chính
 - **Amazon API Gateway (HTTP API):** Cổng tiếp nhận yêu cầu HTTPS, áp dụng throttling (`ThrottlingRateLimit: 5 req/s`, `ThrottlingBurstLimit: 10`) để đồng bộ với giới hạn Concurrency của Lambda.
-- **Amazon ECR (`pdf-gen-lambda`):** Lưu trữ Docker image đóng gói trên nền `public.ecr.aws/lambda/python:3.12` (Amazon Linux 2023), gồm engine **WeasyPrint**, các thư viện hệ thống (`pango`, `cairo`, `gdk-pixbuf2`, `fontconfig`, `harfbuzz`, `libffi`, `glib2`), đặt `XDG_CACHE_HOME=/tmp` và bộ font tiếng Việt (`Noto Sans` / `Be Vietnam Pro`).
+- **Amazon ECR (`pdf-gen-lambda`):** Lưu trữ Docker image đóng gói trên nền `public.ecr.aws/lambda/python:3.12` (Amazon Linux 2023), gồm engine **WeasyPrint**, các thư viện hệ thống (`pango`, `cairo`, `gdk-pixbuf2`, `fontconfig`, `harfbuzz`, `libffi`, `glib2`), đặt `XDG_CACHE_HOME=/tmp` và bộ font tiếng Việt (`Be Vietnam Pro`).
 - **AWS Lambda (`PDFGenService-Generator`):** Sử dụng package type **Container Image** (giới hạn 10 GB, vượt ngưỡng 250 MB của ZIP/Layer). Thực thi bằng **`LabRole`** có sẵn, chốt **Reserved Concurrency = 5** (thỏa `≤ 10` và tránh lỗi vượt giới hạn Unreserved Concurrency tối thiểu trong AWS Learner Lab).
 - **Amazon S3 (`pdf-gen-output-24110213`):** Lưu trữ tệp PDF đầu ra ở chế độ **Private** (*Block all public access*). Người dùng chỉ tải file thông qua **Presigned URL** có thời hạn ngắn (600 giây). Cấu hình Lifecycle tự xóa file tạm trong `pdfs/` sau 3 ngày để tiết kiệm chi phí.
 - **Amazon CloudWatch:** Ghi nhận log có cấu trúc (JSON) gồm `request_id`, `template`, `render_time_ms`, `file_size_bytes`, `sha256`, `memory_mb` (Retention 7 ngày) và theo dõi cảnh báo lỗi/throttle.
@@ -130,7 +130,7 @@ sequenceDiagram
 ---
 
 ## 5. XỬ LÝ FONT TIẾNG VIỆT & BẢO MẬT
-- **Font tiếng Việt:** Đóng gói trực tiếp bộ font mã nguồn mở `Noto Sans` / `Be Vietnam Pro` (Regular, Bold, Italic) vào `/usr/share/fonts/custom/` trong `Dockerfile` và chạy `fc-cache -fv` lúc build image để không phụ thuộc mạng ngoài khi Lambda chạy.
+- **Font tiếng Việt:** Đóng gói trực tiếp bộ font mã nguồn mở `Be Vietnam Pro` (Regular, Bold, Italic) vào `/usr/share/fonts/custom/` trong `Dockerfile` và chạy `fc-cache -fv` lúc build image để không phụ thuộc mạng ngoài khi Lambda chạy.
 - **Bảo mật dữ liệu & Template:**
   - Bật `Jinja2 autoescape=True` để chống chèn mã HTML/XSS từ dữ liệu JSON đầu vào.
   - Chặn tải tài nguyên từ URL bên ngoài/file hệ thống (`url_fetcher` an toàn) trong WeasyPrint để phòng chống **SSRF / Local File Inclusion**.

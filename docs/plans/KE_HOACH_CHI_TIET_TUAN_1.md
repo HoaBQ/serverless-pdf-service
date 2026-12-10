@@ -16,7 +16,7 @@
    - Khởi tạo **S3 Bucket** private (bật *Block all public access*) lưu trữ PDF đầu ra, tạo prefix tổ chức (`pdfs/invoice/`, `pdfs/certificate/`, `pdfs/report/`).
    - Khởi tạo **ECR Repository** để chuẩn bị lưu trữ container image.
    - Áp dụng chuẩn Tagging bắt buộc: `Project=PDFGenService`, `Owner=24110213_24110300`, `Environment=Development`.
-4. **Chuẩn bị mẫu HTML & Font tiếng Việt:** Thiết kế khung 3 mẫu HTML (`invoice`, `certificate`, `report`) và bộ font tiếng Việt (`.ttf`, ví dụ `Noto Sans` / `Be Vietnam Pro`) để test render cục bộ.
+4. **Chuẩn bị mẫu HTML & Font tiếng Việt:** Thiết kế khung 3 mẫu HTML (`invoice`, `certificate`, `report`) và bộ font tiếng Việt (`.ttf`, ví dụ `Be Vietnam Pro`) để test render cục bộ.
 5. **Khởi tạo mã nguồn & Quy trình làm việc:** Thiết lập Git repository, cấu trúc thư mục chuẩn, tài liệu quy chuẩn Tagging và file Nhật ký công việc (Worklog Tuần 1).
 
 ---
@@ -91,7 +91,7 @@
 #### Buổi 2 (Thứ 2 - 07/12/2026: 19:00 - 22:00 | 3.0 giờ): Thiết kế 3 mẫu HTML/CSS & Bộ Font tiếng Việt
 * **Mục tiêu:** Xây dựng 3 template HTML chuyên nghiệp, chuẩn khổ giấy in A4 và hiển thị đúng tiếng Việt.
 * **Nhiệm vụ cụ thể:**
-  - Tải bộ font tiếng Việt mã nguồn mở có bản quyền SIL OFL (`Noto Sans` / `Be Vietnam Pro`, đủ Regular & Bold) lưu vào thư mục `fonts/`.
+  - Tải bộ font tiếng Việt mã nguồn mở có bản quyền SIL OFL (`Be Vietnam Pro`, đủ Regular & Bold) lưu vào thư mục `fonts/`.
   - Thiết kế 3 file HTML/Jinja2 (`invoice.html`, `certificate.html`, `report.html`) trong `src/templates/`, dùng CSS `@page` (A4 portrait cho hóa đơn/báo cáo, A4 landscape cho chứng chỉ).
   - Đảm bảo khai báo `@font-face` / `font-family` rõ ràng và xử lý ngắt trang khi bảng dữ liệu dài.
 * **Sản phẩm:** Bộ font trong `fonts/` và 3 template HTML trong `src/templates/`.

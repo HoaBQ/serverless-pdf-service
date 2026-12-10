@@ -24,8 +24,8 @@
 
 | Sinh viên | Tổng số giờ quy định | Tổng số giờ thực tế | Trạng thái đạt/không đạt |
 | :--- | :---: | :---: | :---: |
-| **Bùi Quang Hòa** (`24110213`) | ≥ 8.0 giờ | **8.5 giờ** | **ĐẠT (Vượt chỉ tiêu)** |
-| **Võ Thành Phát** (`24110300`) | ≥ 8.0 giờ | **8.5 giờ** | **ĐẠT (Vượt chỉ tiêu)** |
+| **Bùi Quang Hòa** (`24110213`) | ≥ 8.0 giờ | **8.5 giờ**  |
+| **Võ Thành Phát** (`24110300`) | ≥ 8.0 giờ | **8.5 giờ**  |
 | **Tổng cả nhóm** | ≥ 16.0 giờ | **17.0 giờ** | **HOÀN THÀNH TỐT** |
 
 ---
@@ -46,6 +46,6 @@
 | Ngày | Khung giờ | Số giờ | Nội dung công việc chi tiết | Sản phẩm / Minh chứng |
 | :---: | :---: | :---: | :--- | :--- |
 | Thứ 7 (`05/12/2026`) | 14:00 - 16:00 | 2.0h | - Thiết kế API Contract `POST /generate-pdf` và 3 bộ dữ liệu JSON mẫu (`invoice`, `certificate`, `report`). | 3 file JSON mẫu trong `tests/` |
-| Thứ 2 (`07/12/2026`) | 19:00 - 22:00 | 3.0h | - Chuẩn bị bộ font tiếng Việt (`Noto Sans` / `Be Vietnam Pro`).<br>- Thiết kế 3 mẫu HTML/CSS (`invoice.html`, `certificate.html`, `report.html`) chuẩn khổ in A4. | Thư mục `fonts/` và `src/templates/` |
+| Thứ 2 (`07/12/2026`) | 19:00 - 20:00 | 1.0h | - Chuẩn bị bộ font tiếng Việt (`Be Vietnam Pro`).<br>- Thiết kế 3 mẫu HTML/CSS (`invoice.html`, `certificate.html`, `report.html`) chuẩn khổ in A4. | Thư mục `fonts/` và `src/templates/` |
 | Thứ 4 (`09/12/2026`) | 19:30 - 21:00 | 1.5h | - Chạy thử render PDF cục bộ với dữ liệu có dấu tiếng Việt phức tạp.<br>- Kiểm tra hiển thị font, ngắt trang và ghi nhận kích thước/thời gian render cơ bản. | Kết quả test render PDF cục bộ |
-| Thứ 5 (`10/12/2026`) | 19:30 - 21:30 | 2.0h | - Rà soát bộ ảnh minh chứng Tuần 1 (`docs/evidence/week1/`).<br>- Hoàn thiện Worklog Tuần 1 và rà soát báo cáo tiến độ.<br>- Kiểm tra chi phí Billing trên AWS Learner Lab và tắt phiên Lab. | File `docs/worklogs/NHAT_KY_CONG_VIEC_TUAN_1.md`<br>Ảnh chụp Billing/Cost |
+| Thứ 5 (`10/12/2026`) | 06:00 - 10:00 | 4.0h | - Rà soát bộ ảnh minh chứng Tuần 1 (`docs/evidence/week1/`).<br>- Hoàn thiện Worklog Tuần 1 và rà soát báo cáo tiến độ.<br>- Kiểm tra chi phí Billing trên AWS Learner Lab và tắt phiên Lab. | File `docs/worklogs/NHAT_KY_CONG_VIEC_TUAN_1.md`<br>Ảnh chụp Billing/Cost |
