@@ -1,0 +1,65 @@
+{
+  "template": "report",
+  "data": {
+    "report_id": "RPT-HK1-2026-24110300",
+    "institution_name": "TRƯỜNG ĐẠI HỌC CÔNG NGHỆ KỸ THUẬT TP. HỒ CHÍ MINH",
+    "faculty": "Khoa Công nghệ Thông tin",
+    "report_title": "PHIẾU XÁC NHẬN KẾT QUẢ HỌC TẬP & THỰC HÀNH",
+    "academic_term": "Học kỳ 1 (Đợt 2) — Năm học 2026–2027",
+    "issue_date": "10/12/2026",
+    "student_name": "Võ Thành Phát",
+    "student_id": "24110300",
+    "class_name": "24110CLST2",
+    "hometown": "TP. Hồ Chí Minh",
+    "email": "24110300@student.hcmute.edu.vn",
+    "subjects": [
+      {
+        "code": "CLOU330185",
+        "name": "Điện toán Đám mây (Cloud Computing)",
+        "credits": 3,
+        "midterm": 9.0,
+        "final": 9.5,
+        "total": 9.3,
+        "letter_grade": "A+"
+      },
+      {
+        "code": "SENG331079",
+        "name": "Phát triển Phần mềm Hướng Dịch vụ",
+        "credits": 3,
+        "midterm": 8.5,
+        "final": 9.0,
+        "total": 8.8,
+        "letter_grade": "A"
+      },
+      {
+        "code": "INSE330380",
+        "name": "An toàn Hệ thống & Bảo mật Mạng",
+        "credits": 3,
+        "midterm": 8.0,
+        "final": 8.8,
+        "total": 8.5,
+        "letter_grade": "A"
+      },
+      {
+        "code": "DBMS330284",
+        "name": "Hệ quản trị Cơ sở dữ liệu Phân tán",
+        "credits": 3,
+        "midterm": 8.5,
+        "final": 8.5,
+        "total": 8.5,
+        "letter_grade": "A"
+      },
+      {
+        "code": "DEVO320185",
+        "name": "Tự động hóa Hạ tầng & Container (IaC)",
+        "credits": 2,
+        "midterm": 9.2,
+        "final": 9.6,
+        "total": 9.4,
+        "letter_grade": "A+"
+      }
+    ],
+    "remarks": "Sinh viên hoàn thành tốt các bài thực hành AWS Learner Lab (Modules 1–10) và tích cực tham gia đồ án nhóm Serverless: xây dựng dịch vụ tạo PDF tiếng Việt qua AWS Lambda Container Image, ECR, S3 Presigned URL và API Gateway.",
+    "advisor_name": "TS. Huỳnh Xuân Phụng"
+  }
+}

@@ -239,23 +239,72 @@ Template định nghĩa đầy đủ S3 Bucket, CloudWatch LogGroup (7 ngày), H
 
 ---
 
-## 6. BỘ MẪU TÀI LIỆU HTML, FONT TIẾNG VIỆT & DỮ LIỆU THỬ NGHIỆM (PHẦN SV2)
+## 6. BỘ MẪU TÀI LIỆU HTML, FONT TIẾNG VIỆT & KẾT QUẢ KIỂM THỬ CỤC BỘ (PHẦN SV2)
 
-*(Hạng mục do thành viên **Võ Thành Phát — MSSV `24110300`** phụ trách hoàn thiện trong Tuần 1; Trưởng nhóm chỉ tổng hợp đặc tả giao diện và tiêu chuẩn đầu ra).*
+*(Hạng mục do thành viên **Võ Thành Phát — MSSV `24110300`** thực hiện trong Tuần 1; Trưởng nhóm chỉ tổng hợp đặc tả giao diện và tiêu chuẩn đầu ra).*
 
-### 6.1. Đặc tả 3 mẫu tài liệu HTML/CSS và bộ font tiếng Việt
+### 6.1. Ba mẫu tài liệu HTML/CSS (`src/templates/`)
 
-| Tên `template` | Khổ giấy (`@page`) | Nội dung chính |
-| :--- | :--- | :--- |
-| `invoice` | A4 Portrait | Hóa đơn bán hàng / GTGT: thông tin bên bán/mua, bảng sản phẩm, thuế VAT, tổng tiền. |
-| `certificate` | A4 Landscape | Chứng chỉ hoàn thành khóa học: khung viền, họ tên học viên tiếng Việt, khóa học, ngày cấp, chữ ký. |
-| `report` | A4 Portrait | Phiếu xác nhận / Báo cáo học tập: thông tin sinh viên, bảng điểm và nhận xét. |
+| Tên `template` | File | Khổ giấy (`@page`) | Nội dung chính |
+| :--- | :--- | :--- | :--- |
+| `invoice` | `invoice.html` | A4 Portrait | Hóa đơn GTGT: thông tin bên bán/mua, bảng hàng hóa nhiều dòng, thuế VAT, tổng tiền (định dạng `1.500.000` bằng bộ lọc `format_vnd`). |
+| `certificate` | `certificate.html` | A4 Landscape | Chứng chỉ hoàn thành khóa học: logo, khung viền, họ tên học viên, tên khóa học, ngày cấp, hai khối chữ ký, huy hiệu xác thực. |
+| `report` | `report.html` | A4 Portrait | Phiếu xác nhận / báo cáo học tập: thông tin sinh viên, bảng điểm các học phần và nhận xét. |
 
-- **Font tiếng Việt (`fonts/`):** Bộ font mã nguồn mở giấy phép SIL OFL (`Noto Sans` / `Be Vietnam Pro`, đủ Regular, Bold, Italic) để nhúng vào `/usr/share/fonts/custom/` trong container.
+Cả 3 mẫu dùng chung một cách tổ chức: khai báo `@font-face` trỏ tới `font_base_uri`, đặt khổ giấy bằng `@page`, và chỉ lấy dữ liệu từ biến `data` do Jinja2 truyền vào. Riêng `certificate` cho phép truyền logo riêng qua trường tùy chọn `data.logo_uri` (chuỗi `data:image/png;base64,...`); nếu không có trường này, mẫu dùng logo mặc định `src/templates/assets/logo_hcmute.png`.
 
-### 6.2. Kế hoạch kiểm thử JSON payload và dấu tiếng Việt cục bộ (`tests/`)
-- Xây dựng 3 tệp JSON mẫu (`sample_invoice.json`, `sample_certificate.json`, `sample_report.json`) chứa đầy đủ tổ hợp dấu tiếng Việt phức tạp (`Nguyễn Thị Ánh Tuyết`, `Đắk Lắk`, `Thừa Thiên Huế`, `Hóa đơn GTGT`).
-- Kiểm tra ngắt trang bảng nhiều dòng, căn lề chuẩn A4 và ghi nhận thời gian/kích thước render cục bộ làm mốc đối chiếu với Lambda ở Tuần 2 & Tuần 4.
+### 6.2. Font tiếng Việt (`fonts/`)
+
+- **Font sử dụng:** **Be Vietnam Pro**, giấy phép **SIL Open Font License 1.1** (kèm tệp `LICENSE-BeVietnamPro-OFL.txt`), gồm 4 kiểu: Regular, Bold, Italic, BoldItalic (`.ttf`).
+- **Cách nhúng:** khi chạy cục bộ, template đọc font từ thư mục `fonts/` của dự án; trong container, `infra/Dockerfile` sao chép `fonts/` vào `/usr/share/fonts/custom/` và chạy `fc-cache -fv`. Hàm `_resolve_font_dir()` trong renderer tự chọn đúng thư mục ở mỗi môi trường.
+- **Phủ ký tự:** đã kiểm tra đủ các nguyên âm có dấu tiếng Việt (Ă, Â, Đ, Ê, Ô, Ơ, Ư và các tổ hợp dấu), dấu gạch ngang `—`, `–` và ký hiệu `₫`.
+- **Chỉ dùng font của dự án:** chữ trong huy hiệu SVG của chứng chỉ cũng khai báo `Be Vietnam Pro`. Nhờ vậy PDF chỉ nhúng 4 kiểu font của dự án, không phụ thuộc font hệ thống (container Lambda không có sẵn các font như Verdana của Windows).
+
+### 6.3. Dữ liệu JSON mẫu (`tests/`)
+
+Ba tệp `sample_invoice.json`, `sample_certificate.json`, `sample_report.json` có cùng cấu trúc `{ "template": "...", "data": { ... } }`, khớp với API Contract `POST /generate-pdf` ở mục 4.2. Dữ liệu cố ý chứa nhiều tổ hợp dấu tiếng Việt phức tạp (`Nguyễn Thị Ánh Tuyết`, `Đắk Lắk`, `Võ Thành Phát`, `Điện toán Đám mây`, `Hệ quản trị Cơ sở dữ liệu Phân tán`) để kiểm tra hiển thị font.
+
+| Template | Các trường dữ liệu chính trong `data` |
+| :--- | :--- |
+| `invoice` | `invoice_number`, `issue_date`, `due_date`, thông tin `seller_*` / `customer_*`, `payment_method`, `currency`, `tax_rate`, `items[]` (`name`, `unit`, `qty`, `unit_price`), `notes` |
+| `certificate` | `certificate_id`, `logo_uri` (tùy chọn), `organization_name`, `title`, `recipient_name`, `recipient_id`, `course_name`, `project_name`, `duration_hours`, `completion_date`, `grade`, `instructor_*`, `coordinator_*`, `verification_note` |
+| `report` | `report_id`, `institution_name`, `faculty`, `report_title`, `academic_term`, `issue_date`, `student_name`, `student_id`, `class_name`, `subjects[]`, `remarks`, `advisor_name` |
+
+### 6.4. Module render và cách kiểm thử cục bộ
+
+Hàm `render_pdf(template_name, data)` trong `src/renderer/pdf_renderer.py` thực hiện các bước sau:
+
+1. Kiểm tra `template_name` thuộc tập cho phép (`invoice`, `certificate`, `report`); nếu không, báo lỗi `TemplateNotFoundError` (tương ứng mã `404` ở API).
+2. Render HTML bằng Jinja2 với `autoescape` bật, chống chèn mã HTML/XSS từ dữ liệu JSON.
+3. Chuyển HTML sang PDF bằng WeasyPrint với `url_fetcher` giới hạn: chỉ cho phép URI `data:` và tệp nằm trong `fonts/` hoặc `assets/`; mọi URL ngoài hoặc tệp ngoài hai thư mục này bị chặn (phòng SSRF / Local File Inclusion).
+4. Trả về `pdf_bytes`, `render_time_ms` (đo bằng `time.perf_counter()` cho cả hai bước render HTML và ghi PDF), `file_size_bytes` và `sha256`.
+
+Script `tests/test_local_render.py` đọc lần lượt 3 tệp JSON mẫu, gọi `render_pdf`, kiểm tra kết quả bắt đầu bằng `%PDF-`, ghi tệp vào `tests/output/` và in một dòng kết quả cho mỗi template. Lệnh chạy: `py tests/test_local_render.py`.
+
+### 6.5. Kết quả kiểm thử cục bộ (ngày 10/12/2026)
+
+Môi trường: máy Windows cá nhân của sinh viên, WeasyPrint chạy trực tiếp (không qua Lambda), bộ font Be Vietnam Pro. Mỗi template chạy một lần bằng script ở mục 6.4.
+
+| Template | Khổ giấy | Số trang | Thời gian render (ms) | Dung lượng | SHA-256 (16 ký tự đầu) |
+| :--- | :--- | :---: | :---: | :---: | :--- |
+| `invoice` | A4 Portrait | 1 | 248.14 | 22.157 byte (21,6 KB) | `46b70a67b5a661a7` |
+| `certificate` | A4 Landscape | 1 | 293.59 | 78.902 byte (77,1 KB) | `3c394da63291fbaf` |
+| `report` | A4 Portrait | 1 | 210.94 | 23.798 byte (23,2 KB) | `91d45e590f846bcd` |
+| **Trung bình** | — | — | **250.89** | **≈ 41.619 byte (40,6 KB)** | — |
+
+**Nhận xét:**
+- Cả 3 template đều render dưới 300 ms và dưới 80 KB. Chứng chỉ có dung lượng lớn hơn hai mẫu còn lại vì có thêm logo và huy hiệu đồ họa.
+- Cả 3 tệp đều ra đúng 1 trang A4 (invoice và report dọc, certificate ngang), không tràn trang.
+- Dấu tiếng Việt hiển thị đầy đủ và không lỗi ký tự trên cả 3 tệp; mỗi tệp chỉ nhúng các kiểu font Be Vietnam Pro (hóa đơn và báo cáo nhúng 3 kiểu, chứng chỉ nhúng 4 kiểu).
+- Tính toàn vẹn: mỗi tệp có giá trị `sha256` riêng, làm cơ sở cho hướng ký số / xác thực ở Phase 2 (mục 1.3).
+
+**Phạm vi của số liệu:** đây là mốc cục bộ, chỉ đo một lần chạy trên máy cá nhân, chưa bao gồm cold start, upload S3 hay độ trễ mạng. Số liệu trên Lambda với các mức RAM 512/1024/1536/2048 MB sẽ được đo ở Tuần 2 và Tuần 4 để đối chiếu.
+
+### 6.6. Lưu ý kỹ thuật và hướng tiếp theo
+
+- **Phiên bản WeasyPrint:** `requirements.txt` dùng `weasyprint==70.0`. Bản `62.3` ban đầu làm bố cục chứng chỉ bị vỡ (chữ dồn thành một cột hẹp) khi thử nghiệm, nên nhóm nâng lên 70.0. Dockerfile cài theo `requirements.txt`, vì vậy bản trong container sẽ khớp với bản đã kiểm thử; cần chạy lại test trong container ở Tuần 2 để xác nhận.
+- **Điểm vào Lambda:** `infra/Dockerfile` đã khai báo `CMD ["src.handler.lambda_handler"]`; file `src/handler.py` sẽ được hoàn thiện ở Tuần 2 (mục 9).
+- **Định hướng mở rộng cho chứng chỉ:** cho phép tổ chức tự cung cấp logo (đã hỗ trợ qua `logo_uri`), cùng với ảnh chữ ký và dấu mộc riêng; ảnh lớn sẽ được lưu trên S3 private thay vì gửi trực tiếp trong JSON. Chữ ký số mật mã thuộc Phase 2 (mục 1.3).
 
 ---
 
@@ -278,16 +327,16 @@ Template định nghĩa đầy đủ S3 Bucket, CloudWatch LogGroup (7 ngày), H
 | Buổi 1 (Thứ 6, 04/12/2026) | 19:30 – 21:30 | 2.0h | Nghiên cứu AWS Lambda Container Image, Amazon ECR, S3 Presigned URL; so sánh WeasyPrint vs Headless Chromium. | Bảng so sánh công nghệ & quyết định chọn WeasyPrint |
 | Buổi 2 (Chủ nhật, 06/12/2026) | 14:00 – 16:30 | 2.5h | Thiết kế kiến trúc Serverless tổng thể, vẽ sơ đồ kiến trúc, luồng dữ liệu và giới hạn Concurrency ≤ 10. | `docs/architecture/THIET_KE_KIEN_TRUC_HE_THONG.md` & sơ đồ kiến trúc |
 | Buổi 3 (Thứ 3, 08/12/2026) | 19:30 – 21:30 | 2.0h | Kiểm tra `LabRole` trên AWS Learner Lab (`us-east-1`), khởi tạo S3 Bucket private & ECR Repository kèm Tag chuẩn; chụp minh chứng. | S3 Bucket, ECR Repo, ảnh trong `docs/evidence/week1/` |
-| Buổi 4 (Thứ 4, 09/12/2026) | 6:00 – 8:00 | 2.0h | Khởi tạo Git repository, cấu hình `.gitignore`, soạn `README.md`, `infra/` và `docs/standards/QUY_CHUAN_TAGGING.md`, commit mốc Tuần 1. | Git Repository, IaC & tài liệu quy chuẩn |
+| Buổi 4 (Thứ 4, 09/12/2026) | 5:00 – 7:00 | 2.0h | Khởi tạo Git repository, cấu hình `.gitignore`, soạn `README.md`, `infra/` và `docs/standards/QUY_CHUAN_TAGGING.md`, commit mốc Tuần 1. | Git Repository, IaC & tài liệu quy chuẩn |
 
 **B. Võ Thành Phát (`24110300`) — Tổng: 8.5 giờ**
 
 | Buổi | Khung giờ | Số giờ | Công việc thực hiện | Sản phẩm / Đầu ra |
 | :---: | :---: | :---: | :--- | :--- |
 | Buổi 1 (Thứ 7, 05/12/2026) | 14:00 – 16:00 | 2.0h | Thiết kế API Contract `POST /generate-pdf` và 3 bộ JSON payload mẫu (`invoice`, `certificate`, `report`). | Đặc tả API & 3 cấu trúc JSON mẫu |
-| Buổi 2 (Thứ 2, 07/12/2026) | 19:00 – 22:00 | 3.0h | Chuẩn bị bộ font tiếng Việt (`Noto Sans` / `Be Vietnam Pro`) và thiết kế khung 3 mẫu HTML/CSS chuẩn khổ in A4. | Thư mục `fonts/` và khung 3 mẫu `src/templates/` |
+| Buổi 2 (Thứ 2, 07/12/2026) | 19:00 – 20:00 | 1.0h | Chuẩn bị bộ font tiếng Việt (`Be Vietnam Pro`) và thiết kế khung 3 mẫu HTML/CSS chuẩn khổ in A4. | Thư mục `fonts/` và khung 3 mẫu `src/templates/` |
 | Buổi 3 (Thứ 4, 09/12/2026) | 19:30 – 21:00 | 1.5h | Kiểm thử render PDF tiếng Việt cục bộ với dữ liệu có dấu phức tạp, rà soát bố cục và ngắt trang. | Ghi nhận kết quả test font & bố cục cục bộ |
-| Buổi 4 (Thứ 5, 10/12/2026) | 19:30 – 21:30 | 2.0h | Rà soát bộ ảnh minh chứng Tuần 1, tổng hợp Worklog, kiểm tra Billing và tắt phiên Lab. | Worklog Tuần 1 & Báo cáo tiến độ Tuần 1 |
+| Buổi 4 (Thứ 5, 10/12/2026) | 06:00 – 10:00 | 4.0h | Rà soát bộ ảnh minh chứng Tuần 1, tổng hợp Worklog, kiểm tra Billing và tắt phiên Lab. | Worklog Tuần 1 & Báo cáo tiến độ Tuần 1 |
 
 ---
 
