@@ -327,7 +327,7 @@ Môi trường: máy Windows cá nhân của sinh viên, WeasyPrint chạy trự
 | Buổi 1 (Thứ 6, 04/12/2026) | 19:30 – 21:30 | 2.0h | Nghiên cứu AWS Lambda Container Image, Amazon ECR, S3 Presigned URL; so sánh WeasyPrint vs Headless Chromium. | Bảng so sánh công nghệ & quyết định chọn WeasyPrint |
 | Buổi 2 (Chủ nhật, 06/12/2026) | 14:00 – 16:30 | 2.5h | Thiết kế kiến trúc Serverless tổng thể, vẽ sơ đồ kiến trúc, luồng dữ liệu và giới hạn Concurrency ≤ 10. | `docs/architecture/THIET_KE_KIEN_TRUC_HE_THONG.md` & sơ đồ kiến trúc |
 | Buổi 3 (Thứ 3, 08/12/2026) | 19:30 – 21:30 | 2.0h | Kiểm tra `LabRole` trên AWS Learner Lab (`us-east-1`), khởi tạo S3 Bucket private & ECR Repository kèm Tag chuẩn; chụp minh chứng. | S3 Bucket, ECR Repo, ảnh trong `docs/evidence/week1/` |
-| Buổi 4 (Thứ 4, 09/12/2026) | 6:00 – 8:00 | 2.0h | Khởi tạo Git repository, cấu hình `.gitignore`, soạn `README.md`, `infra/` và `docs/standards/QUY_CHUAN_TAGGING.md`, commit mốc Tuần 1. | Git Repository, IaC & tài liệu quy chuẩn |
+| Buổi 4 (Thứ 4, 09/12/2026) | 5:00 – 7:00 | 2.0h | Khởi tạo Git repository, cấu hình `.gitignore`, soạn `README.md`, `infra/` và `docs/standards/QUY_CHUAN_TAGGING.md`, commit mốc Tuần 1. | Git Repository, IaC & tài liệu quy chuẩn |
 
 **B. Võ Thành Phát (`24110300`) — Tổng: 8.5 giờ**
 

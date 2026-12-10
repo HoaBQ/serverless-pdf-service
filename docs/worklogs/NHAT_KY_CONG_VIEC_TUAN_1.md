@@ -38,7 +38,7 @@
 | Thứ 6 (`04/12/2026`) | 19:30 - 21:30 | 2.0h | - Nghiên cứu AWS Lambda Container Image, Amazon ECR, S3 Presigned URL.<br>- So sánh WeasyPrint vs Headless Chromium về kích thước image, RAM, cold start và hỗ trợ tiếng Việt. | Ghi chú so sánh công nghệ & chốt chọn PDF engine |
 | Chủ nhật (`06/12/2026`) | 14:00 - 16:30 | 2.5h | - Vẽ sơ đồ kiến trúc Serverless tổng thể.<br>- Thiết kế luồng xử lý request/response và xác định giới hạn Concurrency ≤ 10. | Sơ đồ & tài liệu `docs/architecture/THIET_KE_KIEN_TRUC_HE_THONG.md` |
 | Thứ 3 (`08/12/2026`) | 19:30 - 21:30 | 2.0h | - Kiểm tra `LabRole` trên AWS Learner Lab (`us-east-1`).<br>- Khởi tạo S3 Bucket (private) và ECR Repository kèm gắn Tag chuẩn (`Project`, `Owner`, `Environment`).<br>- Chụp ảnh minh chứng Console có Account ID, Region, đồng hồ. | S3 Bucket + ECR Repo<br>Ảnh trong `docs/evidence/week1/` |
-| Thứ 4 (`09/12/2026`) | 06:00 - 08:00 | 2.0h | - Khởi tạo Git repository, cấu hình `.gitignore`, soạn `README.md` và `docs/standards/QUY_CHUAN_TAGGING.md`.<br>- Commit cấu trúc và tài liệu Tuần 1. | Git Repository & Commit Tuần 1 |
+| Thứ 4 (`09/12/2026`) | 05:00 - 07:00 | 2.0h | - Khởi tạo Git repository, cấu hình `.gitignore`, soạn `README.md` và `docs/standards/QUY_CHUAN_TAGGING.md`.<br>- Commit cấu trúc và tài liệu Tuần 1. | Git Repository & Commit Tuần 1 |
 
 ---
 
