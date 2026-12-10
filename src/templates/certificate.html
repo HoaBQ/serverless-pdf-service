@@ -356,7 +356,7 @@
         <div class="recipient-underline"></div>
         <p class="recipient-meta">
           {% if data.recipient_id %}<em>MSSV:</em> <strong>{{ data.recipient_id }}</strong>{% endif %}
-          {% if data.hometown %} · <em>Quê quán:</em> <strong>{{ data.hometown }}</strong>{% endif %}
+          {% if data.class_name %} · <em>Lớp:</em> <strong>{{ data.class_name }}</strong>{% endif %}
         </p>
 
         <p class="course-desc">Đã hoàn thành xuất sắc chương trình đào tạo và đồ án thực hành:</p>
@@ -366,7 +366,6 @@
         {% endif %}
         <p class="course-details">
           {% if data.course_code %}Mã học phần: <strong>{{ data.course_code }}</strong> · {% endif %}
-          {% if data.duration_hours %}Thời lượng: <strong>{{ data.duration_hours }} giờ</strong> · {% endif %}
           Ngày cấp: <strong>{{ data.completion_date | default('10/12/2026') }}</strong>
           {% if data.grade %}<span class="detail-sep">|</span>Xếp loại: <strong>{{ data.grade }}</strong>{% endif %}
         </p>

@@ -7,11 +7,18 @@ import os
 import sys
 from pathlib import Path
 
+# Vietnamese output breaks on Windows consoles with legacy codepages (cp1252/cp437)
+if sys.stdout.encoding and sys.stdout.encoding.lower() != "utf-8":
+    sys.stdout.reconfigure(encoding="utf-8")
+    sys.stderr.reconfigure(encoding="utf-8")
+
 # Support WeasyPrint native Pango/Cairo DLLs from MSYS2 UCRT64 on Windows
 if os.name == "nt" and "WEASYPRINT_DLL_DIRECTORIES" not in os.environ:
-    msys2_ucrt_bin = Path(r"C:\msys64\ucrt64\bin")
-    if msys2_ucrt_bin.is_dir():
-        os.environ["WEASYPRINT_DLL_DIRECTORIES"] = str(msys2_ucrt_bin)
+    for drive in ("C", "D"):
+        msys2_ucrt_bin = Path(rf"{drive}:\msys64\ucrt64\bin")
+        if msys2_ucrt_bin.is_dir() and any(msys2_ucrt_bin.glob("*.dll")):
+            os.environ["WEASYPRINT_DLL_DIRECTORIES"] = str(msys2_ucrt_bin)
+            break
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 if str(PROJECT_ROOT) not in sys.path:

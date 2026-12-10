@@ -191,16 +191,6 @@
     .text-left { text-align: left !important; }
     .text-center { text-align: center !important; }
 
-    .grade-pill {
-      display: inline-block;
-      border: 1px solid #b5b5b5;
-      background: #ffffff;
-      color: #000000;
-      font-weight: 700;
-      padding: 1px 8px;
-      font-size: 9.5pt;
-    }
-
     .remarks-box {
       background: transparent;
       border: none;
@@ -327,7 +317,7 @@
         <td class="text-center">{{ "%.1f" | format(sub.midterm | float) }}</td>
         <td class="text-center">{{ "%.1f" | format(sub.final | float) }}</td>
         <td class="text-center"><strong>{{ "%.1f" | format(sub.total | float) }}</strong></td>
-        <td class="text-center"><span class="grade-pill">{{ sub.letter_grade }}</span></td>
+        <td class="text-center"><strong>{{ sub.letter_grade }}</strong></td>
       </tr>
       {% endfor %}
     </tbody>
