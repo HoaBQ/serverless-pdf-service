@@ -20,9 +20,9 @@ Hệ thống cung cấp dịch vụ tạo tệp PDF tự động (hóa đơn, ch
 ---
 
 ## 🏗️ 3. Kiến trúc hệ thống (Serverless Container Architecture)
-- **Client (Postman / Web / cURL):** Gửi request `POST /generate-pdf` chứa `template_name` và dữ liệu `JSON`.
+- **Client (Postman / Web / cURL):** Gửi request `POST /generate-pdf` chứa `template` (hoặc `template_name`) và dữ liệu `JSON`.
 - **Amazon API Gateway (HTTP API):** Tiếp nhận yêu cầu, kiểm tra hợp lệ, giới hạn lưu lượng (Throttling) và chuyển tiếp tới Lambda.
-- **Amazon ECR:** Lưu trữ Docker container image chứa runtime Python/Node, engine tạo PDF (WeasyPrint/Chromium) và bộ font tiếng Việt.
+- **Amazon ECR:** Lưu trữ Docker container image chứa runtime Python 3.12 (AL2023), engine tạo PDF **WeasyPrint** và bộ font tiếng Việt.
 - **AWS Lambda (Container Image):**
   - Chạy với `LabRole` có sẵn, cấu hình **Memory hợp lý** và **Reserved Concurrency ≤ 10**.
   - Render HTML + JSON → PDF (hỗ trợ đầy đủ dấu tiếng Việt), đo thời gian thực thi (`render_time_ms`) và kích thước tệp (`file_size_bytes`).
@@ -35,21 +35,22 @@ Hệ thống cung cấp dịch vụ tạo tệp PDF tự động (hóa đơn, ch
 ```text
 serverless-pdf-service/
 ├── src/
-│   ├── templates/            # Tối thiểu 3 mẫu HTML (invoice, certificate, report)
-│   ├── renderer/             # Logic render HTML -> PDF (WeasyPrint/Chromium)
-│   └── storage/              # Logic upload S3 & tạo Presigned URL
-├── fonts/                    # Bộ font tiếng Việt (.ttf/.otf) nhúng vào container
+│   ├── handler.py            # Entry point AWS Lambda (API Gateway / RIE -> PDF -> S3)
+│   ├── templates/            # 3 mẫu HTML/Jinja2 (invoice, certificate, report)
+│   ├── renderer/             # Logic render HTML -> PDF (WeasyPrint + Jinja2)
+│   └── storage/              # Logic upload S3 & tạo Presigned URL (boto3)
+├── fonts/                    # Bộ font tiếng Việt Be Vietnam Pro (.ttf) nhúng vào container
 ├── infra/                    # Dockerfile, week1_setup.sh, template.yaml (SAM dùng LabRole)
-├── tests/                    # Payload JSON mẫu & script kiểm thử render cục bộ (Windows: cần MSYS2 UCRT64 + package pango)
+├── tests/                    # Payload JSON mẫu, unit/local handler tests & script kiểm thử (Windows: cần MSYS2 UCRT64 + pango)
 ├── docs/
 │   ├── architecture/         # THIET_KE_KIEN_TRUC_HE_THONG.md & architecture_diagram_week1.png
 │   ├── standards/            # QUY_CHUAN_TAGGING.md (đặt tên, Tagging, giới hạn Learner Lab)
-│   ├── plans/                # KE_HOACH_CHI_TIET_TUAN_1.md
-│   ├── worklogs/             # NHAT_KY_CONG_VIEC_TUAN_1.md & nhật ký các tuần tiếp theo
+│   ├── plans/                # KE_HOACH_CHI_TIET_TUAN_1.md, KE_HOACH_CHI_TIET_TUAN_2.md
+│   ├── research/             # Ghi chú nghiên cứu & quyết định kỹ thuật theo tuần
+│   ├── worklogs/             # NHAT_KY_CONG_VIEC_TUAN_1.md, NHAT_KY_CONG_VIEC_TUAN_2.md
 │   ├── reports/
 │   │   └── week1/            # Bao_Cao_Tuan_1_PDF_Generation_Service.{md,docx,pdf}
-│   └── evidence/
-│       └── week1/            # Ảnh chụp màn hình minh chứng Tuần 1
+│   └── evidence/             # Ảnh chụp minh chứng theo tuần (week1/, week2/)
 ├── .gitignore
 ├── requirements.txt
 └── README.md
