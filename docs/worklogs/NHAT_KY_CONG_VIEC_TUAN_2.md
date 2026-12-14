@@ -34,6 +34,16 @@
 - Bằng chứng: `docs/evidence/week2/01-handler/`.
 - Commit hash: bổ sung sau commit gộp cuối ngày.
 
+### Thứ Hai 14/12/2026 — Bùi Quang Hòa (`24110213`) — ước tính 1.5 giờ
+
+- **Thời lượng 1.5 giờ là ước tính theo các việc và trao đổi trong phiên; cần xác nhận/chỉnh theo thời gian thực tế trước khi nộp worklog.**
+- Bổ sung `tests/test_storage.py` với 4 unit test mock S3 cho upload PDF và TTL presigned URL; người dùng chạy test và xác nhận kết quả `Ran 4 tests` / `OK`.
+- Build container local bằng Docker Desktop với tag `pdf-gen-lambda:week2`; bằng chứng ảnh cho thấy build hoàn tất trên `linux/amd64`, image ID `44d66c1781b2`, disk usage `950 MB`, content size `239 MB`.
+- Rà soát kết quả, phân loại ảnh evidence và cập nhật worklog/evidence README.
+- Bằng chứng: `docs/evidence/week2/02-storage/` và `docs/evidence/week2/03-container/`.
+- Phạm vi: test storage dùng mock, Docker build local; chưa phải ECR push, RIE invocation hay deploy AWS.
+- Commit hash: bổ sung sau commit gộp cuối ngày.
+
 ### Các ngày còn lại
 
 Bổ sung ngày, khung giờ, thời lượng thực tế, đầu việc, commit hash và bằng chứng sau mỗi buổi. Không điền giờ dự kiến như giờ đã làm.
