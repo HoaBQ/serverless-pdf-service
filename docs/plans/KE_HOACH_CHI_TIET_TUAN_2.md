@@ -76,17 +76,16 @@ Ghi ngày, khung giờ và giờ thực tế sau từng buổi trong `docs/workl
 
 ## VI. CHECKLIST NGHIỆM THU TUẦN 2
 
-- [x] Ghi chú nghiên cứu được commit theo ngày, có nguồn tham khảo.
-- [x] `src/storage/s3_storage.py` upload PDF lên S3 private và tạo presigned URL đúng TTL (PR #2 `8c5787f`; unit test riêng và bằng chứng trong `02-storage/`).
-- [x] `src/handler.py` và unit/local tests pass đầy đủ và có ảnh bằng chứng `01-handler/`.
-- [x] Docker image build thành công; RIE xử lý invocation qua port `9000`.
+- [x] Ghi chú nghiên cứu được commit theo ngày, có nguồn tham khảo (`docs/research/week2/2026-12-13-handler-design.md`, 5 nguồn chính thức AWS).
+- [x] `src/storage/s3_storage.py` upload PDF lên S3 private và tạo presigned URL đúng TTL (PR #2 `8c5787f`); unit test riêng `tests/test_storage.py` (4 tests, OK, mock boto3) và bằng chứng `02-storage/storage_tests_pass.png`.
+- [x] `src/handler.py` và unit/local tests pass đầy đủ; bằng chứng `01-handler/handler_local_checks.png` (9/9 PASS).
+- [x] Docker image build thành công; RIE xử lý invocation qua port `9000` (`04-rie/`: 6/6 case 4×200 + 2×400, 4 PDF kiểm thử, container log/summary, commit `5cd7ffd`). Lưu ý giới hạn: RIE local không chứng minh kết nối AWS/S3 thật.
 - [x] Image được push lên ECR; lưu ảnh Console có repository, tag/digest và region.
 - [x] SAM deploy thành công; Lambda dùng `LabRole`, concurrency 5; API hoạt động.
 - [x] PDF được tạo qua endpoint AWS, tải về và lưu tại `docs/evidence/week2/06-sam/aws_rendered_sample.pdf`; ảnh Console deploy thành công đi kèm.
 - [x] Tất cả tài nguyên mới có đủ ba tags chuẩn; ngoại lệ được ghi lại.
 - [x] Mỗi mốc có commit hash đầy đủ, ảnh/bằng chứng, và được liên kết trong worklog tuần 2.
 - [ ] Worklog ghi giờ thực tế của từng thành viên (mỗi người ≥ 8h); báo cáo tuần 2 dẫn chiếu commit/evidence.
-
 
 
 
