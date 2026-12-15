@@ -12,6 +12,11 @@
 | Bùi Quang Hòa (trưởng nhóm) | `24110213` | ≥ 8.0h | Chưa tổng kết |
 | Võ Thành Phát | `24110300` | ≥ 8.0h | 9.5h (2.0 + 3.5 + 4.0) |
 
+## Phân công thực tế
+
+- **Võ Thành Phát (`24110300`):** storage/S3 và khung handler, PR #2 (12/12); kiểm thử RIE, chuẩn bị môi trường AWS CLI/SAM/Docker (15/12 chiều); push ECR, deploy SAM, kiểm tra API/tag/PDF AWS và evidence 05–06 (15/12 tối).
+- **Bùi Quang Hòa (`24110213`):** nghiên cứu và gia cố handler, test local (13/12); test storage và build container local (14/12).
+- Các hạng mục RIE, ECR và SAM deploy do Phát thực hiện; phần còn lại của Hòa ghi vào worklog khi làm.
 ## Nhật ký theo ngày
 
 ### Thứ Bảy 12/12/2026 — Võ Thành Phát (`24110300`) — 2.0 giờ
@@ -69,4 +74,5 @@
 ### Các ngày còn lại
 
 Bổ sung ngày, khung giờ, thời lượng thực tế, đầu việc, commit hash và bằng chứng sau mỗi buổi. Không điền giờ dự kiến như giờ đã làm.
+
 
