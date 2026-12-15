@@ -53,7 +53,7 @@
 - Kiểm tra 4 PDF RIE: 1 trang A4, font Be Vietnam Pro nhúng, dấu tiếng Việt đúng.
 - Bằng chứng: `docs/evidence/week2/04-rie/`.
 - Phạm vi: RIE chạy cục bộ, chưa chứng minh Lambda/API Gateway thật.
-- Commit hash: bổ sung sau commit.
+- Commit hash: `5cd7ffd`.
 
 ### Các ngày còn lại
 

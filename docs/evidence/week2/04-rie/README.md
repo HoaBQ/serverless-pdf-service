@@ -41,4 +41,4 @@ Mở/trích văn bản 4 file PDF trong thư mục này: mỗi file 1 trang A4 (
 - Dòng `Memory Size: 3008 MB / Max Memory Used: 3008 MB` trong `rie_container.log` là giá trị mặc định của RIE, **không** phải mức bộ nhớ thực tế; số liệu bộ nhớ thật lấy từ CloudWatch sau khi deploy.
 - Không lưu credentials, session token hoặc presigned URL còn hiệu lực trong thư mục này.
 
-Commit: điền hash sau khi commit.
+Commit: `5cd7ffd`.
