@@ -1,4 +1,4 @@
-<#
+﻿<#
   Week 2: build image -> push ECR -> sam deploy -> goi API -> tai PDF bang chung.
   Chay tu thu muc goc repo, trong PowerShell da dan 3 bien AWS (Learner Lab > AWS Details > AWS CLI).
   Yeu cau: Docker Desktop dang chay, AWS CLI, SAM CLI. Da chay infra/week1_setup.sh (S3 + ECR) tren cung account.
@@ -36,9 +36,9 @@ aws ecr describe-images --repository-name pdf-gen-lambda --region $Region --quer
 Write-Host "== [4/6] SAM validate + deploy ==" -ForegroundColor Cyan
 sam validate --template-file infra/template.yaml --region $Region; Check "sam validate"
 sam deploy --template-file infra/template.yaml --stack-name $StackName --region $Region `
-  --resolve-s3 --capabilities CAPABILITY_IAM --no-confirm-changeset --no-fail-on-empty-changeset `
+  --resolve-s3 --image-repository $repo --capabilities CAPABILITY_IAM --no-confirm-changeset --no-fail-on-empty-changeset `
   --tags "Project=PDFGenService" "Owner=24110213_24110300" "Environment=Development" `
-  --parameter-overrides "ImageUri=$uri" "OutputBucketName=$Bucket" "CreateOutputBucket=false" "LambdaMemoryMB=$Memory" "ReservedConcurrencyLimit=$ReservedConcurrency"
+  --parameter-overrides "ImageUri=$uri" "OutputBucketName=$Bucket" "CreateOutputBucket=false" "LambdaMemoryMB=$Memory" "ReservedConcurrencyLimit=$ReservedConcurrency" "OwnerTag=24110213_24110300"
 Check "sam deploy"
 
 Write-Host "== [5/6] Goi API that ==" -ForegroundColor Cyan
@@ -55,3 +55,5 @@ Invoke-WebRequest -Uri $resp.presigned_url -OutFile $pdf
 Write-Host "Da luu $pdf ($((Get-Item $pdf).Length) bytes). Khong commit presigned URL."
 aws lambda get-function-configuration --function-name PDFGenService-Generator --region $Region --query "{Memory:MemorySize,Timeout:Timeout,Role:Role,Image:CodeSha256}" --output table
 aws lambda get-function-concurrency --function-name PDFGenService-Generator --region $Region
+
+
