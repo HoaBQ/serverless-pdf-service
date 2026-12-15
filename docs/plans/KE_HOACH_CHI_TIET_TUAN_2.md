@@ -48,7 +48,7 @@ Mỗi thành viên dành tối thiểu 8 giờ trong tuần. Phân công có th�
 | Thành viên | Trọng tâm | Phân bổ dự kiến | Tổng dự kiến |
 |---|---|---|---:|
 | Bùi Quang Hòa (`24110213`) | Điều phối API/handler, đồng bộ PR #2, container và RIE; ECR/SAM, kiểm tra tags và ảnh Console. | `13/12` nghiên cứu + handler/tests (3.0h); `14/12` Docker build (1.5h); `15/12` RIE (1.5h); `16/12` ECR + SAM deploy (1.5h); `17/12` rà tags/Billing & báo cáo (1.0h). | 8.5h |
-| Võ Thành Phát (`24110300`) | Storage/S3 (`8c5787f`), unit test storage, kiểm thử RIE/API AWS, rà soát PDF AWS và báo cáo/worklog. | `12/12` handler + storage PR #2 (2.5h); `14/12` storage unit tests + evidence (2.0h); `15/12` kiểm thử RIE (1.5h); `16/12` kiểm tra API AWS (1.0h); `17/12` PDF/evidence/worklog (1.5h). | 8.5h |
+| Võ Thành Phát (`24110300`) | Storage/S3 (`8c5787f`), handler + PR #2, kiểm thử RIE, kiểm tra API AWS, rà soát PDF AWS và evidence/worklog/báo cáo. | `12/12` `20:30–22:30` storage/S3 + handler + PR #2 (2.0h); `15/12` `12:30–16:00` kiểm thử RIE + chuẩn bị môi trường AWS CLI/SAM/Docker (3.5h); `15/12` `19:00–22:30` kiểm tra API AWS + rà soát PDF AWS + evidence/worklog (3.5h). | 9.0h |
 
 Ghi ngày, khung giờ và giờ thực tế sau từng buổi trong `docs/worklogs/NHAT_KY_CONG_VIEC_TUAN_2.md`; liên kết mỗi đầu việc đến commit hash và đường dẫn bằng chứng.
 

@@ -46,6 +46,7 @@ venv.bak/
 tests/output/
 *.pdf
 !docs/reports/**/*.pdf
+!docs/evidence/**/*.pdf
 
 # Testing & logs
 .pytest_cache/

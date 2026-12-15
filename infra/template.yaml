@@ -28,13 +28,28 @@ Parameters:
   ReservedConcurrencyLimit:
     Type: Number
     Default: 5
-    MinValue: 1
+    MinValue: 0
     MaxValue: 10
+    Description: >
+      Reserved concurrency (<= 10). Dat 0 de khong reserve neu Learner Lab bao loi
+      UnreservedConcurrentExecution (gioi han tai khoan = 10).
+  CreateOutputBucket:
+    Type: String
+    Default: 'false'
+    AllowedValues: ['true', 'false']
+    Description: >
+      'false' (mac dinh): dung bucket da tao boi infra/week1_setup.sh (OutputBucketName).
+      'true': de stack tu tao bucket moi.
+
+Conditions:
+  CreateBucket: !Equals [!Ref CreateOutputBucket, 'true']
+  UseReservedConcurrency: !Not [!Equals [!Ref ReservedConcurrencyLimit, 0]]
 
 Resources:
   # 1. Amazon S3 Private Bucket luu PDF dau ra
   PdfOutputBucket:
     Type: AWS::S3::Bucket
+    Condition: CreateBucket
     Properties:
       BucketName: !Ref OutputBucketName
       PublicAccessBlockConfiguration:
@@ -94,10 +109,10 @@ Resources:
       Role: !Sub arn:aws:iam::${AWS::AccountId}:role/LabRole
       MemorySize: !Ref LambdaMemoryMB
       Timeout: 30
-      ReservedConcurrentExecutions: !Ref ReservedConcurrencyLimit
+      ReservedConcurrentExecutions: !If [UseReservedConcurrency, !Ref ReservedConcurrencyLimit, !Ref 'AWS::NoValue']
       Environment:
         Variables:
-          BUCKET_NAME: !Ref PdfOutputBucket
+          BUCKET_NAME: !Ref OutputBucketName
           PRESIGNED_TTL: '600'
           ENVIRONMENT: !Ref EnvironmentName
       Events:
@@ -118,7 +133,7 @@ Outputs:
     Value: !Sub https://${PdfHttpApi}.execute-api.${AWS::Region}.amazonaws.com/prod/generate-pdf
   S3BucketName:
     Description: Ten S3 Bucket private luu tru PDF
-    Value: !Ref PdfOutputBucket
+    Value: !Ref OutputBucketName
   LambdaFunctionArn:
     Description: ARN ham Lambda Container Image
     Value: !GetAtt PdfGeneratorFunction.Arn
