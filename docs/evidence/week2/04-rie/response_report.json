@@ -1,0 +1,14 @@
+﻿{
+    "statusCode":  200,
+    "status":  "success",
+    "template":  "report",
+    "bucket":  "pdf-gen-output-24110300",
+    "key":  "pdfs/report/20261215-075123-18a4afe2.pdf",
+    "s3_key":  "pdfs/report/20261215-075123-18a4afe2.pdf",
+    "url":  "\u003credacted\u003e",
+    "presigned_url":  "\u003credacted\u003e",
+    "expires_in":  600,
+    "render_time_ms":  98.51,
+    "file_size_bytes":  23488,
+    "sha256":  "b819e06aaebec342bed9f6f2bb26b88bb17d983417ece102dedda70833c2cd64"
+}

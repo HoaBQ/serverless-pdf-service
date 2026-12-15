@@ -1,0 +1,12 @@
+﻿
+Case             Expect Status Pass WallMs RenderMs SizeBytes
+----             ------ ------ ---- ------ -------- ---------
+invoice_cold        200    200 True   2445   122.37     22119
+certificate         200    200 True   1315   184.82     77666
+report              200    200 True    708    98.51     23488
+invoice_warm        200    200 True    739   101.14     22119
+err_bad_template    400    400 True     27                   
+err_missing_data    400    400 True     38                   
+
+
+

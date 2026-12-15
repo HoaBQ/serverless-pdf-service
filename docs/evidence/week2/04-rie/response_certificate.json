@@ -1,0 +1,14 @@
+﻿{
+    "statusCode":  200,
+    "status":  "success",
+    "template":  "certificate",
+    "bucket":  "pdf-gen-output-24110300",
+    "key":  "pdfs/certificate/20261215-075122-4cb5e661.pdf",
+    "s3_key":  "pdfs/certificate/20261215-075122-4cb5e661.pdf",
+    "url":  "\u003credacted\u003e",
+    "presigned_url":  "\u003credacted\u003e",
+    "expires_in":  600,
+    "render_time_ms":  184.82,
+    "file_size_bytes":  77666,
+    "sha256":  "c33933cec22933eff29cf5215d8c439ab16197799a784cf74429732572661542"
+}

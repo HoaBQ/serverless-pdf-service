@@ -14,12 +14,12 @@
 
 ## Nhật ký theo ngày
 
-### Thứ Bảy 12/12/2026 — Võ Thành Phát (`24110300`) — 2.5 giờ
+### Thứ Bảy 12/12/2026 — Võ Thành Phát (`24110300`) — 2.0 giờ
 
-- Khung giờ: `19:45–22:15` (2.5 giờ, đối chiếu theo mốc tạo commit `22:06` và merge PR #2 lúc `22:07`; SV2 xác nhận lại nếu làm sớm hơn).
-- `19:45–20:30`: khởi tạo module `src/storage/` (`__init__.py`, `s3_storage.py` với `upload_pdf` và `generate_presigned_url` dùng `boto3`, `DEFAULT_PRESIGNED_TTL = 600`).
-- `20:30–21:30`: viết khung `src/handler.py` nhận payload JSON, render PDF, upload vào prefix `pdfs/` trên S3 và trả presigned URL kèm metrics.
-- `21:30–22:15`: viết `tests/test_handler.py` (5 unit test mock S3 & renderer), tạo nhánh và merge PR #2 (`ba8f6e3`) lúc `22:07`.
+- Khung giờ: `20:30–22:30` (2.0 giờ; khớp mốc tạo commit `22:06` và merge PR #2 lúc `22:07`).
+- Khởi tạo module `src/storage/` (`__init__.py`, `s3_storage.py` với `upload_pdf` và `generate_presigned_url` dùng `boto3`, `DEFAULT_PRESIGNED_TTL = 600`).
+- Viết khung `src/handler.py` nhận payload JSON, render PDF, upload vào prefix `pdfs/` trên S3 và trả presigned URL kèm metrics.
+- Viết `tests/test_handler.py` (5 unit test mock S3 & renderer), tạo nhánh và merge PR #2 (`ba8f6e3`) lúc `22:07`.
 - Commit / PR: `8c5787f5eed05927ec8d03033908a4809a617bda` (merge PR #2 `ba8f6e33d57d86db3e7df58c054125746dcd7bcb`).
 
 ### Chủ Nhật 13/12/2026 — Bùi Quang Hòa (`24110213`) — 3.0 giờ
@@ -43,6 +43,17 @@
 - Bằng chứng: `docs/evidence/week2/02-storage/` và `docs/evidence/week2/03-container/`.
 - Phạm vi: test storage dùng mock, Docker build local; chưa phải ECR push, RIE invocation hay deploy AWS.
 - Commit hash: bổ sung sau commit gộp cuối ngày.
+
+### Thứ Ba 15/12/2026 — Võ Thành Phát (`24110300`) — buổi chiều
+
+- Khung giờ: `12:30–16:00` (3.5 giờ; SV đã xác nhận).
+- ~`13:30`: chạy `infra/week1_setup.sh` trên AWS Learner Lab (account `453958680615`, CloudShell, `06:32 UTC`), kiểm tra tag S3/ECR, Block Public Access và 3 prefix `pdfs/`.
+- Cài AWS CLI, SAM CLI, WSL và Docker Desktop trên máy cá nhân.
+- `14:49–14:51`: chạy `infra/week2_rie_test.ps1 -Build` (build 79 s); 6/6 request đúng kỳ vọng (4×200, 2×400); cold start 2445 ms, warm 739 ms.
+- Kiểm tra 4 PDF RIE: 1 trang A4, font Be Vietnam Pro nhúng, dấu tiếng Việt đúng.
+- Bằng chứng: `docs/evidence/week2/04-rie/`.
+- Phạm vi: RIE chạy cục bộ, chưa chứng minh Lambda/API Gateway thật.
+- Commit hash: bổ sung sau commit.
 
 ### Các ngày còn lại
 

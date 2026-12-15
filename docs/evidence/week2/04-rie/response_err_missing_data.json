@@ -1,0 +1,9 @@
+﻿{
+    "statusCode":  400,
+    "error":  "Both \u0027template\u0027 (or \u0027template_name\u0027) string and \u0027data\u0027 JSON object are required.",
+    "allowed_templates":  [
+                              "invoice",
+                              "certificate",
+                              "report"
+                          ]
+}

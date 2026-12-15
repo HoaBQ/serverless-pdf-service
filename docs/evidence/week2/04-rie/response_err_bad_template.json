@@ -1,0 +1,4 @@
+﻿{
+    "statusCode":  400,
+    "error":  "Unsupported template \u0027nope\u0027. Allowed: invoice, certificate, report"
+}
