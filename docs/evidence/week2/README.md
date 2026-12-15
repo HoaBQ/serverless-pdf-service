@@ -10,6 +10,7 @@ Thư mục này lưu evidence cho từng mốc tuần 2. Ghi commit hash đầy 
 | `04-rie` | Lambda RIE trên port 9000 | `04-rie/README.md`, `rie_summary.txt` — 6/6 case đúng kỳ vọng (4×200, 2×400), chạy `15/12/2026 14:49` | `5cd7ffd50ea7378e686120a359beb64f5ac0070b` |
 | `05-ecr` | ECR image tag/digest trên Console | `05-ecr/ecr_image_v1_0.png`, `05-ecr/README.md` (v1.0, digest `798c1de2...8a9f`, push 15/12/2026 21:37) | `b968990de150bd382b5d89643a0a5ea71a3db83a` |
 | `06-sam` | SAM deploy, tài nguyên AWS và PDF render từ AWS | `06-sam/README.md`, 6 ảnh Console, `aws_rendered_sample.pdf` (API 3 lần, 77666 bytes) | `b968990de150bd382b5d89643a0a5ea71a3db83a` |
+| `07-billing` | Billing / chi phí Tuần 2 | `07-billing/README.md`, `billing_cost.png`, `learner_lab_cost.png` — Learner Lab `Used $0 of $50`, Cost Explorer `$0.00`, chụp `15/12/2026 23:05` | `da9a4a6e32fc73901588f5eda19c8525602bfac9` |
 
 Không ghi credentials, session token hoặc presigned URL còn hiệu lực vào evidence.
 
