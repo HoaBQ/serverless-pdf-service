@@ -31,7 +31,7 @@ if os.name == "nt" and "WEASYPRINT_DLL_DIRECTORIES" not in os.environ:
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-os.environ.setdefault("BUCKET_NAME", "pdf-gen-output-24110213")
+os.environ.setdefault("BUCKET_NAME", "pdf-gen-output-24110300")
 os.environ.setdefault("PRESIGNED_TTL", "600")
 
 from src import handler  # noqa: E402

@@ -17,7 +17,7 @@ Parameters:
     Default: Development
   OutputBucketName:
     Type: String
-    Default: pdf-gen-output-24110213
+    Default: pdf-gen-output-24110300
   ImageUri:
     Type: String
     Description: ECR Image URI (vi du <AccountID>.dkr.ecr.us-east-1.amazonaws.com/pdf-gen-lambda:v1.0)

@@ -9,7 +9,7 @@
 
 | Thành viên | MSSV | Giờ yêu cầu | Giờ thực tế |
 |---|---:|---:|---:|
-| Bùi Quang Hòa (trưởng nhóm) | `24110213` | ≥ 8.0h | Chưa tổng kết |
+| Bùi Quang Hòa (trưởng nhóm) | `24110213` | ≥ 8.0h | 6.5h (3.0 + 1.5 + 2.0); giờ 16/12–17/12 khi làm xong |
 | Võ Thành Phát | `24110300` | ≥ 8.0h | 9.5h (2.0 + 3.5 + 4.0) |
 
 ## Phân công thực tế
@@ -39,9 +39,9 @@
 - Bằng chứng: `docs/evidence/week2/01-handler/`.
 - Commit hash: `afa06d80e9b6e660cc67ded8a2aae35ca73213c4`.
 
-### Thứ Hai 14/12/2026 — Bùi Quang Hòa (`24110213`) — ước tính 1.5 giờ
+### Thứ Hai 14/12/2026 — Bùi Quang Hòa (`24110213`) — 1.5 giờ
 
-- **Thời lượng 1.5 giờ là ước tính theo các việc và trao đổi trong phiên; cần xác nhận/chỉnh theo thời gian thực tế trước khi nộp worklog.**
+- Khung giờ: `19:30–21:00` (1.5 giờ; SV đã xác nhận).
 - Bổ sung `tests/test_storage.py` với 4 unit test mock S3 cho upload PDF và TTL presigned URL; người dùng chạy test và xác nhận kết quả `Ran 4 tests` / `OK`.
 - Build container local bằng Docker Desktop với tag `pdf-gen-lambda:week2`; bằng chứng ảnh cho thấy build hoàn tất trên `linux/amd64`, image ID `44d66c1781b2`, disk usage `950 MB`, content size `239 MB`.
 - Rà soát kết quả, phân loại ảnh evidence và cập nhật worklog/evidence README.
@@ -70,6 +70,15 @@
 - Chụp 7 ảnh Console, viết README `05-ecr` và `06-sam`.
 - Bằng chứng: `docs/evidence/week2/05-ecr/`, `docs/evidence/week2/06-sam/`.
 - Commit hash: `b968990de150bd382b5d89643a0a5ea71a3db83a`.
+
+### Thứ Tư 16/12/2026 — Bùi Quang Hòa (`24110213`) — buổi sáng — 2.0 giờ
+
+- Khung giờ: `05:00–07:00` (2.0 giờ).
+- Rà soát độc lập evidence mốc `05-ecr`, `06-sam` và `07-billing` do SV2 thực hiện buổi tối 15/12: đối chiếu README với ảnh Console (tag/digest/pushed date), cấu hình Lambda (1024 MB, 30 s, `LabRole`, concurrency 5), 3 lần gọi API (879.2 / 844.57 / 878.84 ms, 77666 bytes, cùng sha256), tags chuẩn và billing `$0.00`.
+- Ghi kết quả rà soát vào mục "Rà soát độc lập" trong README từng mốc và tổng hợp tại `docs/evidence/week2/README.md`.
+- Chỉnh bucket name `pdf-gen-output-24110300` cho các file cấu hình/docs còn giữ tên cũ (`infra/template.yaml`, `infra/week1_setup.sh`, `tests/test_handler_local.py`) cho khớp với bucket thật trên account Learner Lab `453958680615`; bảng naming tuần 1 trong `docs/standards/QUY_CHUAN_TAGGING.md` giữ nguyên làm tham chiếu lịch sử, có dòng ghi chú cập nhật.
+- Bằng chứng: mục "Rà soát độc lập (mục 16/12)" trong `docs/evidence/week2/05-ecr/README.md`, `06-sam/README.md`, `07-billing/README.md`.
+- Commit hash: bổ sung sau commit gộp.
 
 ### Các ngày còn lại
 

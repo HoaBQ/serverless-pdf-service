@@ -11,7 +11,7 @@ set -euo pipefail
 # Ten bucket S3 la duy nhat toan cau: moi account dung ten rieng.
 #   BUCKET_NAME=pdf-gen-output-24110300 bash infra/week1_setup.sh
 REGION="${AWS_REGION:-us-east-1}"
-BUCKET_NAME="${BUCKET_NAME:-pdf-gen-output-24110213}"
+BUCKET_NAME="${BUCKET_NAME:-pdf-gen-output-24110300}"
 ECR_REPO="${ECR_REPO:-pdf-gen-lambda}"
 
 TAG_PROJECT="PDFGenService"

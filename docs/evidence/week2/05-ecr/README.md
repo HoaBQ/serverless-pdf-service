@@ -21,3 +21,10 @@
 ## Ảnh
 - `ecr_image_v1_0.png`: repository, tag `v1.0`, digest, ngày push (thấy Account ID, Region, giờ)
 
+## Rà soát độc lập (mục 16/12)
+- Ngày rà soát: 15/12/2026 (buổi tối) — Người rà soát: Bùi Quang Hòa (`24110213`, trưởng nhóm).
+- Đối chiếu README với ảnh `ecr_image_v1_0.png`: tag `v1.0`, digest `sha256:798c1de2...8a9f`, ngày push `2026-12-15 21:37:54 +07:00`, Account `453958680615`, Region `us-east-1` — khớp.
+- Repository/Region/Account ghi trong bảng khớp ảnh Console; kích thước ~239 MB khớp thông tin image local tuần trước.
+- Ghi chú digest cũ `653ea8b5...4c7a` (push 19:38) và nguyên nhân build lại (kéo base image mới) hợp lý, có trong log build.
+- Kết luận: evidence `05-ecr` đầy đủ, nhất quán; đã duyệt.
+

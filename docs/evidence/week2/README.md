@@ -12,6 +12,8 @@ Thư mục này lưu evidence cho từng mốc tuần 2. Ghi commit hash đầy 
 | `06-sam` | SAM deploy, tài nguyên AWS và PDF render từ AWS | `06-sam/README.md`, 6 ảnh Console, `aws_rendered_sample.pdf` (API 3 lần, 77666 bytes) | `b968990de150bd382b5d89643a0a5ea71a3db83a` |
 | `07-billing` | Billing / chi phí Tuần 2 | `07-billing/README.md`, `billing_cost.png`, `learner_lab_cost.png` — Learner Lab `Used $0 of $50`, Cost Explorer `$0.00`, chụp `15/12/2026 23:05` | `da9a4a6e32fc73901588f5eda19c8525602bfac9` |
 
+Rà soát độc lập mốc `05-ecr`, `06-sam`, `07-billing`: Bùi Quang Hòa (`24110213`) — 15/12/2026 (buổi tối); ghi chi tiết trong README từng mốc.
+
 Không ghi credentials, session token hoặc presigned URL còn hiệu lực vào evidence.
 
 

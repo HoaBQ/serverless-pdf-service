@@ -31,3 +31,11 @@ Kết quả ổn định giữa 3 lần gọi. PDF tải về: `aws_rendered_sam
 ## Ảnh
 - `cfn_stack_outputs.png`, `lambda_config_general.png`, `lambda_config_permissions.png`, `lambda_config_concurrency.png`, `lambda_tags.png`, `s3_pdf_objects.png` (thấy Account ID, Region, giờ)
 
+## Rà soát độc lập (mục 16/12)
+- Ngày rà soát: 15/12/2026 (buổi tối) — Người rà soát: Bùi Quang Hòa (`24110213`, trưởng nhóm).
+- Đối chiếu README với 6 ảnh Console: stack `pdf-gen-service` `UPDATE_COMPLETE`; Lambda `PDFGenService-Generator` 1024 MB / 30 s / `LabRole` / concurrency 5; image digest `798c1de2...8a9f` khớp `CodeSha256`; API throttle 5 rps / burst 10; bucket `pdf-gen-output-24110300`; 3 tags đúng chuẩn — khớp hết.
+- Bảng 3 lần gọi API (879.2 / 844.57 / 878.84 ms, 77666 bytes, cùng `sha256`) nhất quán, kết quả ổn định.
+- Ghi chú lỗi đã sửa (`--image-repository` thiếu, tag Owner mất dấu `_`, update-function-code) phản ánh đúng quá trình deploy buổi tối 15/12.
+- `aws_rendered_sample.pdf` 77666 bytes khớp `file_size_bytes` trong bảng — bằng chứng PDF render thật từ AWS hợp lệ.
+- Kết luận: evidence `06-sam` đầy đủ, nhất quán; đã duyệt.
+
