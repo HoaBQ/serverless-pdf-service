@@ -1,4 +1,4 @@
-# KẾ HOẠCH CHI TIẾT TUẦN 2 (WEEK 2 PLAN)
+﻿# KẾ HOẠCH CHI TIẾT TUẦN 2 (WEEK 2 PLAN)
 ## ĐỀ TÀI: DỊCH VỤ TẠO FILE PDF TỰ ĐỘNG VỚI LAMBDA CONTAINER IMAGES
 
 * **Học phần:** Điện toán đám mây — Đợt 2, HK1 (2026–2027)
@@ -48,7 +48,7 @@ Mỗi thành viên dành tối thiểu 8 giờ trong tuần. Phân công có th�
 | Thành viên | Trọng tâm | Phân bổ dự kiến | Tổng dự kiến |
 |---|---|---|---:|
 | Bùi Quang Hòa (`24110213`) | Điều phối API/handler, đồng bộ PR #2, container và RIE; ECR/SAM, kiểm tra tags và ảnh Console. | `13/12` nghiên cứu + handler/tests (3.0h); `14/12` Docker build (1.5h); `15/12` RIE (1.5h); `16/12` ECR + SAM deploy (1.5h); `17/12` rà tags/Billing & báo cáo (1.0h). | 8.5h |
-| Võ Thành Phát (`24110300`) | Storage/S3 (`8c5787f`), handler + PR #2, kiểm thử RIE, kiểm tra API AWS, rà soát PDF AWS và evidence/worklog/báo cáo. | `12/12` `20:30–22:30` storage/S3 + handler + PR #2 (2.0h); `15/12` `12:30–16:00` kiểm thử RIE + chuẩn bị môi trường AWS CLI/SAM/Docker (3.5h); `15/12` `19:00–22:30` kiểm tra API AWS + rà soát PDF AWS + evidence/worklog (3.5h). | 9.0h |
+| Võ Thành Phát (`24110300`) | Storage/S3 (`8c5787f`), handler + PR #2, kiểm thử RIE, kiểm tra API AWS, rà soát PDF AWS và evidence/worklog/báo cáo. | `12/12` `20:30–22:30` storage/S3 + handler + PR #2 (2.0h); `15/12` `12:30–16:00` kiểm thử RIE + chuẩn bị môi trường AWS CLI/SAM/Docker (3.5h); `15/12` `19:00–23:00` kiểm tra API AWS + rà soát PDF AWS + evidence/worklog (4.0h). | 9.5h |
 
 Ghi ngày, khung giờ và giờ thực tế sau từng buổi trong `docs/worklogs/NHAT_KY_CONG_VIEC_TUAN_2.md`; liên kết mỗi đầu việc đến commit hash và đường dẫn bằng chứng.
 
@@ -69,7 +69,7 @@ Ghi ngày, khung giờ và giờ thực tế sau từng buổi trong `docs/workl
 
 - Giá trị tag bắt buộc trên mọi tài nguyên mới: `Project=PDFGenService`, `Owner=24110213_24110300`, `Environment=Development`.
 - Giữ region thống nhất với ECR image URI và SAM deploy (`us-east-1` mặc định). Dùng `LabRole` sẵn có; không tạo IAM user/role mới.
-- Dùng bucket private hiện có (`pdf-gen-output-24110213`), Lifecycle xóa PDF sau 3 ngày; TTL presigned URL mặc định 600 giây; CloudWatch Log retention 7 ngày; Lambda concurrency 5.
+- Dùng bucket private hiện có (`pdf-gen-output-24110300`), Lifecycle xóa PDF sau 3 ngày; TTL presigned URL mặc định 600 giây; CloudWatch Log retention 7 ngày; Lambda concurrency 5.
 - Sau deploy, kiểm tra Billing/Cost Explorer, tránh tạo tài nguyên ngoài stack; khi kết thúc buổi, dừng Learner Lab.
 
 ---
@@ -77,12 +77,15 @@ Ghi ngày, khung giờ và giờ thực tế sau từng buổi trong `docs/workl
 ## VI. CHECKLIST NGHIỆM THU TUẦN 2
 
 - [ ] Ghi chú nghiên cứu được commit theo ngày, có nguồn tham khảo.
-- [x] `src/storage/s3_storage.py` upload PDF lên S3 private và tạo presigned URL đúng TTL (PR #2 `8c5787f` — chờ bổ sung unit test riêng & bằng chứng `02-storage/`).
-- [ ] `src/handler.py` và unit/local tests pass đầy đủ và có ảnh bằng chứng `01-handler/`.
-- [ ] Docker image build thành công; RIE xử lý invocation qua port `9000`.
-- [ ] Image được push lên ECR; lưu ảnh Console có repository, tag/digest và region.
-- [ ] SAM deploy thành công; Lambda dùng `LabRole`, concurrency 5; API hoạt động.
-- [ ] PDF được tạo qua endpoint AWS, tải về và lưu tại `docs/evidence/week2/06-sam/aws_rendered_sample.pdf`; ảnh Console deploy thành công đi kèm.
-- [ ] Tất cả tài nguyên mới có đủ ba tags chuẩn; ngoại lệ được ghi lại.
+- [x] `src/storage/s3_storage.py` upload PDF lên S3 private và tạo presigned URL đúng TTL (PR #2 `8c5787f`; unit test riêng và bằng chứng trong `02-storage/`).
+- [x] `src/handler.py` và unit/local tests pass đầy đủ và có ảnh bằng chứng `01-handler/`.
+- [x] Docker image build thành công; RIE xử lý invocation qua port `9000`.
+- [x] Image được push lên ECR; lưu ảnh Console có repository, tag/digest và region.
+- [x] SAM deploy thành công; Lambda dùng `LabRole`, concurrency 5; API hoạt động.
+- [x] PDF được tạo qua endpoint AWS, tải về và lưu tại `docs/evidence/week2/06-sam/aws_rendered_sample.pdf`; ảnh Console deploy thành công đi kèm.
+- [x] Tất cả tài nguyên mới có đủ ba tags chuẩn; ngoại lệ được ghi lại.
 - [ ] Mỗi mốc có commit hash đầy đủ, ảnh/bằng chứng, và được liên kết trong worklog tuần 2.
 - [ ] Worklog ghi giờ thực tế của từng thành viên (mỗi người ≥ 8h); báo cáo tuần 2 dẫn chiếu commit/evidence.
+
+
+

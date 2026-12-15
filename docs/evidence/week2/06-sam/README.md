@@ -1,7 +1,7 @@
 ﻿# 06 - Deploy SAM stack và kiểm tra API thật
 
 - Thời điểm: 15/12/2026 19:40, 21:38 và 21:53 (UTC+7), Account `453958680615`, Region `us-east-1`
-- Người thực hiện: Võ Thành Phát (24110300) | Commit: `<điền hash sau khi commit>`
+- Người thực hiện: Võ Thành Phát (24110300) | Commit: `b968990de150bd382b5d89643a0a5ea71a3db83a`
 - Lệnh: `infra/week2_deploy.ps1` (`sam validate`, `sam deploy`, gọi API, tải PDF)
 
 ## Hạ tầng
@@ -30,3 +30,4 @@ Kết quả ổn định giữa 3 lần gọi. PDF tải về: `aws_rendered_sam
 
 ## Ảnh
 - `cfn_stack_outputs.png`, `lambda_config_general.png`, `lambda_config_permissions.png`, `lambda_config_concurrency.png`, `lambda_tags.png`, `s3_pdf_objects.png` (thấy Account ID, Region, giờ)
+

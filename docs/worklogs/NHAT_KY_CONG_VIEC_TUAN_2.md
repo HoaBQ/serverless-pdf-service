@@ -1,16 +1,16 @@
-# NHẬT KÝ CÔNG VIỆC TUẦN 2 (WORKLOG — WEEK 2)
+﻿# NHẬT KÝ CÔNG VIỆC TUẦN 2 (WORKLOG — WEEK 2)
 
 ### Học phần: Điện toán đám mây · Đợt 2 — HK1 (2026–2027)
 ### Đề tài: Serverless PDF Generation Service
 ### Thời gian: 12/12/2026 – 17/12/2026
-### Môi trường dự kiến: AWS Learner Lab · `us-east-1`
+### Môi trường: AWS Learner Lab · `us-east-1`
 
 ## Tổng hợp giờ làm
 
 | Thành viên | MSSV | Giờ yêu cầu | Giờ thực tế |
 |---|---:|---:|---:|
 | Bùi Quang Hòa (trưởng nhóm) | `24110213` | ≥ 8.0h | Chưa tổng kết |
-| Võ Thành Phát | `24110300` | ≥ 8.0h | Chưa tổng kết |
+| Võ Thành Phát | `24110300` | ≥ 8.0h | 9.5h (2.0 + 3.5 + 4.0) |
 
 ## Nhật ký theo ngày
 
@@ -32,7 +32,7 @@
 - Tài liệu nghiên cứu: `docs/research/week2/2026-12-13-handler-design.md`.
 - Mã và script kiểm tra: `src/handler.py`, `tests/test_handler.py`, `tests/test_handler_local.py`.
 - Bằng chứng: `docs/evidence/week2/01-handler/`.
-- Commit hash: bổ sung sau commit gộp cuối ngày.
+- Commit hash: `afa06d80e9b6e660cc67ded8a2aae35ca73213c4`.
 
 ### Thứ Hai 14/12/2026 — Bùi Quang Hòa (`24110213`) — ước tính 1.5 giờ
 
@@ -42,9 +42,9 @@
 - Rà soát kết quả, phân loại ảnh evidence và cập nhật worklog/evidence README.
 - Bằng chứng: `docs/evidence/week2/02-storage/` và `docs/evidence/week2/03-container/`.
 - Phạm vi: test storage dùng mock, Docker build local; chưa phải ECR push, RIE invocation hay deploy AWS.
-- Commit hash: bổ sung sau commit gộp cuối ngày.
+- Commit hash: `63bbbba12202c5599ae5efdcae74cb2424c88ae3`.
 
-### Thứ Ba 15/12/2026 — Võ Thành Phát (`24110300`) — buổi chiều
+### Thứ Ba 15/12/2026 — Võ Thành Phát (`24110300`) — buổi chiều — 3.5 giờ
 
 - Khung giờ: `12:30–16:00` (3.5 giờ; SV đã xác nhận).
 - ~`13:30`: chạy `infra/week1_setup.sh` trên AWS Learner Lab (account `453958680615`, CloudShell, `06:32 UTC`), kiểm tra tag S3/ECR, Block Public Access và 3 prefix `pdfs/`.
@@ -53,8 +53,20 @@
 - Kiểm tra 4 PDF RIE: 1 trang A4, font Be Vietnam Pro nhúng, dấu tiếng Việt đúng.
 - Bằng chứng: `docs/evidence/week2/04-rie/`.
 - Phạm vi: RIE chạy cục bộ, chưa chứng minh Lambda/API Gateway thật.
-- Commit hash: `5cd7ffd`.
+- Commit hash: `5cd7ffd50ea7378e686120a359beb64f5ac0070b`.
+
+### Thứ Ba 15/12/2026 — Võ Thành Phát (`24110300`) — buổi tối — 4.0 giờ
+
+- Khung giờ: `19:00–23:00` (4.0 giờ).
+- `19:38`: build và push image `v1.0` lên ECR (digest `653ea8b5...4c7a`); `sam deploy` lỗi thiếu `--image-repository`, đã sửa `infra/week2_deploy.ps1`. Stack `pdf-gen-service` `CREATE_COMPLETE` lúc `19:40`, gọi API thật thành công.
+- Kiểm tra tag bằng Resource Groups Tagging API: Owner của Lambda, log group, API bị mất dấu `_`; truyền `OwnerTag=24110213_24110300` vào `--parameter-overrides` và deploy lại.
+- `21:11`: build lại không cache, push bị timeout mạng; chạy lại, push thành công lúc `21:37`, tag `v1.0` trỏ digest `798c1de2...8a9f`. Chạy `aws lambda update-function-code` để Lambda dùng digest mới, `CodeSha256` khớp ECR.
+- Gọi API 3 lần (`render_time_ms` 844–879, 77666 bytes, cùng sha256); kiểm tra PDF AWS: dấu tiếng Việt đúng, font nhúng, 1 trang A4.
+- Chụp 7 ảnh Console, viết README `05-ecr` và `06-sam`.
+- Bằng chứng: `docs/evidence/week2/05-ecr/`, `docs/evidence/week2/06-sam/`.
+- Commit hash: `b968990de150bd382b5d89643a0a5ea71a3db83a`.
 
 ### Các ngày còn lại
 
 Bổ sung ngày, khung giờ, thời lượng thực tế, đầu việc, commit hash và bằng chứng sau mỗi buổi. Không điền giờ dự kiến như giờ đã làm.
+

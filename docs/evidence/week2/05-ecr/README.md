@@ -1,7 +1,7 @@
 ﻿# 05 - Push image lên ECR
 
 - Thời điểm: 15/12/2026 19:38 và 21:37 (UTC+7), Account `453958680615`, Region `us-east-1`
-- Người thực hiện: Võ Thành Phát (24110300) | Commit: `<điền hash sau khi commit>`
+- Người thực hiện: Võ Thành Phát (24110300) | Commit: `b968990de150bd382b5d89643a0a5ea71a3db83a`
 - Lệnh: `infra/week2_deploy.ps1` (build `linux/amd64`, không provenance, tag `v1.0`, push ECR)
 
 ## Kết quả
@@ -20,3 +20,4 @@
 
 ## Ảnh
 - `ecr_image_v1_0.png`: repository, tag `v1.0`, digest, ngày push (thấy Account ID, Region, giờ)
+
