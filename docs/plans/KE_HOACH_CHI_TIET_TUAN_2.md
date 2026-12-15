@@ -76,7 +76,7 @@ Ghi ngày, khung giờ và giờ thực tế sau từng buổi trong `docs/workl
 
 ## VI. CHECKLIST NGHIỆM THU TUẦN 2
 
-- [ ] Ghi chú nghiên cứu được commit theo ngày, có nguồn tham khảo.
+- [x] Ghi chú nghiên cứu được commit theo ngày, có nguồn tham khảo.
 - [x] `src/storage/s3_storage.py` upload PDF lên S3 private và tạo presigned URL đúng TTL (PR #2 `8c5787f`; unit test riêng và bằng chứng trong `02-storage/`).
 - [x] `src/handler.py` và unit/local tests pass đầy đủ và có ảnh bằng chứng `01-handler/`.
 - [x] Docker image build thành công; RIE xử lý invocation qua port `9000`.
@@ -84,8 +84,9 @@ Ghi ngày, khung giờ và giờ thực tế sau từng buổi trong `docs/workl
 - [x] SAM deploy thành công; Lambda dùng `LabRole`, concurrency 5; API hoạt động.
 - [x] PDF được tạo qua endpoint AWS, tải về và lưu tại `docs/evidence/week2/06-sam/aws_rendered_sample.pdf`; ảnh Console deploy thành công đi kèm.
 - [x] Tất cả tài nguyên mới có đủ ba tags chuẩn; ngoại lệ được ghi lại.
-- [ ] Mỗi mốc có commit hash đầy đủ, ảnh/bằng chứng, và được liên kết trong worklog tuần 2.
+- [x] Mỗi mốc có commit hash đầy đủ, ảnh/bằng chứng, và được liên kết trong worklog tuần 2.
 - [ ] Worklog ghi giờ thực tế của từng thành viên (mỗi người ≥ 8h); báo cáo tuần 2 dẫn chiếu commit/evidence.
+
 
 
 
