@@ -29,6 +29,8 @@ Mọi tài nguyên khởi tạo trên AWS (Amazon S3, Amazon ECR, AWS Lambda, AP
 | **API Gateway** | `PDFGenService-API` | `PDFGenService-API` (HTTP API, route `POST /generate-pdf`) |
 | **CloudWatch Logs** | `/aws/lambda/PDFGenService-Generator` | Retention: 7 ngày (tiết kiệm chi phí) |
 
+> **Cập nhật Tuần 2 (15/12/2026):** Tên bucket thực tế đang sử dụng trên AWS Learner Lab là **`pdf-gen-output-24110300`** (đổi theo MSSV của thành viên thực hiện vận hành); các tên trong bảng trên giữ nguyên để tham chiếu Tuần 1. Mọi lệnh chạy từ Tuần 2 trở đi dùng bucket `pdf-gen-output-24110300`.
+
 ---
 
 ## 4. RÀNG BUỘC BẮT BUỘC TRONG AWS LEARNER LAB

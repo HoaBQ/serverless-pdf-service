@@ -69,17 +69,17 @@ Ghi ngày, khung giờ và giờ thực tế sau từng buổi trong `docs/workl
 
 - Giá trị tag bắt buộc trên mọi tài nguyên mới: `Project=PDFGenService`, `Owner=24110213_24110300`, `Environment=Development`.
 - Giữ region thống nhất với ECR image URI và SAM deploy (`us-east-1` mặc định). Dùng `LabRole` sẵn có; không tạo IAM user/role mới.
-- Dùng bucket private hiện có (`pdf-gen-output-24110213`), Lifecycle xóa PDF sau 3 ngày; TTL presigned URL mặc định 600 giây; CloudWatch Log retention 7 ngày; Lambda concurrency 5.
+- Dùng bucket private hiện có (`pdf-gen-output-24110300`), Lifecycle xóa PDF sau 3 ngày; TTL presigned URL mặc định 600 giây; CloudWatch Log retention 7 ngày; Lambda concurrency 5.
 - Sau deploy, kiểm tra Billing/Cost Explorer, tránh tạo tài nguyên ngoài stack; khi kết thúc buổi, dừng Learner Lab.
 
 ---
 
 ## VI. CHECKLIST NGHIỆM THU TUẦN 2
 
-- [ ] Ghi chú nghiên cứu được commit theo ngày, có nguồn tham khảo.
-- [x] `src/storage/s3_storage.py` upload PDF lên S3 private và tạo presigned URL đúng TTL (PR #2 `8c5787f` — chờ bổ sung unit test riêng & bằng chứng `02-storage/`).
-- [ ] `src/handler.py` và unit/local tests pass đầy đủ và có ảnh bằng chứng `01-handler/`.
-- [ ] Docker image build thành công; RIE xử lý invocation qua port `9000`.
+- [x] Ghi chú nghiên cứu được commit theo ngày, có nguồn tham khảo (`docs/research/week2/2026-12-13-handler-design.md`, 5 nguồn chính thức AWS).
+- [x] `src/storage/s3_storage.py` upload PDF lên S3 private và tạo presigned URL đúng TTL (PR #2 `8c5787f`); unit test riêng `tests/test_storage.py` (4 tests, OK, mock boto3) và bằng chứng `02-storage/storage_tests_pass.png`.
+- [x] `src/handler.py` và unit/local tests pass đầy đủ; bằng chứng `01-handler/handler_local_checks.png` (9/9 PASS).
+- [x] Docker image build thành công; RIE xử lý invocation qua port `9000` (`04-rie/`: 6/6 case 4×200 + 2×400, 4 PDF kiểm thử, container log/summary, commit `5cd7ffd`). Lưu ý giới hạn: RIE local không chứng minh kết nối AWS/S3 thật.
 - [ ] Image được push lên ECR; lưu ảnh Console có repository, tag/digest và region.
 - [ ] SAM deploy thành công; Lambda dùng `LabRole`, concurrency 5; API hoạt động.
 - [ ] PDF được tạo qua endpoint AWS, tải về và lưu tại `docs/evidence/week2/06-sam/aws_rendered_sample.pdf`; ảnh Console deploy thành công đi kèm.
