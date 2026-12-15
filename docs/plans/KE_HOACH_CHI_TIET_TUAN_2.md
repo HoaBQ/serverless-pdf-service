@@ -1,4 +1,4 @@
-# KẾ HOẠCH CHI TIẾT TUẦN 2 (WEEK 2 PLAN)
+﻿# KẾ HOẠCH CHI TIẾT TUẦN 2 (WEEK 2 PLAN)
 ## ĐỀ TÀI: DỊCH VỤ TẠO FILE PDF TỰ ĐỘNG VỚI LAMBDA CONTAINER IMAGES
 
 * **Học phần:** Điện toán đám mây — Đợt 2, HK1 (2026–2027)
@@ -33,9 +33,9 @@ Các thành phần đã có: `src/renderer/pdf_renderer.py`, ba HTML template, d
 | Thứ Bảy `12/12` *(Đã xong)* | Xây dựng khung `src/handler.py`, `src/storage/s3_storage.py` (`upload_pdf`, `generate_presigned_url`) và unit test `tests/test_handler.py` (PR #2). | `8c5787f` / merge `ba8f6e3`: `feat(handler): add Lambda handler with S3 upload and presigned URL` | Code & 5 unit tests trong repo (chạy bổ sung kiểm thử trên Windows). | Code merge sạch vào `main`, unit test mock S3 pass. |
 | Chủ Nhật `13/12` | Ghi note nghiên cứu API Gateway → Lambda proxy, Lambda container/RIE và S3 presigned URL; đồng bộ & gia cố `src/handler.py` (hỗ trợ `template` & `template_name`, validate base64/data, trả `s3_key`/`presigned_url`/`expires_in`), cập nhật `tests/test_handler.py`, `tests/test_handler_local.py`, worklog và evidence. | `feat(week2): add handler research and local validation` (một commit gộp trong ngày) | `docs/research/week2/`; `tests/test_handler_local.py`; `docs/evidence/week2/01-handler/`; `docs/worklogs/NHAT_KY_CONG_VIEC_TUAN_2.md`. | Chạy cả `tests/test_handler.py` và `tests/test_handler_local.py` trên Windows đều pass; chụp kết quả terminal. |
 | Thứ Hai `14/12` | Hoàn thiện unit test độc lập cho `src/storage/s3_storage.py` (kiểm tra `put_object`, `ContentType="application/pdf"`, prefix `pdfs/`, `PRESIGNED_TTL` dùng mock `boto3`) tại `02-storage/`; rà soát Docker build context, `/tmp`, build image Linux và sửa lỗi dependency tại `03-container/`. | `feat(week2): verify storage tests and build container` | `docs/evidence/week2/02-storage/`, `docs/evidence/week2/03-container/` — ảnh unit test mock storage, kết quả Docker build và thông tin image/tag local. | Unit test storage pass không cần AWS credentials; Docker image build hoàn tất và ghi hướng dẫn chạy. |
-| Thứ Ba `15/12` | Chạy image bằng Lambda RIE, gọi invocation API cổng `9000` với `invoice`, `certificate`, `report` và payload lỗi; xác nhận response và lưu bằng chứng. | `test(container): verify Lambda RIE invocation on port 9000` | `docs/evidence/week2/04-rie/` — ảnh lệnh run, endpoint `localhost:9000`, status/response và PDF kiểm thử (fixture, không chứa dữ liệu cá nhân). | Có ít nhất một request thành công và một request sai đầu vào; ghi rõ giới hạn RIE local không chứng minh kết nối AWS/S3 thật. |
-| Thứ Tư `16/12` | Đăng nhập ECR, tag & push image lên `pdf-gen-lambda`; chạy SAM validate/build/deploy với image URI (`LabRole`, concurrency `5`, tags chuẩn); gọi endpoint AWS kiểm tra luồng thật và sửa lỗi nếu có. | `deploy(week2): push ECR image and deploy SAM stack` | `docs/evidence/week2/05-ecr/`, `docs/evidence/week2/06-sam/` — ảnh ECR tag/digest, CloudFormation stack `CREATE_COMPLETE`/`UPDATE_COMPLETE`, API/Lambda và `aws_rendered_sample.pdf`. | Digest ECR khớp image đã push; stack hoạt động, đủ 3 tags chuẩn và endpoint tạo object PDF thật trong S3. |
-| Thứ Năm `17/12` | Hoàn tất kiểm tra PDF tạo bởi AWS (tải/mở và rà dấu tiếng Việt), chụp đủ ảnh Console/outputs, tổng hợp `docs/evidence/week2/README.md`, `NHAT_KY_CONG_VIEC_TUAN_2.md` và Báo cáo Tuần 2; kiểm tra Billing và dừng phiên Lab. | `docs(week2): complete deployment evidence, report and worklog` | `docs/evidence/week2/README.md`, `docs/worklogs/NHAT_KY_CONG_VIEC_TUAN_2.md`, `docs/reports/week2/`. | Bộ nộp có ảnh Console SAM deploy thành công, PDF render thật từ AWS, commit hash đầy đủ và worklog ghi giờ thực tế (≥ 8h/SV). |
+| Thứ Ba `15/12` *(Đã xong)* | Chạy image bằng Lambda RIE cổng `9000` (`invoice`, `certificate`, `report`, payload lỗi). Buổi tối cùng ngày push image `v1.0` lên ECR `pdf-gen-lambda`, SAM validate/deploy (`LabRole`, concurrency `5`, tags chuẩn), gọi API AWS thật, cập nhật Lambda theo digest mới và sửa tag Owner. | `5cd7ffd` (RIE) và `b968990`: `deploy(week2): push ECR image and deploy SAM stack` | `docs/evidence/week2/04-rie/`, `05-ecr/`, `06-sam/` — ảnh lệnh run RIE, ECR tag/digest, stack `UPDATE_COMPLETE`, API/Lambda và `aws_rendered_sample.pdf`. | Có request thành công và request sai đầu vào; digest ECR khớp `CodeSha256` của Lambda; đủ 3 tags chuẩn; endpoint tạo PDF thật trong S3. RIE local không chứng minh kết nối AWS/S3 thật. |
+| Thứ Tư `16/12` | Rà soát độc lập evidence 05–06 và tags; kiểm tra Billing/Cost Explorer; dừng Lab sau mỗi buổi. | `docs(week2): add billing evidence and review` | `docs/evidence/week2/` (ảnh Billing/Cost Explorer). | Có ảnh Billing; evidence 05–06 đã được người thứ hai rà soát. |
+| Thứ Năm `17/12` | Chốt Báo cáo Tuần 2, worklog hai người (≥ 8h/SV) và checklist; mở PR vào `main`; dừng phiên Lab. | `docs(week2): complete deployment evidence, report and worklog` | `docs/evidence/week2/README.md`, `docs/worklogs/NHAT_KY_CONG_VIEC_TUAN_2.md`, `docs/reports/week2/`. | Bộ nộp có ảnh Console SAM deploy thành công, PDF render thật từ AWS, commit hash đầy đủ và worklog ghi giờ thực tế (≥ 8h/SV). |
 
 Mỗi ngày làm việc gom mã nguồn, ghi chú, worklog và bằng chứng vào một commit cuối ngày. Sau commit, ghi hash vào worklog/evidence ở lần cập nhật kế tiếp để tránh tạo commit thứ hai chỉ nhằm bổ sung hash. Nếu công việc kéo dài sang ngày sau, ghi rõ lý do và thời gian thực tế; không tạo commit giả ngày.
 
@@ -48,7 +48,7 @@ Mỗi thành viên dành tối thiểu 8 giờ trong tuần. Phân công có th�
 | Thành viên | Trọng tâm | Phân bổ dự kiến | Tổng dự kiến |
 |---|---|---|---:|
 | Bùi Quang Hòa (`24110213`) | Điều phối API/handler, đồng bộ PR #2, container và RIE; ECR/SAM, kiểm tra tags và ảnh Console. | `13/12` nghiên cứu + handler/tests (3.0h); `14/12` Docker build (1.5h); `15/12` RIE (1.5h); `16/12` ECR + SAM deploy (1.5h); `17/12` rà tags/Billing & báo cáo (1.0h). | 8.5h |
-| Võ Thành Phát (`24110300`) | Storage/S3 (`8c5787f`), handler + PR #2, kiểm thử RIE, kiểm tra API AWS, rà soát PDF AWS và evidence/worklog/báo cáo. | `12/12` `20:30–22:30` storage/S3 + handler + PR #2 (2.0h); `15/12` `12:30–16:00` kiểm thử RIE + chuẩn bị môi trường AWS CLI/SAM/Docker (3.5h); `15/12` `19:00–22:30` kiểm tra API AWS + rà soát PDF AWS + evidence/worklog (3.5h). | 9.0h |
+| Võ Thành Phát (`24110300`) | Storage/S3 (`8c5787f`), handler + PR #2, kiểm thử RIE, kiểm tra API AWS, rà soát PDF AWS và evidence/worklog/báo cáo. | `12/12` `20:30–22:30` storage/S3 + handler + PR #2 (2.0h); `15/12` `12:30–16:00` kiểm thử RIE + chuẩn bị môi trường AWS CLI/SAM/Docker (3.5h); `15/12` `19:00–23:00` kiểm tra API AWS + rà soát PDF AWS + evidence/worklog (4.0h). | 9.5h |
 
 Ghi ngày, khung giờ và giờ thực tế sau từng buổi trong `docs/worklogs/NHAT_KY_CONG_VIEC_TUAN_2.md`; liên kết mỗi đầu việc đến commit hash và đường dẫn bằng chứng.
 
@@ -80,9 +80,13 @@ Ghi ngày, khung giờ và giờ thực tế sau từng buổi trong `docs/workl
 - [x] `src/storage/s3_storage.py` upload PDF lên S3 private và tạo presigned URL đúng TTL (PR #2 `8c5787f`); unit test riêng `tests/test_storage.py` (4 tests, OK, mock boto3) và bằng chứng `02-storage/storage_tests_pass.png`.
 - [x] `src/handler.py` và unit/local tests pass đầy đủ; bằng chứng `01-handler/handler_local_checks.png` (9/9 PASS).
 - [x] Docker image build thành công; RIE xử lý invocation qua port `9000` (`04-rie/`: 6/6 case 4×200 + 2×400, 4 PDF kiểm thử, container log/summary, commit `5cd7ffd`). Lưu ý giới hạn: RIE local không chứng minh kết nối AWS/S3 thật.
-- [ ] Image được push lên ECR; lưu ảnh Console có repository, tag/digest và region.
-- [ ] SAM deploy thành công; Lambda dùng `LabRole`, concurrency 5; API hoạt động.
-- [ ] PDF được tạo qua endpoint AWS, tải về và lưu tại `docs/evidence/week2/06-sam/aws_rendered_sample.pdf`; ảnh Console deploy thành công đi kèm.
-- [ ] Tất cả tài nguyên mới có đủ ba tags chuẩn; ngoại lệ được ghi lại.
-- [ ] Mỗi mốc có commit hash đầy đủ, ảnh/bằng chứng, và được liên kết trong worklog tuần 2.
+- [x] Image được push lên ECR; lưu ảnh Console có repository, tag/digest và region.
+- [x] SAM deploy thành công; Lambda dùng `LabRole`, concurrency 5; API hoạt động.
+- [x] PDF được tạo qua endpoint AWS, tải về và lưu tại `docs/evidence/week2/06-sam/aws_rendered_sample.pdf`; ảnh Console deploy thành công đi kèm.
+- [x] Tất cả tài nguyên mới có đủ ba tags chuẩn; ngoại lệ được ghi lại.
+- [x] Mỗi mốc có commit hash đầy đủ, ảnh/bằng chứng, và được liên kết trong worklog tuần 2.
 - [ ] Worklog ghi giờ thực tế của từng thành viên (mỗi người ≥ 8h); báo cáo tuần 2 dẫn chiếu commit/evidence.
+
+
+
+
