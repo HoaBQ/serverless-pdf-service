@@ -9,14 +9,14 @@
 
 | Thành viên | MSSV | Giờ yêu cầu | Giờ thực tế |
 |---|---:|---:|---:|
-| Bùi Quang Hòa (trưởng nhóm) | `24110213` | ≥ 8.0h | 6.5h (3.0 + 1.5 + 2.0); giờ 16/12–17/12 khi làm xong |
-| Võ Thành Phát | `24110300` | ≥ 8.0h | 9.5h (2.0 + 3.5 + 4.0) |
+| Bùi Quang Hòa (trưởng nhóm) | `24110213` | ≥ 8.0h | 8.5h (3.0 + 1.5 + 2.0 + 2.0) — Đạt |
+| Võ Thành Phát | `24110300` | ≥ 8.0h | 9.5h (2.0 + 3.5 + 4.0) — Đạt |
 
 ## Phân công thực tế
 
 - **Võ Thành Phát (`24110300`):** storage/S3 và khung handler, PR #2 (12/12); kiểm thử RIE, chuẩn bị môi trường AWS CLI/SAM/Docker (15/12 chiều); push ECR, deploy SAM, kiểm tra API/tag/PDF AWS và evidence 05–06 (15/12 tối).
-- **Bùi Quang Hòa (`24110213`):** nghiên cứu và gia cố handler, test local (13/12); test storage và build container local (14/12).
-- Các hạng mục RIE, ECR và SAM deploy do Phát thực hiện; phần còn lại của Hòa ghi vào worklog khi làm.
+- **Bùi Quang Hòa (`24110213`):** nghiên cứu và gia cố handler, test local (13/12); test storage và build container local (14/12); rà soát độc lập `05-07` và đồng bộ bucket thật (16/12 sáng `05:00–07:00`); viết Báo cáo Tuần 2 `.md/.docx/.pdf` (16/12 sáng `08:00–10:00`).
+- Tổng giờ nhóm đến `16/12/2026`: **18.0 giờ** (`8.5h + 9.5h`, cả hai thành viên đều đạt yêu cầu ≥ 8.0h/tuần).
 ## Nhật ký theo ngày
 
 ### Thứ Bảy 12/12/2026 — Võ Thành Phát (`24110300`) — 2.0 giờ
@@ -78,7 +78,15 @@
 - Ghi kết quả rà soát vào mục "Rà soát độc lập" trong README từng mốc và tổng hợp tại `docs/evidence/week2/README.md`.
 - Chỉnh bucket name `pdf-gen-output-24110300` cho các file cấu hình/docs còn giữ tên cũ (`infra/template.yaml`, `infra/week1_setup.sh`, `tests/test_handler_local.py`) cho khớp với bucket thật trên account Learner Lab `453958680615`; bảng naming tuần 1 trong `docs/standards/QUY_CHUAN_TAGGING.md` giữ nguyên làm tham chiếu lịch sử, có dòng ghi chú cập nhật.
 - Bằng chứng: mục "Rà soát độc lập (mục 16/12)" trong `docs/evidence/week2/05-ecr/README.md`, `06-sam/README.md`, `07-billing/README.md`.
-- Commit hash: bổ sung sau commit gộp.
+- Commit hash: `b85ad1ee4256157ca1131289f62527ea1df22d0f`.
+
+### Thứ Tư 16/12/2026 — Bùi Quang Hòa (`24110213`) — viết báo cáo Tuần 2 — 2.0 giờ
+
+- Khung giờ: `08:00–10:00` (2.0 giờ).
+- Tổng hợp dữ kiện thực tế Tuần 2 từ mã nguồn (`src/handler.py`, `src/storage/`, `infra/`, `tests/`), bảng commit hash, log RIE (`04-rie/`), thông số triển khai ECR/SAM (`05-ecr/`, `06-sam/`) và chi phí Billing (`07-billing/`).
+- Soạn hoàn chỉnh `docs/reports/week2/Bao_Cao_Tuan_2_PDF_Generation_Service.{md,docx,pdf}` kèm 13 ảnh minh chứng chụp từ AWS Console và kiểm thử cục bộ; rà soát chuẩn font `Times New Roman`, giãn dòng `1.5`, căn lề, bullet list chuẩn Word và cập nhật worklog Tuần 2.
+- Sản phẩm: `docs/reports/week2/Bao_Cao_Tuan_2_PDF_Generation_Service.{md,docx,pdf}`, `docs/worklogs/NHAT_KY_CONG_VIEC_TUAN_2.md`.
+- Commit hash: bổ sung sau khi commit báo cáo Tuần 2.
 
 ### Các ngày còn lại
 

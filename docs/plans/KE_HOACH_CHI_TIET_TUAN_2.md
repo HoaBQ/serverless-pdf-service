@@ -47,7 +47,7 @@ Mỗi thành viên dành tối thiểu 8 giờ trong tuần. Phân công có th�
 
 | Thành viên | Trọng tâm | Phân bổ dự kiến | Tổng dự kiến |
 |---|---|---|---:|
-| Bùi Quang Hòa (`24110213`) | Điều phối API/handler, đồng bộ PR #2, container và RIE; ECR/SAM, kiểm tra tags và ảnh Console. | `13/12` nghiên cứu + handler/tests (3.0h); `14/12` Docker build (1.5h); `15/12` RIE (1.5h); `16/12` ECR + SAM deploy (1.5h); `17/12` rà tags/Billing & báo cáo (1.0h). | 8.5h |
+| Bùi Quang Hòa (`24110213`) | Điều phối API/handler, đồng bộ PR #2, test storage & build container, rà soát độc lập và viết Báo cáo Tuần 2. | `13/12` `10:00–13:00` nghiên cứu + handler/tests (3.0h); `14/12` `19:30–21:00` test storage + Docker build (1.5h); `16/12` `05:00–07:00` rà soát độc lập & đồng bộ bucket (2.0h); `16/12` `08:00–10:00` viết Báo cáo Tuần 2 & cập nhật worklog (2.0h). | 8.5h |
 | Võ Thành Phát (`24110300`) | Storage/S3 (`8c5787f`), handler + PR #2, kiểm thử RIE, kiểm tra API AWS, rà soát PDF AWS và evidence/worklog/báo cáo. | `12/12` `20:30–22:30` storage/S3 + handler + PR #2 (2.0h); `15/12` `12:30–16:00` kiểm thử RIE + chuẩn bị môi trường AWS CLI/SAM/Docker (3.5h); `15/12` `19:00–23:00` kiểm tra API AWS + rà soát PDF AWS + evidence/worklog (4.0h). | 9.5h |
 
 Ghi ngày, khung giờ và giờ thực tế sau từng buổi trong `docs/worklogs/NHAT_KY_CONG_VIEC_TUAN_2.md`; liên kết mỗi đầu việc đến commit hash và đường dẫn bằng chứng.
@@ -85,7 +85,7 @@ Ghi ngày, khung giờ và giờ thực tế sau từng buổi trong `docs/workl
 - [x] PDF được tạo qua endpoint AWS, tải về và lưu tại `docs/evidence/week2/06-sam/aws_rendered_sample.pdf`; ảnh Console deploy thành công đi kèm.
 - [x] Tất cả tài nguyên mới có đủ ba tags chuẩn; ngoại lệ được ghi lại.
 - [x] Mỗi mốc có commit hash đầy đủ, ảnh/bằng chứng, và được liên kết trong worklog tuần 2.
-- [ ] Worklog ghi giờ thực tế của từng thành viên (mỗi người ≥ 8h); báo cáo tuần 2 dẫn chiếu commit/evidence.
+- [x] Worklog ghi giờ thực tế của từng thành viên (`Bùi Quang Hòa 8.5h`, `Võ Thành Phát 9.5h` — đều ≥ 8.0h); Báo cáo Tuần 2 (`docs/reports/week2/`) dẫn chiếu đầy đủ commit hash và 13 ảnh evidence.
 
 
 
