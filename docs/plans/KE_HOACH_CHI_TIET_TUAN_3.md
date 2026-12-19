@@ -37,9 +37,9 @@ Ngoài phạm vi (giữ cho Phase 2–3): ký số PDF, QR verification, batch q
 
 | Ngày | Công việc và đầu ra | Commit bắt buộc | Bằng chứng lưu trong repo | Điều kiện qua mốc |
 |---|---|---|---|---|
-| Thứ Sáu `18/12` | Viết script smoke test tự động (`infra/week3_smoke_test.ps1`): gọi endpoint thật với 3 template + 2 ca lỗi, so sánh status/`sha256`, tải PDF; chạy sau deploy. Rà quyền & bảo mật: kiểm tra bucket policy/public access block, quyền LabRole, TTL, throttle, concurrency; soạn báo cáo bảo mật ngắn. | `feat(week3): add smoke test and security review` | `infra/week3_smoke_test.ps1`; `docs/evidence/week3/01-e2e/` (kết quả 5 ca); `docs/evidence/week3/03-security/` (báo cáo + ảnh). | Smoke test pass 5/5 qua endpoint thật; báo cáo bảo mật liệt kê đủ 6 hạng mục kiểm tra với kết quả từng mục. |
-| Thứ Bảy `19/12` | CloudWatch monitoring: xác nhận format log structured hiện tại, bổ sung log cần thiết nếu thiếu; đo Cold/Warm Start thật (deploy image mới hoặc xóa/recreate function để ép cold), thống kê lỗi/throttle; cấu hình/ghi nhận retention 7 ngày. | `feat(week3): add cloudwatch monitoring evidence` | `docs/evidence/week3/02-cloudwatch/` — ảnh log stream, metric lỗi/throttle, bảng cold/warm. | Có ít nhất 1 cold start và 3 warm start đo được trên AWS với số ms cụ thể; retention 7 ngày hiển thị trong ảnh. |
-| Chủ Nhật `20/12` | Tự động hóa deploy: chỉnh `infra/week2_deploy.ps1` (hoặc tách `week3_deploy.ps1`) thành quy trình một lệnh: `sam validate` → build (không provenance) → push ECR → `sam deploy` → chạy smoke test; thử nghiệm xóa stack và deploy lại từ đầu. | `feat(week3): one-command reproducible deploy` | Script cập nhật; `docs/evidence/week3/04-iac/` — ảnh/log `sam validate`, deploy từ sạch, smoke test sau deploy. | Xóa stack → deploy lại bằng một lệnh → smoke test 5/5 pass; không phải sửa tay tham số. |
+| Thứ Sáu `18/12` | Viết script smoke test tự động (`infra/week3_smoke_test.ps1`: 3 template + 2 ca lỗi, lưu `01-e2e/`). Hạng mục rà quyền & bảo mật 6 mục (`03-security/`) gộp thực hiện chung ở phiên Learner Lab ngày `19/12`. | `feat(week3): add smoke test` / `03-security` *(gộp `19/12`)* | `infra/week3_smoke_test.ps1`; `docs/evidence/week3/01-e2e/`; `docs/evidence/week3/03-security/` (đã xong `19/12`). | Smoke test pass 5/5 qua endpoint thật; báo cáo bảo mật đủ 6 hạng mục. |
+| Thứ Bảy `19/12` *(Đã xong)* | Hoàn thiện `03-security` (6/6 hạng mục đạt) và `02-cloudwatch`: bổ sung JSON structured log có `request_id` trong `src/handler.py`, fallback AWS CLI trong `infra/week2_deploy.ps1`, viết `infra/week3_audit_and_cw.ps1`, deploy `:v1.1` đo 1 Cold Start + 4 Warm Start thật trên AWS, retention `7` ngày, `Errors=0`, `Throttles=0`. | `feat(week3): add security review and cloudwatch monitoring` | `src/handler.py`, `tests/test_handler.py`, `infra/week3_audit_and_cw.ps1`, `docs/evidence/week3/02-cloudwatch/`, `03-security/`. | Có đủ JSON structured log, Cold/Warm Start đo thật trên AWS, retention 7 ngày và 6 ảnh Console. |
+| Chủ Nhật `20/12` | Tự động hóa deploy: chỉnh `infra/week2_deploy.ps1` (hoặc tách `week3_deploy.ps1`) thành quy trình một lệnh: `sam validate` → build (không provenance) → push ECR → `sam deploy` → chạy smoke test; thử nghiệm xóa stack và deploy lại từ đầu *(chạy trên máy có SAM CLI; máy chỉ có AWS CLI dùng fallback update code)*. | `feat(week3): one-command reproducible deploy` | Script cập nhật; `docs/evidence/week3/04-iac/` — ảnh/log `sam validate`, deploy từ sạch, smoke test sau deploy. | Xóa stack → deploy lại bằng một lệnh → smoke test 5/5 pass; không phải sửa tay tham số. |
 | Thứ Hai `21/12` | Benchmark memory: deploy lần lượt `LambdaMemoryMB` 512 → 1024 → 1536 → 2048 (script một lệnh), mỗi mức gọi 3 lần, ghi `render_time_ms`, duration/billed time và `Max Memory Used` từ CloudWatch; rút ra mức khuyến nghị. | `feat(week3): memory benchmark on aws` | `docs/evidence/week3/05-benchmark/` — bảng số liệu 4 mức × 3 lần, ảnh CloudWatch duration/memory. | Đủ 12 phép đo thật từ AWS (không phải RIE); có bảng so sánh và mức khuyến nghị kèm lý do. |
 | Thứ Ba `22/12` | Tổng hợp evidence tuần 3, cập nhật `docs/evidence/week3/README.md`, worklog; rà `.gitignore` (không commit log lớn/presigned URL); dọn tài nguyên tạm (nếu có), kiểm tra Billing. | `docs(week3): evidence, worklog and cleanup` | `docs/evidence/week3/README.md`; `docs/worklogs/NHAT_KY_CONG_VIEC_TUAN_3.md` (tạo từ đầu tuần). | Worklog có đủ buổi với giờ thực tế; billing chụp lại; không có file rác trong git status. |
 | Thứ Tư `23/12` | Mở PR tuần 3 vào `main`, review chéo (người không làm mốc đó rà), merge; bắt đầu khung Báo cáo tổng (tuần 4) và kịch bản demo video ≤ 10 phút. | `merge PR tuần 3`; `docs(week3): start final report and demo plan` | PR link/hash trong worklog; `docs/reports/week4/` (khung); `docs/plans/KE_HOACH_CHI_TIET_TUAN_4.md` (nháp kịch bản demo). | PR merge sạch; khung báo cáo + kịch bản demo được cả hai thành viên duyệt. |
@@ -49,16 +49,11 @@ Mỗi ngày gom mã + worklog + evidence vào một commit cuối ngày; ghi has
 
 ---
 
-## III. PHÂN CÔNG VÀ GIỜ DỰ KIẾN
+## III. YÊU CẦU THỜI LƯỢNG VÀ PHỐI HỢP
 
-Mỗi thành viên tối thiểu 8 giờ/tuần. Người làm và giờ thực tế ghi trung thực vào worklog sau mỗi buổi.
-
-| Thành viên | Trọng tâm tuần 3 | Phân bổ dự kiến | Tổng dự kiến |
-|---|---|---|---:|
-| Bùi Quang Hòa (`24110213`) — Trưởng nhóm | Báo cáo bảo mật (03); giám sát CloudWatch + đo cold/warm (02); chuẩn hóa deploy một lệnh (04); review chéo PR; khung báo cáo tổng + kịch bản demo. | `18/12` `19:30–21:30` rà quyền + báo cáo bảo mật (2.0h); `19/12` `19:30–22:00` CloudWatch + đo cold/warm (2.5h); `20/12` `19:30–21:00` chuẩn hóa deploy (1.5h); `23/12` `19:30–21:00` khung báo cáo tổng + demo (1.5h); `24/12` `19:30–20:30` wrap-up + backlog (1.0h). | 8.5h |
-| Võ Thành Phát (`24110300`) | Smoke test tự động + chạy E2E (01); benchmark memory trên AWS (05); thử nghiệm xóa stack/deploy lại; tổng hợp evidence + worklog; dọn tài nguyên/billing. | `18/12` `19:30–22:00` viết smoke test + chạy E2E (2.5h); `21/12` `19:30–22:00` benchmark 4 mức memory (2.5h); `20/12` phối hợp thử deploy từ sạch (1.5h); `22/12` `19:30–21:30` evidence + worklog + billing (2.0h); `23/12` review PR (0.5h). | 9.0h |
-
-Nguyên tắc phối hợp: SV2 viết script, SV1 rà bảo mật/log — tách vai để phần "người thứ hai rà soát" tiếp tục có giá trị như Tuần 2. Khung giờ trên là dự kiến; ghi thực tế vào worklog, không điền khung giờ dự kiến như giờ đã làm.
+- Mỗi thành viên dành tối thiểu **8.0 giờ/tuần** (tổng nhóm ≥ **16.0 giờ/tuần**).
+- Công việc được điều phối linh hoạt theo tiến độ thực tế trong tuần, giữ nguyên nguyên tắc tách người thực hiện và người rà soát chéo đối với các bằng chứng triển khai và PR.
+- Người thực hiện, khung giờ, số giờ thực tế và commit hash được ghi trung thực sau từng buổi vào `docs/worklogs/NHAT_KY_CONG_VIEC_TUAN_3.md` (không gán cứng phần việc hay ghi giờ dự kiến trước).
 
 ---
 
@@ -84,8 +79,8 @@ Nguyên tắc phối hợp: SV2 viết script, SV1 rà bảo mật/log — tách
 ## VI. CHECKLIST NGHIỆM THU TUẦN 3
 
 - [ ] Smoke test tự động 5/5 pass qua endpoint AWS thật (3 template + 2 ca lỗi); evidence `01-e2e/`.
-- [ ] CloudWatch: log structured xác nhận, cold/warm start đo thật trên AWS, lỗi/throttle ghi nhận, retention 7 ngày; evidence `02-cloudwatch/`.
-- [ ] Báo cáo bảo mật 6 hạng mục (quyền, public access, TTL, throttle, concurrency, tags) đều có kết quả; evidence `03-security/`.
+- [x] CloudWatch: log structured xác nhận (`request_id`, `template`, `render_time_ms`, `file_size_bytes`, `sha256`), Cold/Warm Start đo thật trên AWS (`:v1.1`), lỗi/throttle (`0/0`), retention 7 ngày; evidence `02-cloudwatch/`.
+- [x] Báo cáo bảo mật 6 hạng mục (quyền `LabRole`, public access, TTL `600`, throttle `5/10`, concurrency `5`, tags 7 ARN) đều đạt; evidence `03-security/`.
 - [ ] Deploy một lệnh tái lập được từ stack sạch; evidence `04-iac/`.
 - [ ] Benchmark 4 mức memory × 3 lần đo từ CloudWatch; có bảng + mức khuyến nghị; evidence `05-benchmark/`.
 - [ ] PR tuần 3 review chéo và merge vào `main`.

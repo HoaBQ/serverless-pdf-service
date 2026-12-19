@@ -42,10 +42,12 @@ def _event(body):
 
 class HandlerTests(unittest.TestCase):
     def test_success(self):
+        ctx = type("Ctx", (), {"aws_request_id": "req-123"})()
         with patch.object(handler, "render_pdf", return_value=FAKE_RESULT), \
              patch.object(handler, "upload_pdf") as up, \
-             patch.object(handler, "generate_presigned_url", return_value="https://s3/x"):
-            res = handler.lambda_handler(_event({"template": "invoice", "data": {"a": "Việt Nam"}}))
+             patch.object(handler, "generate_presigned_url", return_value="https://s3/x"), \
+             self.assertLogs(handler.logger, level="INFO") as logs:
+            res = handler.lambda_handler(_event({"template": "invoice", "data": {"a": "Việt Nam"}}), ctx)
         body = json.loads(res["body"])
         self.assertEqual(res["statusCode"], 200)
         self.assertEqual(body["status"], "success")
@@ -55,6 +57,12 @@ class HandlerTests(unittest.TestCase):
         self.assertEqual(body["s3_key"], body["key"])
         self.assertEqual(body["expires_in"], 600)
         up.assert_called_once()
+        log_payload = json.loads(logs.records[-1].getMessage())
+        self.assertEqual(log_payload["request_id"], "req-123")
+        self.assertEqual(log_payload["template"], "invoice")
+        self.assertEqual(log_payload["render_time_ms"], 12.3)
+        self.assertEqual(log_payload["file_size_bytes"], 9)
+        self.assertEqual(log_payload["sha256"], "abc")
 
     def test_template_name_alias_and_base64(self):
         raw_json = json.dumps({"template_name": "certificate", "data": {"name": "Hòa"}})

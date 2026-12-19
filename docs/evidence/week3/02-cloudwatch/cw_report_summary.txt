@@ -1,0 +1,25 @@
+﻿=== WEEK 3 CLOUDWATCH & COLD/WARM CHECKS | 2026-12-19 13:20:05 +07:00 ===
+LogGroup: /aws/lambda/PDFGenService-Generator | {  "Name": "/aws/lambda/PDFGenService-Generator",  "RetentionDays": 7 }
+
+Run | WallMs | Status | RenderMs | SizeBytes | TTL_Param_OK | SHA256_Prefix
+1   | 1160 | success | 595.63 | 77666 | True | c33933cec229
+2   | 1204 | success | 712.63 | 77666 | True | c33933cec229
+3   | 1140 | success | 611.14 | 77666 | True | c33933cec229
+4   | 1101 | success | 615.58 | 77666 | True | c33933cec229
+
+=== FILTERED LOG MESSAGES (STRUCTURED + REPORT) ===
+[INFO]	2026-12-19T06:19:43.226Z	8dbd7647-6603-4a4b-a5de-7454fff75c3b	{"event": "pdf_generated", "request_id": "8dbd7647-6603-4a4b-a5de-7454fff75c3b", "template": "certificate", "s3_key": "pdfs/certificate/20261219-061942-fe13236f.pdf", "render_time_ms": 920.2, "file_size_bytes": 77666, "sha256": "c33933cec22933eff29cf5215d8c439ab16197799a784cf74429732572661542"}
+REPORT RequestId: 8dbd7647-6603-4a4b-a5de-7454fff75c3b	Duration: 1790.41 ms	Billed Duration: 5493 ms	Memory Size: 1024 MB	Max Memory Used: 140 MB	Init Duration: 3701.66 ms
+[INFO]	2026-12-19T06:20:23.854Z	cadb74ed-e8de-404d-8621-b23a7d3aaada	{"event": "pdf_generated", "request_id": "cadb74ed-e8de-404d-8621-b23a7d3aaada", "template": "certificate", "s3_key": "pdfs/certificate/20261219-062023-2e845883.pdf", "render_time_ms": 595.63, "file_size_bytes": 77666, "sha256": "c33933cec22933eff29cf5215d8c439ab16197799a784cf74429732572661542"}
+REPORT RequestId: cadb74ed-e8de-404d-8621-b23a7d3aaada	Duration: 695.38 ms	Billed Duration: 696 ms	Memory Size: 1024 MB	Max Memory Used: 145 MB
+[INFO]	2026-12-19T06:20:25.067Z	2b44a39c-994e-4c83-bba0-052f0f4df1bf	{"event": "pdf_generated", "request_id": "2b44a39c-994e-4c83-bba0-052f0f4df1bf", "template": "certificate", "s3_key": "pdfs/certificate/20261219-062025-44299317.pdf", "render_time_ms": 712.63, "file_size_bytes": 77666, "sha256": "c33933cec22933eff29cf5215d8c439ab16197799a784cf74429732572661542"}
+REPORT RequestId: 2b44a39c-994e-4c83-bba0-052f0f4df1bf	Duration: 750.05 ms	Billed Duration: 751 ms	Memory Size: 1024 MB	Max Memory Used: 147 MB
+[INFO]	2026-12-19T06:20:26.206Z	671286dc-af51-4219-9e83-f6709854fc22	{"event": "pdf_generated", "request_id": "671286dc-af51-4219-9e83-f6709854fc22", "template": "certificate", "s3_key": "pdfs/certificate/20261219-062026-56c49e3b.pdf", "render_time_ms": 611.14, "file_size_bytes": 77666, "sha256": "c33933cec22933eff29cf5215d8c439ab16197799a784cf74429732572661542"}
+REPORT RequestId: 671286dc-af51-4219-9e83-f6709854fc22	Duration: 650.68 ms	Billed Duration: 651 ms	Memory Size: 1024 MB	Max Memory Used: 147 MB
+[INFO]	2026-12-19T06:20:27.304Z	b01d2e66-f30f-41e3-b4f8-72d95bcea21a	{"event": "pdf_generated", "request_id": "b01d2e66-f30f-41e3-b4f8-72d95bcea21a", "template": "certificate", "s3_key": "pdfs/certificate/20261219-062027-7540b48a.pdf", "render_time_ms": 615.58, "file_size_bytes": 77666, "sha256": "c33933cec22933eff29cf5215d8c439ab16197799a784cf74429732572661542"}
+REPORT RequestId: b01d2e66-f30f-41e3-b4f8-72d95bcea21a	Duration: 652.57 ms	Billed Duration: 653 ms	Memory Size: 1024 MB	Max Memory Used: 148 MB
+
+=== LAMBDA METRICS (LAST 30 MIN) ===
+Invocations Sum: 2.0	4.0
+Errors Sum: 0.0	0.0
+Throttles Sum: 0.0	0.0

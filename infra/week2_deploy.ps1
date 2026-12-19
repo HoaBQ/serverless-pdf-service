@@ -13,7 +13,8 @@ param(
   [int]$Memory = 1024,
   [int]$ReservedConcurrency = 5,
   [string]$StackName = "pdf-gen-service",
-  [string]$Sample = "tests\sample_certificate.json"
+  [string]$Sample = "tests\sample_certificate.json",
+  [string]$OutPdf = "docs\evidence\week2\06-sam\aws_rendered_sample.pdf"
 )
 $ErrorActionPreference = "Stop"
 function Check($step) { if ($LASTEXITCODE -ne 0) { throw "Loi o buoc: $step (exit $LASTEXITCODE)" } }
@@ -33,13 +34,19 @@ aws ecr get-login-password --region $Region | docker login --username AWS --pass
 docker push $uri; Check "docker push"
 aws ecr describe-images --repository-name pdf-gen-lambda --region $Region --query "imageDetails[].{tags:imageTags,digest:imageDigest,pushed:imagePushedAt,sizeMB:imageSizeInBytes}" --output table
 
-Write-Host "== [4/6] SAM validate + deploy ==" -ForegroundColor Cyan
-sam validate --template-file infra/template.yaml --region $Region; Check "sam validate"
-sam deploy --template-file infra/template.yaml --stack-name $StackName --region $Region `
-  --resolve-s3 --image-repository $repo --capabilities CAPABILITY_IAM --no-confirm-changeset --no-fail-on-empty-changeset `
-  --tags "Project=PDFGenService" "Owner=24110213_24110300" "Environment=Development" `
-  --parameter-overrides "ImageUri=$uri" "OutputBucketName=$Bucket" "CreateOutputBucket=false" "LambdaMemoryMB=$Memory" "ReservedConcurrencyLimit=$ReservedConcurrency" "OwnerTag=24110213_24110300"
-Check "sam deploy"
+Write-Host "== [4/6] Cap nhat Lambda / SAM deploy ==" -ForegroundColor Cyan
+if (Get-Command sam -ErrorAction SilentlyContinue) {
+  sam validate --template-file infra/template.yaml --region $Region; Check "sam validate"
+  sam deploy --template-file infra/template.yaml --stack-name $StackName --region $Region `
+    --resolve-s3 --image-repository $repo --capabilities CAPABILITY_IAM --no-confirm-changeset --no-fail-on-empty-changeset `
+    --tags "Project=PDFGenService" "Owner=24110213_24110300" "Environment=Development" `
+    --parameter-overrides "ImageUri=$uri" "OutputBucketName=$Bucket" "CreateOutputBucket=false" "LambdaMemoryMB=$Memory" "ReservedConcurrencyLimit=$ReservedConcurrency" "OwnerTag=24110213_24110300"
+  Check "sam deploy"
+} else {
+  Write-Host "SAM CLI khong co tren may -> cap nhat truc tiep code Lambda bang AWS CLI." -ForegroundColor Yellow
+  aws lambda update-function-code --function-name PDFGenService-Generator --image-uri $uri --region $Region | Out-Null; Check "lambda update-function-code"
+  aws lambda wait function-updated --function-name PDFGenService-Generator --region $Region; Check "lambda wait function-updated"
+}
 
 Write-Host "== [5/6] Goi API that ==" -ForegroundColor Cyan
 $api = aws cloudformation describe-stacks --stack-name $StackName --region $Region --query "Stacks[0].Outputs[?OutputKey=='ApiEndpoint'].OutputValue" --output text; Check "describe-stacks"
@@ -48,11 +55,10 @@ $resp = Invoke-RestMethod -Method Post -Uri $api -InFile $Sample -ContentType "a
 $resp | Select-Object status, template, s3_key, expires_in, render_time_ms, file_size_bytes, sha256 | Format-List
 
 Write-Host "== [6/6] Tai PDF bang chung ==" -ForegroundColor Cyan
-$outDir = "docs\evidence\week2\06-sam"
-New-Item -ItemType Directory -Force -Path $outDir | Out-Null
-$pdf = Join-Path $outDir "aws_rendered_sample.pdf"
-Invoke-WebRequest -Uri $resp.presigned_url -OutFile $pdf
-Write-Host "Da luu $pdf ($((Get-Item $pdf).Length) bytes). Khong commit presigned URL."
+$outDir = Split-Path -Parent $OutPdf
+if ($outDir) { New-Item -ItemType Directory -Force -Path $outDir | Out-Null }
+Invoke-WebRequest -Uri $resp.presigned_url -OutFile $OutPdf
+Write-Host "Da luu $OutPdf ($((Get-Item $OutPdf).Length) bytes). Khong commit presigned URL."
 aws lambda get-function-configuration --function-name PDFGenService-Generator --region $Region --query "{Memory:MemorySize,Timeout:Timeout,Role:Role,Image:CodeSha256}" --output table
 aws lambda get-function-concurrency --function-name PDFGenService-Generator --region $Region
 

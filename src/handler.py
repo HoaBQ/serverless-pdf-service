@@ -72,7 +72,7 @@ def _get_presigned_ttl() -> int:
 
 def lambda_handler(event: dict[str, Any], context: Any = None) -> dict[str, Any]:
     """Validate payload, render PDF via WeasyPrint, upload to S3, and return presigned URL."""
-    del context
+    request_id = getattr(context, "aws_request_id", None)
 
     try:
         payload = _parse_payload(event)
@@ -118,12 +118,18 @@ def lambda_handler(event: dict[str, Any], context: Any = None) -> dict[str, Any]
         return _response(500, {"error": "Could not store PDF."})
 
     logger.info(
-        "Generated %s key=%s time_ms=%s size=%s sha256=%s",
-        template,
-        key,
-        result["render_time_ms"],
-        result["file_size_bytes"],
-        result["sha256"],
+        json.dumps(
+            {
+                "event": "pdf_generated",
+                "request_id": request_id,
+                "template": template,
+                "s3_key": key,
+                "render_time_ms": result["render_time_ms"],
+                "file_size_bytes": result["file_size_bytes"],
+                "sha256": result["sha256"],
+            },
+            ensure_ascii=False,
+        )
     )
     return _response(
         200,
