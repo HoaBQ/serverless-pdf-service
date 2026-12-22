@@ -1,4 +1,4 @@
-# 02 - CloudWatch Monitoring & Cold/Warm Start (19/12/2026)
+# 02 - CloudWatch Monitoring & Cold/Warm Start (19/12 và 22/12/2026)
 
 - Người thực hiện: Bùi Quang Hòa (`24110213`) | Account: `453958680615` | Region: `us-east-1`
 - Log Group: `/aws/lambda/PDFGenService-Generator` | Image tag: `:v1.1`
@@ -32,3 +32,19 @@
 - Khớp: retention 1 week; log JSON có đủ trường; `REPORT` cold start (`Init 3701.66 ms`, `Duration 1790.41 ms`); 4 warm start khớp `cw_report_summary.txt`; Console `Invocations 9`, `Errors 0`, `Throttles 0`.
 - Lưu ý: mục metrics trong `cw_report_summary.txt` chỉ cộng được 6 invocation (2 + 4), ít hơn 9 trên Console; nhiều khả năng do truy vấn khi metric chưa ghi nhận đủ. Lấy số Console.
 - Giới hạn: chỉ 1 mẫu cold start và chỉ đo template `certificate`.
+
+## Đo lại trên `:v1.3` (22/12/2026, `1024 MB`)
+
+- Người thực hiện: Võ Thành Phát (`24110300`). Số liệu: `cw_report_summary_v1_3.txt` (`22:35:31 +07:00`). Không chụp ảnh Console cho lần này; 3 ảnh ở trên là của `:v1.1`.
+- **Retention:** `7` ngày. Log có JSON structured (`request_id`, `sha256`, ...).
+
+| Loại | Template | Số mẫu | Init Duration (ms) | Duration (ms) |
+|---|---|---:|---:|---:|
+| Cold | invoice | 1 | 1532.50 | 1072.60 |
+| Cold | certificate | 1 | 1145.90 | 1234.34 |
+| Warm | certificate | 4 | - | 619.42 - 911.57 |
+| Warm | report | 1 | - | 512.18 |
+
+- `Max Memory Used` cao nhất: `147 MB`.
+- Metrics CLI (30 phút): `Invocations` = 11 (1 + 10), `Errors` = 0, `Throttles` = 0. Số lấy từ CLI, chưa đối chiếu với tab Monitor.
+- Giới hạn: mỗi template cold chỉ có 1 mẫu, chưa đủ để so sánh `v1.1` với `v1.3`.

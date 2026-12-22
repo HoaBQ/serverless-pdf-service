@@ -1,0 +1,14 @@
+﻿Smoke test E2E | 2026-12-22 22:27:17 +07:00 | Region us-east-1
+API: https://4bf2g6eo9f.execute-api.us-east-1.amazonaws.com/prod/generate-pdf
+
+Case             Expect Status Pass WallMs RenderMs SizeBytes Note
+----             ------ ------ ---- ------ -------- --------- ----
+invoice             200    200 True  10077   596.65     22119     
+certificate         200    200 True   1957   790.25     77666     
+report              200    200 True   1037    436.7     23488     
+err_bad_template    400    400 True    583                        
+err_missing_data    400    400 True    549                        
+
+
+
+KET QUA: 5/5 pass

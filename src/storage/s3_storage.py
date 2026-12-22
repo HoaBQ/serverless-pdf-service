@@ -6,6 +6,7 @@ import os
 from typing import Any
 
 import boto3
+from botocore.config import Config
 
 DEFAULT_PRESIGNED_TTL = 600  # seconds, khớp PRESIGNED_TTL trong template.yaml
 
@@ -16,7 +17,7 @@ def _get_client() -> Any:
     """Create the boto3 client lazily so it is reused across warm Lambda invocations."""
     global _s3_client
     if _s3_client is None:
-        _s3_client = boto3.client("s3")
+        _s3_client = boto3.client("s3", config=Config(signature_version="s3v4"))
     return _s3_client
 
 

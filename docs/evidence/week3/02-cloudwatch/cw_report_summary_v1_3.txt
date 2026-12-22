@@ -1,0 +1,31 @@
+﻿=== WEEK 3 CLOUDWATCH & COLD/WARM CHECKS | 2026-12-22 22:35:31 +07:00 ===
+LogGroup: /aws/lambda/PDFGenService-Generator | {  "Name": "/aws/lambda/PDFGenService-Generator",  "RetentionDays": 7 }
+
+Run | WallMs | Status | RenderMs | SizeBytes | TTL_Param_OK | SHA256_Prefix
+1   | 3136 | success | 848.88 | 77666 | True | c33933cec229
+2   | 1026 | success | 580.28 | 77666 | True | c33933cec229
+3   | 1164 | success | 675.29 | 77666 | True | c33933cec229
+4   | 1118 | success | 583.23 | 77666 | True | c33933cec229
+
+=== FILTERED LOG MESSAGES (STRUCTURED + REPORT) ===
+[INFO]	2026-12-22T15:34:27.830Z	d503007c-ebfc-4871-9031-009e24c11b57	{"event": "pdf_generated", "request_id": "d503007c-ebfc-4871-9031-009e24c11b57", "template": "invoice", "s3_key": "pdfs/invoice/20261222-153427-6817d21a.pdf", "render_time_ms": 630.18, "file_size_bytes": 22119, "sha256": "42b50d198c1588b65ef5d30381478e14e5f58e6408591819e31c05cab12e322c"}
+REPORT RequestId: d503007c-ebfc-4871-9031-009e24c11b57	Duration: 1072.60 ms	Billed Duration: 2606 ms	Memory Size: 1024 MB	Max Memory Used: 138 MB	Init Duration: 1532.50 ms
+[INFO]	2026-12-22T15:34:30.407Z	5f54057b-bc5d-462c-9964-c4cf552454cd	{"event": "pdf_generated", "request_id": "5f54057b-bc5d-462c-9964-c4cf552454cd", "template": "certificate", "s3_key": "pdfs/certificate/20261222-153430-171388bc.pdf", "render_time_ms": 843.5, "file_size_bytes": 77666, "sha256": "c33933cec22933eff29cf5215d8c439ab16197799a784cf74429732572661542"}
+REPORT RequestId: 5f54057b-bc5d-462c-9964-c4cf552454cd	Duration: 911.57 ms	Billed Duration: 912 ms	Memory Size: 1024 MB	Max Memory Used: 145 MB
+[INFO]	2026-12-22T15:34:31.900Z	f4762555-b534-4997-bb8b-425474ae899f	{"event": "pdf_generated", "request_id": "f4762555-b534-4997-bb8b-425474ae899f", "template": "report", "s3_key": "pdfs/report/20261222-153431-13acf702.pdf", "render_time_ms": 458.72, "file_size_bytes": 23488, "sha256": "b819e06aaebec342bed9f6f2bb26b88bb17d983417ece102dedda70833c2cd64"}
+REPORT RequestId: f4762555-b534-4997-bb8b-425474ae899f	Duration: 512.18 ms	Billed Duration: 513 ms	Memory Size: 1024 MB	Max Memory Used: 146 MB
+REPORT RequestId: d475b355-8113-42c1-89db-123121b48892	Duration: 2.01 ms	Billed Duration: 3 ms	Memory Size: 1024 MB	Max Memory Used: 146 MB
+REPORT RequestId: dbef6e97-8a9e-4bb6-8149-a8daed8da206	Duration: 2.22 ms	Billed Duration: 3 ms	Memory Size: 1024 MB	Max Memory Used: 146 MB
+[INFO]	2026-12-22T15:35:34.207Z	a20a7fcc-e7c7-4b5f-a837-9b250ea2a56d	{"event": "pdf_generated", "request_id": "a20a7fcc-e7c7-4b5f-a837-9b250ea2a56d", "template": "certificate", "s3_key": "pdfs/certificate/20261222-153533-d05a8e07.pdf", "render_time_ms": 848.88, "file_size_bytes": 77666, "sha256": "c33933cec22933eff29cf5215d8c439ab16197799a784cf74429732572661542"}
+REPORT RequestId: a20a7fcc-e7c7-4b5f-a837-9b250ea2a56d	Duration: 1234.34 ms	Billed Duration: 2381 ms	Memory Size: 1024 MB	Max Memory Used: 140 MB	Init Duration: 1145.90 ms
+[INFO]	2026-12-22T15:35:35.258Z	6b6a3689-7fc2-4baa-af40-c1beba03ecc4	{"event": "pdf_generated", "request_id": "6b6a3689-7fc2-4baa-af40-c1beba03ecc4", "template": "certificate", "s3_key": "pdfs/certificate/20261222-153535-fac7f212.pdf", "render_time_ms": 580.28, "file_size_bytes": 77666, "sha256": "c33933cec22933eff29cf5215d8c439ab16197799a784cf74429732572661542"}
+REPORT RequestId: 6b6a3689-7fc2-4baa-af40-c1beba03ecc4	Duration: 622.04 ms	Billed Duration: 623 ms	Memory Size: 1024 MB	Max Memory Used: 145 MB
+[INFO]	2026-12-22T15:35:36.431Z	de1c1bc0-d5e9-40c9-b2e3-959d142e5abf	{"event": "pdf_generated", "request_id": "de1c1bc0-d5e9-40c9-b2e3-959d142e5abf", "template": "certificate", "s3_key": "pdfs/certificate/20261222-153536-ce2ff109.pdf", "render_time_ms": 675.29, "file_size_bytes": 77666, "sha256": "c33933cec22933eff29cf5215d8c439ab16197799a784cf74429732572661542"}
+REPORT RequestId: de1c1bc0-d5e9-40c9-b2e3-959d142e5abf	Duration: 711.97 ms	Billed Duration: 712 ms	Memory Size: 1024 MB	Max Memory Used: 147 MB
+[INFO]	2026-12-22T15:35:37.550Z	ab4852fd-549b-4684-9ce1-1fbac8afe67f	{"event": "pdf_generated", "request_id": "ab4852fd-549b-4684-9ce1-1fbac8afe67f", "template": "certificate", "s3_key": "pdfs/certificate/20261222-153537-8ecf9416.pdf", "render_time_ms": 583.23, "file_size_bytes": 77666, "sha256": "c33933cec22933eff29cf5215d8c439ab16197799a784cf74429732572661542"}
+REPORT RequestId: ab4852fd-549b-4684-9ce1-1fbac8afe67f	Duration: 619.42 ms	Billed Duration: 620 ms	Memory Size: 1024 MB	Max Memory Used: 147 MB
+
+=== LAMBDA METRICS (LAST 30 MIN) ===
+Invocations Sum: 1.0	10.0
+Errors Sum: 0.0	0.0
+Throttles Sum: 0.0	0.0

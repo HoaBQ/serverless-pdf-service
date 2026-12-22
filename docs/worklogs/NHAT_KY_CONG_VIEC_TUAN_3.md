@@ -10,7 +10,7 @@
 | Thành viên | MSSV | Giờ yêu cầu | Giờ thực tế |
 |---|---:|---:|---:|
 | Bùi Quang Hòa (trưởng nhóm) | `24110213` | ≥ 8.0h | 4.5h (tính đến `19/12`) |
-| Võ Thành Phát | `24110300` | ≥ 8.0h | 4.5h (tính đến `22/12`) |
+| Võ Thành Phát | `24110300` | ≥ 8.0h | 4.8h (tính đến `22/12`) |
 
 ## Nhật ký theo ngày
 
@@ -25,13 +25,15 @@
 - `13:05–13:30`: chụp 6 ảnh AWS Console (`03-security/` và `02-cloudwatch/`), tắt phiên Learner Lab (`End Lab`), sắp xếp bằng chứng và cập nhật `docs/evidence/week3/`, kế hoạch và worklog Tuần 3.
 - Commit hash: bổ sung ở lần cập nhật kế tiếp (`b21503d` cho file kế hoạch Tuần 3).
 
-### Thứ Ba 22/12/2026 — Võ Thành Phát (`24110300`) — 4.5 giờ
+### Thứ Ba 22/12/2026 — Võ Thành Phát (`24110300`) — 4.8 giờ
 
-- Khung giờ: `11:30–16:00` (4.5 giờ).
+- Khung giờ: `11:30–16:00` (4.5 giờ) và `22:25–22:45` (khoảng 0.3 giờ).
 - `11:30–12:55`: viết `infra/week3_smoke_test.ps1` (3 template + 2 ca lỗi, kiểm tra TTL, kích thước, SHA-256, che presigned URL) và `infra/week3_deploy.ps1`; sửa `infra/week2_deploy.ps1` (AI-assisted).
 - `12:55–13:15`: chạy smoke test E2E qua API Gateway, 5/5 pass (`01-e2e/`); chạy `week3_deploy.ps1 -Clean` (xóa stack, build và push image `v1.2`, deploy lại từ đầu), smoke test sau deploy 5/5 pass; chụp ảnh stack trên CloudFormation (`04-iac/`).
 - `13:15–16:00`: rà soát chéo `02-cloudwatch/` và `03-security/` (ghi nhận mục TTL trong báo cáo bảo mật cần sửa); bổ sung ghi chú dọn tài nguyên trong `infra/README.md`; hoàn thiện evidence và worklog tuần 3; rà `git status`, `.gitignore`, kiểm tra không có credentials hay presigned URL; commit và push nhánh `feat/week3-e2e-iac` (AI-assisted).
-- Commit hash: bổ sung ở lần cập nhật kế tiếp.
+- Commit hash: `08d00a1cfe0c56ceee8ca7c8ec4fe2064bd7b74a`.
+- `22:25–22:45`: deploy image `v1.3` (presigned URL ký SigV4), smoke test 5/5; chạy lại audit 6 hạng mục và đo cold/warm; thử throttle 60 và 300 request (không có 429); cập nhật báo cáo bảo mật (AI-assisted).
+- Commit hash buổi tối: bổ sung sau khi commit.
 
 ### Các ngày còn lại
 

@@ -1,0 +1,5 @@
+﻿Throttle test | 2026-12-22 22:38:58 +07:00 | Region us-east-1
+API: https://4bf2g6eo9f.execute-api.us-east-1.amazonaws.com/prod/generate-pdf
+So request: 300
+Status 400: 300
+KET QUA: 0 response 429

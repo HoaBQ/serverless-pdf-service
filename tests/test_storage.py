@@ -66,5 +66,20 @@ class S3StorageTests(unittest.TestCase):
         )
 
 
+class S3SignatureTests(unittest.TestCase):
+    def test_presigned_url_is_sigv4_with_ttl(self) -> None:
+        fake_env = {
+            "AWS_ACCESS_KEY_ID": "test",
+            "AWS_SECRET_ACCESS_KEY": "test",
+            "AWS_SESSION_TOKEN": "test",
+            "AWS_DEFAULT_REGION": "us-east-1",
+        }
+        with patch.dict(os.environ, fake_env), patch.object(s3_storage, "_s3_client", None):
+            url = s3_storage.generate_presigned_url("private-bucket", "pdfs/a.pdf", expires_in=600)
+
+        self.assertIn("X-Amz-Algorithm=AWS4-HMAC-SHA256", url)
+        self.assertIn("X-Amz-Expires=600", url)
+
+
 if __name__ == "__main__":
     unittest.main()
