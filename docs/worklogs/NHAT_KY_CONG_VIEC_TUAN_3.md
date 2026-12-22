@@ -33,7 +33,7 @@
 - `13:15–16:00`: rà soát chéo `02-cloudwatch/` và `03-security/` (ghi nhận mục TTL trong báo cáo bảo mật cần sửa); bổ sung ghi chú dọn tài nguyên trong `infra/README.md`; hoàn thiện evidence và worklog tuần 3; rà `git status`, `.gitignore`, kiểm tra không có credentials hay presigned URL; commit và push nhánh `feat/week3-e2e-iac` (AI-assisted).
 - Commit hash: `08d00a1cfe0c56ceee8ca7c8ec4fe2064bd7b74a`.
 - `22:25–22:45`: deploy image `v1.3` (presigned URL ký SigV4), smoke test 5/5; chạy lại audit 6 hạng mục và đo cold/warm; thử throttle 60 và 300 request (không có 429); cập nhật báo cáo bảo mật (AI-assisted).
-- Commit hash buổi tối: bổ sung sau khi commit.
+- Commit hash buổi tối: `cf5695c976139f9dbc2ebbd64f77eaf2dfbe1f6b`.
 
 ### Các ngày còn lại
 
