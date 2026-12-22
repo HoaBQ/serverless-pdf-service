@@ -10,7 +10,7 @@
 | Thành viên | MSSV | Giờ yêu cầu | Giờ thực tế |
 |---|---:|---:|---:|
 | Bùi Quang Hòa (trưởng nhóm) | `24110213` | ≥ 8.0h | 4.5h (tính đến `19/12`) |
-| Võ Thành Phát | `24110300` | ≥ 8.0h | 4.5h (tính đến `22/12`) |
+| Võ Thành Phát | `24110300` | ≥ 8.0h | 8h (tính đến `23:30 22/12`) |
 
 ## Nhật ký theo ngày
 
@@ -25,13 +25,18 @@
 - `13:05–13:30`: chụp 6 ảnh AWS Console (`03-security/` và `02-cloudwatch/`), tắt phiên Learner Lab (`End Lab`), sắp xếp bằng chứng và cập nhật `docs/evidence/week3/`, kế hoạch và worklog Tuần 3.
 - Commit hash: bổ sung ở lần cập nhật kế tiếp (`b21503d` cho file kế hoạch Tuần 3).
 
-### Thứ Ba 22/12/2026 — Võ Thành Phát (`24110300`) — 4.5 giờ
+### Thứ Ba 22/12/2026 — Võ Thành Phát (`24110300`) — 8 giờ
 
-- Khung giờ: `11:30–16:00` (4.5 giờ).
-- `11:30–12:55`: viết `infra/week3_smoke_test.ps1` (3 template + 2 ca lỗi, kiểm tra TTL, kích thước, SHA-256, che presigned URL) và `infra/week3_deploy.ps1`; sửa `infra/week2_deploy.ps1` (AI-assisted).
-- `12:55–13:15`: chạy smoke test E2E qua API Gateway, 5/5 pass (`01-e2e/`); chạy `week3_deploy.ps1 -Clean` (xóa stack, build và push image `v1.2`, deploy lại từ đầu), smoke test sau deploy 5/5 pass; chụp ảnh stack trên CloudFormation (`04-iac/`).
+- Khung giờ: `11:00–16:00` (5 giờ) và `20h30–23:30` (3 giờ).
+- `11:00–12:00`: viết `infra/week3_smoke_test.ps1` (3 template + 2 ca lỗi, kiểm tra TTL, kích thước, SHA-256, che presigned URL) và `infra/week3_deploy.ps1`; sửa `infra/week2_deploy.ps1` (AI-assisted).
+- `12:00–13:15`: chạy smoke test E2E qua API Gateway, 5/5 pass (`01-e2e/`); chạy `week3_deploy.ps1 -Clean` (xóa stack, build và push image `v1.2`, deploy lại từ đầu), smoke test sau deploy 5/5 pass; chụp ảnh stack trên CloudFormation (`04-iac/`).
 - `13:15–16:00`: rà soát chéo `02-cloudwatch/` và `03-security/` (ghi nhận mục TTL trong báo cáo bảo mật cần sửa); bổ sung ghi chú dọn tài nguyên trong `infra/README.md`; hoàn thiện evidence và worklog tuần 3; rà `git status`, `.gitignore`, kiểm tra không có credentials hay presigned URL; commit và push nhánh `feat/week3-e2e-iac` (AI-assisted).
-- Commit hash: bổ sung ở lần cập nhật kế tiếp.
+- Commit hash: `08d00a1cfe0c56ceee8ca7c8ec4fe2064bd7b74a`.
+- Buổi tối `20:30–23:30`, 3 giờ:
+  - `20:30–22:25`: chuyển presigned URL sang ký SigV4, thêm unit test; siết điều kiện TTL trong smoke test và audit; viết `infra/week3_throttle_test.ps1` (AI-assisted).
+  - `22:25–22:50`: deploy image `v1.3`, smoke test 5/5; chạy lại audit 6 hạng mục, đo cold/warm; thử throttle 60 và 300 request (không có 429).
+  - `22:50–23:25`: cập nhật README evidence `01`–`04`, lọc log deploy, commit và push, rà soát worklog và kế hoạch (AI-assisted).
+- Commit hash buổi tối: `cf5695c976139f9dbc2ebbd64f77eaf2dfbe1f6b`, `284985f8b9b738d47cdce7e7033a68eaa320b589`.
 
 ### Các ngày còn lại
 

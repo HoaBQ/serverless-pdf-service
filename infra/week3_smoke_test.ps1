@@ -48,14 +48,9 @@ $rows = foreach ($c in $cases) {
   if ($status -ne $c.Expect) { $note += "status $status" }
 
   if ($status -eq 200 -and $body.presigned_url) {
-    # TTL: SigV4 co X-Amz-Expires=<giay>, SigV2 co Expires=<epoch>
+    # TTL: chi chap nhan SigV4 (X-Amz-Expires=<giay>)
     $url = $body.presigned_url
-    $ttlOk = $false
-    if ($url -match "[?&]X-Amz-Expires=(\d+)") { $ttlOk = ([int]$Matches[1] -eq $Ttl) }
-    elseif ($url -match "[?&]Expires=(\d+)") {
-      $left = [long]$Matches[1] - [DateTimeOffset]::UtcNow.ToUnixTimeSeconds()
-      $ttlOk = ($left -gt ($Ttl - 60) -and $left -le ($Ttl + 60))
-    }
+    $ttlOk = ($url -match "[?&]X-Amz-Expires=(\d+)") -and ([int]$Matches[1] -eq $Ttl)
     if (-not $ttlOk) { $note += "TTL trong URL sai" }
     $pdf = Join-Path $OutDir "e2e_$($c.Name).pdf"
     try {

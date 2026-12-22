@@ -81,7 +81,7 @@ for ($i = 1; $i -le 4; $i++) {
   $sw = [Diagnostics.Stopwatch]::StartNew()
   $resp = Invoke-RestMethod -Method Post -Uri $apiUrl -InFile $Sample -ContentType "application/json; charset=utf-8"
   $sw.Stop()
-  $ttlOk = [bool]($resp.presigned_url -match "X-Amz-Expires=600" -or $resp.expires_in -eq 600)
+  $ttlOk = [bool]($resp.presigned_url -match "[?&]X-Amz-Expires=600(&|$)")
   $shaShort = if ($resp.sha256) { $resp.sha256.Substring(0, 12) } else { "" }
   $line = "$i   | $($sw.ElapsedMilliseconds) | $($resp.status) | $($resp.render_time_ms) | $($resp.file_size_bytes) | $ttlOk | $shaShort"
   $cwLog.Add($line)
