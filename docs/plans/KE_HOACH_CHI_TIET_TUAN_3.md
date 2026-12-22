@@ -78,10 +78,10 @@ Mỗi ngày gom mã + worklog + evidence vào một commit cuối ngày; ghi has
 
 ## VI. CHECKLIST NGHIỆM THU TUẦN 3
 
-- [ ] Smoke test tự động 5/5 pass qua endpoint AWS thật (3 template + 2 ca lỗi); evidence `01-e2e/`.
+- [x] Smoke test tự động 5/5 pass qua endpoint AWS thật (3 template + 2 ca lỗi); evidence `01-e2e/`.
 - [x] CloudWatch: log structured xác nhận (`request_id`, `template`, `render_time_ms`, `file_size_bytes`, `sha256`), Cold/Warm Start đo thật trên AWS (`:v1.1`), lỗi/throttle (`0/0`), retention 7 ngày; evidence `02-cloudwatch/`.
 - [x] Báo cáo bảo mật 6 hạng mục (quyền `LabRole`, public access, TTL `600`, throttle `5/10`, concurrency `5`, tags 7 ARN) đều đạt; evidence `03-security/`.
-- [ ] Deploy một lệnh tái lập được từ stack sạch; evidence `04-iac/`.
+- [x] Deploy một lệnh tái lập được từ stack sạch; evidence `04-iac/`.
 - [ ] Benchmark 4 mức memory × 3 lần đo từ CloudWatch; có bảng + mức khuyến nghị; evidence `05-benchmark/`.
 - [ ] PR tuần 3 review chéo và merge vào `main`.
 - [ ] Worklog tuần 3 ghi giờ thực tế từng thành viên (≥ 8h/SV); evidence README tổng hợp đầy đủ.

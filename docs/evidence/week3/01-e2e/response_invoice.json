@@ -1,0 +1,13 @@
+﻿{
+    "status":  "success",
+    "template":  "invoice",
+    "bucket":  "pdf-gen-output-24110300",
+    "key":  "pdfs/invoice/20261222-055513-eb56a496.pdf",
+    "s3_key":  "pdfs/invoice/20261222-055513-eb56a496.pdf",
+    "url":  "\u003credacted\u003e",
+    "presigned_url":  "\u003credacted\u003e",
+    "expires_in":  600,
+    "render_time_ms":  600.96,
+    "file_size_bytes":  22119,
+    "sha256":  "42b50d198c1588b65ef5d30381478e14e5f58e6408591819e31c05cab12e322c"
+}

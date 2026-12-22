@@ -8,13 +8,13 @@
 #>
 param(
   [string]$Bucket = "pdf-gen-output-24110300",
-  [string]$Tag = "v1.0",
+  [string]$Tag = "v1.1",
   [string]$Region = "us-east-1",
   [int]$Memory = 1024,
   [int]$ReservedConcurrency = 5,
   [string]$StackName = "pdf-gen-service",
   [string]$Sample = "tests\sample_certificate.json",
-  [string]$OutPdf = "docs\evidence\week2\06-sam\aws_rendered_sample.pdf"
+  [string]$OutPdf = "tests\output\aws_rendered_sample.pdf"
 )
 $ErrorActionPreference = "Stop"
 function Check($step) { if ($LASTEXITCODE -ne 0) { throw "Loi o buoc: $step (exit $LASTEXITCODE)" } }
@@ -44,6 +44,7 @@ if (Get-Command sam -ErrorAction SilentlyContinue) {
   Check "sam deploy"
 } else {
   Write-Host "SAM CLI khong co tren may -> cap nhat truc tiep code Lambda bang AWS CLI." -ForegroundColor Yellow
+  aws lambda get-function --function-name PDFGenService-Generator --region $Region --query "Configuration.FunctionName" --output text; Check "Lambda chua ton tai: deploy tu dau can SAM CLI (infra/week3_deploy.ps1)"
   aws lambda update-function-code --function-name PDFGenService-Generator --image-uri $uri --region $Region | Out-Null; Check "lambda update-function-code"
   aws lambda wait function-updated --function-name PDFGenService-Generator --region $Region; Check "lambda wait function-updated"
 }

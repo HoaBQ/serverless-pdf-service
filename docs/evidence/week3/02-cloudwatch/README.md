@@ -26,3 +26,9 @@
 - `cw_structured_and_report.png`: thấy log JSON structured có `request_id` và dòng `REPORT` có `Init Duration: 3701.66 ms` (chụp `13:21:24`).
 - `lambda_monitor_metrics.png`: tab Monitor trên Lambda Console (`Invocations: 9`, `Errors: 0`, `Throttles: 0`, chụp `13:23:42`).
 - `aws_v1_1_sample.pdf`: PDF mẫu `certificate` (`77666` bytes) do image `:v1.1` sinh ra ở lần Cold Start.
+
+## Rà soát chéo — Võ Thành Phát (24110300)
+
+- Khớp: retention 1 week; log JSON có đủ trường; `REPORT` cold start (`Init 3701.66 ms`, `Duration 1790.41 ms`); 4 warm start khớp `cw_report_summary.txt`; Console `Invocations 9`, `Errors 0`, `Throttles 0`.
+- Lưu ý: mục metrics trong `cw_report_summary.txt` chỉ cộng được 6 invocation (2 + 4), ít hơn 9 trên Console; nhiều khả năng do truy vấn khi metric chưa ghi nhận đủ. Lấy số Console.
+- Giới hạn: chỉ 1 mẫu cold start và chỉ đo template `certificate`.

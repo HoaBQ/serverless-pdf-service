@@ -1,0 +1,152 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261222130332
+Configuration Name: 
+PSVersion: 5.1.26100.7920
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.7920
+BuildVersion: 10.0.26100.7920
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+== [1/5] sam validate ==
+D:\HCMUTE\N3_HK1_Dot 2\Dien toan Dam may\FinalProject_Cloud\serverless-pdf-service\serverless-pdf-service\infra\template.yaml is a valid SAM Template. This is according to basic SAM Validation, for additional validation, please run with "--lint" option
+== [2/5] docker build ==
+== [3/5] push ECR ==
+
+The push refers to repository [453958680615.dkr.ecr.us-east-1.amazonaws.com/pdf-gen-lambda]
+30e9b3c71678: Layer already exists
+dc5413da61e7: Layer already exists
+5812d068116d: Layer already exists
+5b4fc6e757de: Layer already exists
+d09db25edf48: Layer already exists
+0c2034bbdc87: Layer already exists
+ae15d09c552c: Pushed
+56a38e0370bc: Pushed
+d763c69d057a: Pushed
+e298e8731a83: Pushed
+530ba7462651: Pushed
+6dbe5f7877e5: Pushed
+v1.2: digest: sha256:61d3bb07e73926829c9548575dc5268cdfb243c144689f5176b711047c1b9062 size: 2580
+== [4/5] sam deploy ==
+
+Da xoa stack pdf-gen-service
+
+	Managed S3 bucket: aws-sam-cli-managed-default-samclisourcebucket-dmjm6effrchd
+	Auto resolution of buckets can be turned off by setting resolve_s3=False
+	To use a specific S3 bucket, set --s3-bucket=<bucket_name>
+	Above settings can be stored in samconfig.toml
+
+	Deploying with following values
+	===============================
+	Stack name                   : pdf-gen-service
+	Region                       : us-east-1
+	Confirm changeset            : False
+	Disable rollback             : False
+	Deployment image repository  :
+                                       453958680615.dkr.ecr.us-east-1.amazonaws.com/pdf-gen-lambda
+	Deployment s3 bucket         : aws-sam-cli-managed-default-samclisourcebucket-dmjm6effrchd
+	Capabilities                 : ["CAPABILITY_IAM"]
+	Parameter overrides          : {"ImageUri": "453958680615.dkr.ecr.us-east-1.amazonaws.com/pdf-gen-lambda@sha256:61d3bb07e73926829c9548575dc5268cdfb243c144689f5176b711047c1b9062", "OutputBucketName": "pdf-gen-output-24110300", "CreateOutputBucket": "false", "LambdaMemoryMB": "1024", "ReservedConcurrencyLimit": "5", "OwnerTag": "24110213_24110300"}
+	Signing Profiles             : {}
+
+Initiating deployment
+=====================
+
+Waiting for changeset to be created..
+
+CloudFormation stack changeset
+-------------------------------------------------------------------------------------------------
+Operation                LogicalResourceId        ResourceType             Replacement
+-------------------------------------------------------------------------------------------------
++ Add                    PdfGeneratorFunctionGe   AWS::Lambda::Permissio   N/A
+                         neratePdfApiPermission   n
++ Add                    PdfGeneratorFunction     AWS::Lambda::Function    N/A
++ Add                    PdfGeneratorLogGroup     AWS::Logs::LogGroup      N/A
++ Add                    PdfHttpApiprodStage      AWS::ApiGatewayV2::Sta   N/A
+                                                  ge
++ Add                    PdfHttpApi               AWS::ApiGatewayV2::Api   N/A
+-------------------------------------------------------------------------------------------------
+
+Changeset created successfully. arn:aws:cloudformation:us-east-1:453958680615:changeSet/samcli-deploy1797919558/63b14f2b-1977-4f0c-b533-962e14bdbdb0
+
+2026-12-22 13:06:07 - Waiting for stack create/update to complete
+
+CloudFormation events from stack operations (refresh every 5.0 seconds)
+-------------------------------------------------------------------------------------------------
+ResourceStatus           ResourceType             LogicalResourceId        ResourceStatusReason
+-------------------------------------------------------------------------------------------------
+CREATE_IN_PROGRESS       AWS::CloudFormation::S   pdf-gen-service          User Initiated
+                         tack
+CREATE_IN_PROGRESS       AWS::Logs::LogGroup      PdfGeneratorLogGroup     -
+CREATE_IN_PROGRESS       AWS::Logs::LogGroup      PdfGeneratorLogGroup     Resource creation
+                                                                           Initiated
+CREATE_IN_PROGRESS -     AWS::Logs::LogGroup      PdfGeneratorLogGroup     Eventual consistency
+CONFIGURATION_COMPLETE                                                     check initiated
+CREATE_COMPLETE          AWS::Logs::LogGroup      PdfGeneratorLogGroup     -
+CREATE_IN_PROGRESS       AWS::Lambda::Function    PdfGeneratorFunction     -
+CREATE_IN_PROGRESS       AWS::Lambda::Function    PdfGeneratorFunction     Resource creation
+                                                                           Initiated
+CREATE_IN_PROGRESS -     AWS::Lambda::Function    PdfGeneratorFunction     Eventual consistency
+CONFIGURATION_COMPLETE                                                     check initiated
+CREATE_IN_PROGRESS       AWS::ApiGatewayV2::Api   PdfHttpApi               -
+CREATE_IN_PROGRESS       AWS::ApiGatewayV2::Api   PdfHttpApi               Resource creation
+                                                                           Initiated
+CREATE_COMPLETE          AWS::ApiGatewayV2::Api   PdfHttpApi               -
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   PdfGeneratorFunctionGe   -
+                         n                        neratePdfApiPermission
+CREATE_IN_PROGRESS       AWS::ApiGatewayV2::Sta   PdfHttpApiprodStage      -
+                         ge
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   PdfGeneratorFunctionGe   Resource creation
+                         n                        neratePdfApiPermission   Initiated
+CREATE_IN_PROGRESS       AWS::ApiGatewayV2::Sta   PdfHttpApiprodStage      Resource creation
+                         ge                                                Initiated
+CREATE_COMPLETE          AWS::Lambda::Permissio   PdfGeneratorFunctionGe   -
+                         n                        neratePdfApiPermission
+CREATE_COMPLETE          AWS::ApiGatewayV2::Sta   PdfHttpApiprodStage      -
+                         ge
+CREATE_COMPLETE          AWS::Lambda::Function    PdfGeneratorFunction     -
+CREATE_COMPLETE          AWS::CloudFormation::S   pdf-gen-service          -
+                         tack
+-------------------------------------------------------------------------------------------------
+
+CloudFormation outputs from deployed stack
+-------------------------------------------------------------------------------------------------
+Outputs
+-------------------------------------------------------------------------------------------------
+Key                 LambdaFunctionArn
+Description         ARN ham Lambda Container Image
+Value               arn:aws:lambda:us-east-1:453958680615:function:PDFGenService-Generator
+
+Key                 ApiEndpoint
+Description         URL endpoint POST /generate-pdf
+Value               https://4bf2g6eo9f.execute-api.us-east-1.amazonaws.com/prod/generate-pdf
+
+Key                 S3BucketName
+Description         Ten S3 Bucket private luu tru PDF
+Value               pdf-gen-output-24110300
+-------------------------------------------------------------------------------------------------
+
+Successfully created/updated stack - pdf-gen-service in us-east-1
+
+== [5/5] smoke test ==
+PS>TerminatingError(Invoke-WebRequest): "{"error": "Unsupported template 'nope'. Allowed: invoice, certificate, report"}"
+PS>TerminatingError(Invoke-WebRequest): "{"error": "Both 'template' (or 'template_name') string and 'data' JSON object are required.", "allowed_templates": ["invoice", "certificate", "report"]}"
+Smoke test E2E | 2026-12-22 13:06:55 +07:00 | Region us-east-1
+API: https://4bf2g6eo9f.execute-api.us-east-1.amazonaws.com/prod/generate-pdf
+
+Case             Expect Status Pass WallMs RenderMs SizeBytes Note
+----             ------ ------ ---- ------ -------- --------- ----
+invoice             200    200 True   6394   573.84     22119     
+certificate         200    200 True   1703   769.42     77666     
+report              200    200 True    815   420.76     23488     
+err_bad_template    400    400 True    585                        
+err_missing_data    400    400 True    603
+KET QUA: 5/5 pass
+DEPLOY OK | image v1.2 sha256:61d3bb07e73926829c9548575dc5268cdfb243c144689f5176b711047c1b9062
+**********************
+Windows PowerShell transcript end
+End time: 20261222130655
+**********************
