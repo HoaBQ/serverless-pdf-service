@@ -20,3 +20,8 @@
 - `s3_block_public_access.png`: tab Permissions của `pdf-gen-output-24110300` xác nhận Block all public access = On và Bucket policy trống.
 - `apigw_prod_throttling.png`: HTTP API `pdf-gen-service` stage `prod` thấy `Rate limit = 5`, `Burst limit = 10`.
 - `tagging_resources.png`: CloudFormation Stack `pdf-gen-service` tab Stack info thấy đủ 3 tag chuẩn.
+
+## Rà soát chéo — Võ Thành Phát (24110300)
+
+- Khớp với log CLI và ảnh: `LabRole`, Block Public Access, không có bucket policy, throttle 5/10, concurrency 5, tag trên 7 ARN.
+- Cần sửa: hạng mục 3 ghi URL có `X-Amz-Expires=600`, nhưng log không chứng minh được. Script dùng `-or expires_in`, và boto3 ở `us-east-1` mặc định ký SigV2 (`Expires=<epoch>`), đã thử cục bộ bằng boto3 1.45.6. TTL 600s vẫn có ở env `PRESIGNED_TTL`; kiểm tra lại URL thật bằng `week3_smoke_test.ps1`.
