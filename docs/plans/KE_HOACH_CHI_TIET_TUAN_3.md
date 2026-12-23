@@ -18,7 +18,7 @@ Phạm vi Tuần 3:
 2. **Bảo mật**: rà soát quyền S3/Lambda (chỉ `LabRole`, không tạo IAM mới), bucket private, presigned URL TTL 600s, API throttling 5/10, Reserved Concurrency 5; kiểm tra tags đủ 3 giá trị chuẩn trên mọi tài nguyên.
 3. **Monitoring CloudWatch**: xác nhận structured logs của Lambda có `request_id`, `template`, `render_time_ms`, `file_size_bytes`, `sha256`; đo Cold/Warm Start thật trên AWS (không phải RIE), đếm lỗi/throttle; Log Group retention 7 ngày.
 4. **Tự động hóa/IaC**: gom `infra/template.yaml` + `infra/week2_deploy.ps1` thành quy trình deploy tái lập từ đầu (`sam validate` → build → push ECR → deploy → smoke test); thêm script smoke test tự động và benchmark nhỏ theo mức memory (512/1024/1536/2048 MB) làm đầu vào cho tối ưu chi phí Tuần 4.
-5. **Chuẩn bị Tuần 4**: tổng hợp evidence, khung báo cáo tổng, kịch bản demo video ≤ 10 phút.
+5. **Chuẩn bị nộp & Tuần 4**: tổng hợp evidence, soạn báo cáo Tuần 3 (`docs/reports/week3/`), kịch bản demo video ≤ 10 phút.
 
 Ngoài phạm vi (giữ cho Phase 2–3): ký số PDF, QR verification, batch queue, hash/ledger.
 
@@ -42,7 +42,7 @@ Ngoài phạm vi (giữ cho Phase 2–3): ký số PDF, QR verification, batch q
 | Chủ Nhật `20/12` | Tự động hóa deploy: chỉnh `infra/week2_deploy.ps1` (hoặc tách `week3_deploy.ps1`) thành quy trình một lệnh: `sam validate` → build (không provenance) → push ECR → `sam deploy` → chạy smoke test; thử nghiệm xóa stack và deploy lại từ đầu *(chạy trên máy có SAM CLI; máy chỉ có AWS CLI dùng fallback update code)*. | `feat(week3): one-command reproducible deploy` | Script cập nhật; `docs/evidence/week3/04-iac/` — ảnh/log `sam validate`, deploy từ sạch, smoke test sau deploy. | Xóa stack → deploy lại bằng một lệnh → smoke test 5/5 pass; không phải sửa tay tham số. |
 | Thứ Hai `21/12` | Benchmark memory: deploy lần lượt `LambdaMemoryMB` 512 → 1024 → 1536 → 2048 (script một lệnh), mỗi mức gọi 3 lần, ghi `render_time_ms`, duration/billed time và `Max Memory Used` từ CloudWatch; rút ra mức khuyến nghị. | `feat(week3): memory benchmark on aws` | `docs/evidence/week3/05-benchmark/` — bảng số liệu 4 mức × 3 lần, ảnh CloudWatch duration/memory. | Đủ 12 phép đo thật từ AWS (không phải RIE); có bảng so sánh và mức khuyến nghị kèm lý do. |
 | Thứ Ba `22/12` | Tổng hợp evidence tuần 3, cập nhật `docs/evidence/week3/README.md`, worklog; rà `.gitignore` (không commit log lớn/presigned URL); dọn tài nguyên tạm (nếu có), kiểm tra Billing. | `docs(week3): evidence, worklog and cleanup` | `docs/evidence/week3/README.md`; `docs/worklogs/NHAT_KY_CONG_VIEC_TUAN_3.md` (tạo từ đầu tuần). | Worklog có đủ buổi với giờ thực tế; billing chụp lại; không có file rác trong git status. |
-| Thứ Tư `23/12` | Mở PR tuần 3 vào `main`, review chéo (người không làm mốc đó rà), merge; bắt đầu khung Báo cáo tổng (tuần 4) và kịch bản demo video ≤ 10 phút. | `merge PR tuần 3`; `docs(week3): start final report and demo plan` | PR link/hash trong worklog; `docs/reports/week4/` (khung); `docs/plans/KE_HOACH_CHI_TIET_TUAN_4.md` (nháp kịch bản demo). | PR merge sạch; khung báo cáo + kịch bản demo được cả hai thành viên duyệt. |
+| Thứ Tư `23/12` | Mở PR tuần 3 vào `main`, review chéo (người không làm mốc đó rà), merge; soạn khung Báo cáo Tuần 3 và kịch bản demo video ≤ 10 phút. | `merge PR tuần 3`; `docs(week3): start week 3 report and demo plan` | PR link/hash trong worklog; `docs/reports/week3/` (khung báo cáo); `docs/plans/KE_HOACH_CHI_TIET_TUAN_4.md` (kịch bản demo). | PR merge sạch; khung báo cáo Tuần 3 + kịch bản demo được cả hai thành viên duyệt. |
 | Thứ Năm `24/12` | Dự phòng: xử lý nợ kỹ thuật phát hiện trong tuần (nếu có), chốt danh sách việc còn lại cho tuần 4; dừng Lab, kiểm tra Billing cuối tuần. | `chore(week3): wrap up and finalize week 4 backlog` | Cập nhật worklog + checklist tuần 3; ghi chú backlog tuần 4 trong kế hoạch tuần 4. | Checklist tuần 3 đủ điều kiện qua mốc; backlog tuần 4 được ghi rõ. |
 
 Mỗi ngày gom mã + worklog + evidence vào một commit cuối ngày; ghi hash đầy đủ vào worklog ở lần cập nhật kế tiếp. Không điền giờ dự kiến như giờ đã làm.
@@ -82,8 +82,8 @@ Mỗi ngày gom mã + worklog + evidence vào một commit cuối ngày; ghi has
 - [x] CloudWatch: log structured xác nhận (`request_id`, `template`, `render_time_ms`, `file_size_bytes`, `sha256`), Cold/Warm Start đo thật trên AWS (`:v1.1`), lỗi/throttle (`0/0`), retention 7 ngày; evidence `02-cloudwatch/`.
 - [x] Báo cáo bảo mật 6 hạng mục (quyền `LabRole`, public access, TTL `600`, throttle `5/10`, concurrency `5`, tags 7 ARN) đều đạt; evidence `03-security/`.
 - [x] Deploy một lệnh tái lập được từ stack sạch; evidence `04-iac/`.
-- [ ] Benchmark 4 mức memory × 3 lần đo từ CloudWatch; có bảng + mức khuyến nghị; evidence `05-benchmark/`.
-- [ ] PR tuần 3 review chéo và merge vào `main`.
-- [ ] Worklog tuần 3 ghi giờ thực tế từng thành viên (≥ 8h/SV); evidence README tổng hợp đầy đủ.
-- [ ] Billing cuối tuần được chụp; không có tài nguyên sót ngoài stack.
-- [ ] Khung báo cáo tổng (tuần 4) và kịch bản demo video ≤ 10 phút được hai thành viên duyệt.
+- [x] Benchmark 4 mức memory × 3 lần đo từ CloudWatch; có bảng + mức khuyến nghị (`1024 MB`); evidence `05-benchmark/`.
+- [x] PR tuần 3 review chéo và merge vào `main` (PR #5 `b619db0`, PR #7 `02251ca`).
+- [x] Worklog tuần 3 ghi giờ thực tế từng thành viên (≥ 8h/SV); evidence README tổng hợp đầy đủ (`Hòa 8.0h`, `Phát 8.0h`, tổng nhóm `16.0h`).
+- [x] Billing cuối tuần được chụp; không có tài nguyên sót ngoài stack (`$0.01` MTD, `Used $0 of $50`, đã thay `learner_lab_cost.png` sạch).
+- [x] Báo cáo Tuần 3 (`docs/reports/week3/`) và kịch bản demo video ≤ 10 phút được hai thành viên duyệt. *(Đã viết xong `Bao_Cao_Tuan_3_PDF_Generation_Service.{md,docx,pdf}` và kịch bản demo trong `KE_HOACH_CHI_TIET_TUAN_4.md`; chờ rà soát chéo.)*

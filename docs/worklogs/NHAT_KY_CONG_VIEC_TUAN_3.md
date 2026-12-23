@@ -9,7 +9,7 @@
 
 | Thành viên | MSSV | Giờ yêu cầu | Giờ thực tế |
 |---|---:|---:|---:|
-| Bùi Quang Hòa (trưởng nhóm) | `24110213` | ≥ 8.0h | 4.5h (tính đến `19/12`) |
+| Bùi Quang Hòa (trưởng nhóm) | `24110213` | ≥ 8.0h | 8.0h (đủ mốc `≥ 8.0h` ngày `23/12`) |
 | Võ Thành Phát | `24110300` | ≥ 8.0h | 8h (tính đến `23:30 22/12`) |
 
 ## Nhật ký theo ngày
@@ -23,7 +23,7 @@
   - Bảo mật (6/6 hạng mục đạt): `LabRole`, S3 Block Public Access = `true` (không bucket policy public), `PRESIGNED_TTL=600`, HTTP API `pdf-gen-service` stage `prod` throttle `5/10`, `ReservedConcurrentExecutions=5`, 7 ARN gắn đủ 3 tag chuẩn.
   - CloudWatch (`:v1.1`, `1024 MB`): xác nhận JSON structured log có `request_id`, Log Group retention `7` ngày, 1 Cold Start (`Init Duration 3701.66 ms`, `Duration 1790.41 ms`, `Max Memory Used 140 MB`) + 4 Warm Start (`Duration 650.68–750.05 ms`, `Max Memory Used 145–148 MB`), `Errors = 0`, `Throttles = 0`.
 - `13:05–13:30`: chụp 6 ảnh AWS Console (`03-security/` và `02-cloudwatch/`), tắt phiên Learner Lab (`End Lab`), sắp xếp bằng chứng và cập nhật `docs/evidence/week3/`, kế hoạch và worklog Tuần 3.
-- Commit hash: bổ sung ở lần cập nhật kế tiếp (`b21503d` cho file kế hoạch Tuần 3).
+- Commit hash: `c6143e2b22a75630a2dc73b2e36e9e56fc361a9b` (`b21503d` cho file kế hoạch Tuần 3).
 
 ### Thứ Ba 22/12/2026 — Võ Thành Phát (`24110300`) — 8 giờ
 
@@ -37,6 +37,15 @@
   - `22:25–22:50`: deploy image `v1.3`, smoke test 5/5; chạy lại audit 6 hạng mục, đo cold/warm; thử throttle 60 và 300 request (không có 429).
   - `22:50–23:25`: cập nhật README evidence `01`–`04`, lọc log deploy, commit và push, rà soát worklog và kế hoạch (AI-assisted).
 - Commit hash buổi tối: `cf5695c976139f9dbc2ebbd64f77eaf2dfbe1f6b`, `284985f8b9b738d47cdce7e7033a68eaa320b589`.
+
+### Thứ Tư 23/12/2026 — Bùi Quang Hòa (`24110213`) — 3.5 giờ
+
+- Khung giờ: `07:35–11:05` (3.5 giờ).
+- `07:35–09:05` (1.5 giờ): rà soát tiến độ Tuần 3 và `infra/week3_benchmark.ps1`; bật AWS Learner Lab (`453958680615`, `us-east-1`), cấu hình biến môi trường AWS CLI, xác nhận cấu hình `PDFGenService-Generator` (`1024 MB`, `Timeout 30s`), chạy benchmark 12/12 phép đo trên 4 mức `512/1024/1536/2048 MB` (`Max Memory Used 147 MB`, chốt khuyến nghị `1024 MB` với `0.6675 GB-s/req` warm) và chụp `benchmark_terminal.png`.
+- `09:05–09:35` (0.5 giờ): kiểm tra chéo PR #5 (`b619db0`) & PR #7 (`02251ca`), rà soát danh sách Lambda function (không có hàm rác của nhóm), chụp `lambda_benchmark_metrics.png`, `billing_cost.png` (`$0.01` MTD, dự báo `$0.02`), chụp lại `learner_lab_cost.png` (`Used $0 of $50`, đã đóng khung AWS CLI), cập nhật `05-benchmark/README.md`, `07-billing/README.md`, `docs/evidence/week3/README.md` và điền mục 7–8 `KHUNG_BAO_CAO_TONG.md`.
+- `09:35–10:05` (0.5 giờ): soạn kịch bản quay video demo ≤ 10 phút trong `docs/plans/KE_HOACH_CHI_TIET_TUAN_4.md` (đủ luồng kiến trúc, live smoke test 3 template tiếng Việt + 2 ca lỗi, S3 private/tags, CloudWatch JSON logs, benchmark, chi phí, hạn chế & hướng Phase 2–3) và sửa lại kế hoạch Tuần 3 trỏ đúng `docs/reports/week3/`.
+- `10:05–11:05` (1.0 giờ): biên soạn Báo cáo Tuần 3 (`docs/reports/week3/Bao_Cao_Tuan_3_PDF_Generation_Service.{md,docx,pdf}`) theo định dạng chuẩn báo cáo Tuần 1–2, tổng hợp số liệu, commit hash, 12 ảnh minh chứng, xuất mục lục/danh mục hình ảnh bằng Word COM và rà soát toàn văn.
+- Commit hash: bổ sung ở lần cập nhật kế tiếp.
 
 ### Các ngày còn lại
 
