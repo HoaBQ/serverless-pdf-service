@@ -22,7 +22,17 @@ Hạn chế: thử 60 và 300 request không thấy 429, chưa kiểm chứng đ
 Structured log, retention 7 ngày, số liệu cold/warm (`evidence/week3/02-cloudwatch/`).
 
 ## 7. Hiệu năng và chi phí
-[Chờ kết quả benchmark: bảng 4 mức memory, mức khuyến nghị và lý do]
+Đo benchmark thật trên AWS (`23/12/2026`, template `certificate`, `infra/week3_benchmark.ps1`, chi tiết tại `docs/evidence/week3/05-benchmark/`):
+
+| Memory (MB) | Cold Duration (ms) | Warm Duration TB (ms) | Warm Render TB (ms) | Warm GB-s TB | Max Memory Used |
+|---:|---:|---:|---:|---:|---:|
+| `512` | `2569.41` | `1406.62` | `1352.91` | `0.7037` | `147 MB` |
+| `1024` | `1244.58` | `666.82` | `625.60` | **`0.6675`** | `147 MB` |
+| `1536` | `857.20` | `475.39` | `435.64` | `0.7140` | `147 MB` |
+| `2048` | `761.68` | `399.26` | `356.42` | `0.8000` | `147 MB` |
+
+- **Mức khuyến nghị:** giữ **`1024 MB`** (chi phí Warm thấp nhất `0.6675 GB-s/req`, nhanh gấp `2.11×` so với `512 MB`). Có thể cân nhắc `1536 MB` nếu ưu tiên độ trễ thấp hơn (`475 ms`, tăng ~`7%` GB-s).
+- **Chi phí thực tế (đến `23/12/2026`):** `Month-to-date cost $0.01`, dự báo cả tháng `$0.02`, Learner Lab `Used $0 of $50` (`docs/evidence/week3/07-billing/`).
 
 ## 8. Kết luận và hướng phát triển
-[Viết sau khi có mục 7] Hướng Phase 2–3: ký số PDF, QR, batch queue.
+Hệ thống Phase 1 đáp ứng đầy đủ luồng API Gateway → Lambda Container (WeasyPrint tiếng Việt) → S3 private (SigV4 presigned URL 600s) → CloudWatch JSON logs, có IaC tái lập và chi phí rất thấp (`$0.01` MTD). Hướng Phase 2–3: ký số PDF, mã QR xác minh, hàng đợi batch queue và cơ chế hash/ledger chống giả mạo.
