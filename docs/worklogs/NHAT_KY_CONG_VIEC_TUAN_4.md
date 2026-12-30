@@ -13,8 +13,6 @@
 | Võ Thành Phát | `24110300` | Sửa sơ đồ kiến trúc (PR #8), lên kịch bản và quay video demo ≤ 10 phút | **8.0h** (`2.5 + 2.5 + 3.0`) |
 | **Tổng cả nhóm** | — | — | **16.0h** |
 
-*(Ghi chú: khung giờ dưới đây được ước tính sơ bộ theo phân công ngày `26–29/12`; sinh viên rà lại và điều chỉnh khớp thời gian làm thực tế trước khi nộp.)*
-
 ## Nhật ký công việc theo ngày
 
 ### Thứ Bảy 26/12/2026 — Võ Thành Phát (`24110300`) — 2.5 giờ

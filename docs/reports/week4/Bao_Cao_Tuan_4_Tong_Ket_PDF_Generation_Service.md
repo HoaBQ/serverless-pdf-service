@@ -259,37 +259,21 @@ BUCKET_NAME=pdf-gen-output-<MSSV-hoac-ten-rieng> bash infra/week1_setup.sh
 
 ## 7. QUY TRÌNH DỌN SẠCH 100% TÀI NGUYÊN VÀ KẾT THÚC LAB
 
-Sau khi hoàn tất quay video demo và chụp ảnh Billing cuối đợt, toàn bộ tài nguyên phải được xóa sạch (không khôi phục được) trước khi kết thúc môn học:
+Sau khi hoàn tất quay video demo và chụp ảnh Billing cuối đợt, nhóm chạy trực tiếp script tự động `infra/week4_cleanup.ps1` để xóa sạch 100% tài nguyên (không khôi phục được) thay vì gõ tay từng lệnh AWS CLI:
 
 ```powershell
-# 1. Xóa stack chính (Lambda, HTTP API, Log Group)
-aws cloudformation delete-stack --stack-name pdf-gen-service --region us-east-1
-aws cloudformation wait stack-delete-complete --stack-name pdf-gen-service --region us-east-1
-
-# 2. Xóa toàn bộ tệp PDF và xóa bucket S3 đầu ra
-aws s3 rm s3://pdf-gen-output-24110300 --recursive
-aws s3 rb s3://pdf-gen-output-24110300
-
-# 3. Xóa ECR repository (bao gồm toàn bộ image v1.0..v1.3)
-aws ecr delete-repository --repository-name pdf-gen-lambda --force --region us-east-1
-
-# 4. Kiểm tra và xóa tài nguyên mặc định của SAM (stack + bucket aws-sam-cli-managed-default-samclisourcebucket-*)
-aws cloudformation describe-stacks --stack-name aws-sam-cli-managed-default --region us-east-1 --query "Stacks[0].Outputs[].OutputValue"
-# (Xóa rỗng bucket SAM trả về ở lệnh trên bằng aws s3 rm ... --recursive rồi xóa stack:)
-aws cloudformation delete-stack --stack-name aws-sam-cli-managed-default --region us-east-1
-aws cloudformation wait stack-delete-complete --stack-name aws-sam-cli-managed-default --region us-east-1
-
-# 5. Xác minh sạch 100% (trên PowerShell, không còn stack/bucket/ECR/function của nhóm)
-aws cloudformation list-stacks --region us-east-1 --stack-status-filter CREATE_COMPLETE UPDATE_COMPLETE --query "StackSummaries[].StackName"
-aws s3 ls
-aws ecr describe-repositories --region us-east-1 --query "repositories[].repositoryName"
-aws lambda list-functions --region us-east-1 --query "Functions[].FunctionName"
+.\infra\week4_cleanup.ps1
 ```
 
-Sau bước 5:
-- Xóa container local nếu còn (`docker rm -f pdf-rie`) và thư mục tạm demo (`Remove-Item "$env:TEMP\demo_e2e" -Recurse -Force`).
-- Chỉ giữ lại 5 hàm hệ thống mặc định do AWS Academy Learner Lab tự quản lý (`MainMonitoringFunction`, `RedshiftEventSubscription`, `ModLabRole`, `RoleCreationFunction`, `RedshiftOverwatch`).
-- Bấm **End Lab** trên AWS Academy Learner Lab.
+Script thực hiện tự động 6 bước:
+- Kiểm tra danh tính AWS (`aws sts get-caller-identity`) và yêu cầu gõ `DELETE` để xác nhận xóa (có cờ `-Force` nếu cần chạy không tương tác).
+- Xóa stack chính `pdf-gen-service` và chờ `stack-delete-complete`.
+- Làm rỗng (kể cả `Versions` / `DeleteMarkers` nếu có) rồi xóa bucket S3 `pdf-gen-output-24110300`.
+- Xóa ECR repository `pdf-gen-lambda` cùng toàn bộ image `v1.0..v1.3`.
+- Tự dò `SourceBucket` của `aws-sam-cli-managed-default`, xóa sạch object/versions/delete-markers, xóa bucket rồi xóa stack SAM, đồng thời tắt container local `pdf-rie`.
+- Kiểm kê lại `Stacks`, `S3 Buckets`, `ECR Repos`, `Lambda Functions`, in ra màn hình và lưu log UTF-8 vào `docs/evidence/week4/cleanup/cleanup_verify.txt`.
+
+Sau khi script hoàn tất, xóa thư mục tạm demo nếu còn (`Remove-Item "$env:TEMP\demo_e2e" -Recurse -Force`), giữ nguyên 5 hàm hệ thống mặc định của Learner Lab (`MainMonitoringFunction`, `RedshiftEventSubscription`, `ModLabRole`, `RoleCreationFunction`, `RedshiftOverwatch`) và bấm **End Lab**.
 
 **Kết quả xác nhận dọn sạch tài nguyên thực tế (`29/12/2026 12:31:02 +07:00`, `infra/week4_cleanup.ps1`):**
 - Đã xóa sạch `pdf-gen-service`, bucket `pdf-gen-output-24110300`, ECR repo `pdf-gen-lambda`, cùng toàn bộ `4` version/delete-marker trong bucket `aws-sam-cli-managed-default-samclisourcebucket-dmjm6effrchd` và stack `aws-sam-cli-managed-default`.
@@ -318,7 +302,6 @@ Sau bước 5:
 - **Hành vi throttling chưa quan sát được ở runtime:** thử gửi `60` và `300` request đồng thời vào API Gateway stage `prod` đều trả về `400` thay vì `429`, dù cấu hình đúng `5 req/s` và burst `10`.
 - **Cỡ mẫu Cold Start nhỏ:** các lần đo `:v1.1` và `:v1.3` chỉ có `1` mẫu Cold Start mỗi template, chưa đủ để so sánh chênh lệch giữa hai phiên bản image.
 - **Thời điểm ảnh minh chứng không đồng nhất hoàn toàn:** 3 ảnh trong `03-security/` và `02-cloudwatch/` chụp ngày `19/12` trên stack cũ; các thay đổi `:v1.3` / SigV4 ngày `22/12` được chứng minh qua log CLI.
-- **Khung giờ Tuần 4:** các khung giờ chi tiết trong `docs/worklogs/NHAT_KY_CONG_VIEC_TUAN_4.md` được tổng hợp sơ bộ theo đợt ngày `26–29/12`; sinh viên rà lại cho khớp thời gian thực tế trước khi nộp.
 
 ### 9.2. Bài học rút ra khi triển khai trên AWS Learner Lab
 - Build Docker trên Windows bằng Docker Desktop phải truyền `--platform linux/amd64 --provenance=false` để tránh lỗi manifest khiến Lambda từ chối image.
@@ -331,3 +314,30 @@ Từ nền tảng Phase 1 (`infra/template.yaml`, `sha256` trả sẵn trong JSO
 - **Phase 2:** tích hợp chữ ký số PDF (digital PDF signatures) và mã QR dẫn tới endpoint xác minh tính toàn vẹn.
 - **Phase 3:** bổ sung hàng đợi Amazon SQS + Lambda worker để phát hành chứng chỉ hàng loạt cho toàn khóa học mà vẫn giữ giới hạn `ReservedConcurrentExecutions <= 10`.
 - **Hướng nghiên cứu (chống giả mạo bằng hash/ledger):** đặt câu hỏi so sánh chi phí và độ trễ xác thực giữa 3 cách lưu vết mã băm `SHA-256` trên AWS Learner Lab gồm **S3 Object Lock (WORM)**, **DynamoDB Hash Chain** (`sha256` + `prev_hash`, phù hợp nhất trên Learner Lab vì độ trễ thấp và nằm trong Free Tier/On-Demand) và dịch vụ ledger quản lý sẵn.
+
+---
+
+## 10. KHAI BÁO SỬ DỤNG CÔNG CỤ LLM/AI
+
+| Hạng mục công việc | Công cụ AI | Nội dung AI hỗ trợ | Sinh viên kiểm tra, thực thi và điều chỉnh |
+| :--- | :---: | :--- | :--- |
+| Nghiên cứu & Thiết kế (Tuần 1) | Claude (`Sonnet 5.5`) | So sánh WeasyPrint vs Headless Chromium, đề xuất luồng API Gateway → Lambda Container → S3 Presigned URL và bản nháp tài liệu kiến trúc/tagging. | Chốt chọn WeasyPrint, cập nhật sơ đồ kiến trúc (sửa tên bucket `pdf-gen-output-24110300` tại PR #8), trực tiếp dựng S3/ECR trên AWS Console kèm gắn tag và chụp minh chứng. |
+| Template, Renderer & Handler (Tuần 1–2) | Claude (`Sonnet 5.5`) | Sinh khung `pdf_renderer.py`, 3 mẫu HTML tiếng Việt, `handler.py`, `s3_storage.py`, `Dockerfile`, `template.yaml` và các bộ test (`test_local_render.py`, `test_handler_local.py`, `test_storage.py`). | Sửa đường dẫn `file://` và tự dò MSYS2 DLL trên Windows; bổ sung đủ 4 kiểu font Bold/Italic; chỉnh mẫu `certificate` và `report`; thiết kế dữ liệu mẫu; tự chạy test, RIE, push ECR và `sam deploy`. |
+| E2E, Bảo mật, Giám sát & Benchmark (Tuần 3) | Claude (`Sonnet 5.6`) | Nâng cấp JSON structured log trong `src/handler.py`, viết khung các script PowerShell trong `infra/` (`week3_*.ps1`), nhánh fallback AWS CLI trong `week2_deploy.ps1`, chuyển ký SigV4. | Bật Learner Lab, cấu hình AWS CLI, chạy deploy (`:v1.1`, `:v1.2 -Clean`, `:v1.3`), smoke test `5/5`, audit 6/6, thử tải throttle `60/300` req, benchmark 12 phép đo; xử lý lỗi môi trường, chụp ảnh Console và chụp lại `learner_lab_cost.png` ẩn khóa truy cập. |
+| Dọn dẹp, Tài liệu & Báo cáo (Tuần 1–4) | Claude (`Sonnet 5.5 / 5.6`) | Viết khung `infra/week4_cleanup.ps1`, soạn nháp các README evidence, worklog, kịch bản demo và báo cáo định kỳ (`.md`, `.docx`, `.pdf`). | Tự quay/cắt dựng và đăng video demo ≤ 10 phút lên Google Drive; chụp Billing cuối đợt (`$0.03`), chạy `infra/week4_cleanup.ps1` dọn sạch 100% tài nguyên (gồm bucket SAM có versioning) và bấm `End Lab`; kiểm duyệt, chỉnh định dạng báo cáo, đánh số trang và commit/push. |
+
+Cam kết của nhóm sinh viên: Toàn bộ hệ thống đã được triển khai, cấu hình, kiểm thử và dọn dẹp thực tế trên tài khoản AWS Academy Learner Lab cá nhân (`4539-5868-0615`, `us-east-1`). Cả hai sinh viên đều hiểu rõ mã nguồn, thông số cấu hình và sẵn sàng giải trình trước giảng viên hướng dẫn.
+
+---
+
+## 11. TÀI LIỆU THAM KHẢO
+
+[1] Huỳnh Xuân Phụng, *Đề cương môn học Điện toán đám mây (CLCO332779)*, Khoa Công nghệ Thông tin, Trường Đại học Công nghệ Kỹ thuật TP.HCM, HK1 năm học 2026–2027.  
+[2] Amazon Web Services, *Creating Lambda container images*, AWS Lambda Developer Guide. https://docs.aws.amazon.com/lambda/latest/dg/images-create.html  
+[3] Amazon Web Services, *AWS Lambda Runtime Interface Emulator (RIE)*, GitHub. https://github.com/aws/aws-lambda-runtime-interface-emulator  
+[4] Amazon Web Services, *Working with AWS Lambda proxy integrations for HTTP APIs*, Amazon API Gateway Developer Guide. https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-develop-integrations-lambda.html  
+[5] Amazon Web Services, *Sharing objects with presigned URLs*, Amazon S3 User Guide. https://docs.aws.amazon.com/AmazonS3/latest/userguide/ShareObjectPreSignedURL.html  
+[6] Amazon Web Services, *AWS SAM CLI command reference: sam deploy*, AWS Serverless Application Model Developer Guide. https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-cli-command-reference-sam-deploy.html  
+[7] AWS SDK for Python (Boto3) Documentation, *Amazon S3 Service Reference*. https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/s3.html  
+[8] CourtBouillon, *WeasyPrint Documentation — HTML/CSS to PDF rendering engine*. https://doc.courtbouillon.org/weasyprint/stable/  
+[9] Google Fonts / BetterGUI, *Be Vietnam Pro font family (SIL Open Font License 1.1)*. https://fonts.google.com/specimen/Be+Vietnam+Pro
